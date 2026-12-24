@@ -1,0 +1,26 @@
+{
+  "name": "Jessy Focus – Dominik & Karo",
+  "short_name": "Jessy Focus",
+  "description": "Fokus-Timer, Sport-Bahnen, Veggie-Rezepte & gemeinsame Ziele mit Jessy.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0c1a15",
+  "theme_color": "#142e26",
+  "lang": "de-DE",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
