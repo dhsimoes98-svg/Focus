@@ -1,13 +1,13 @@
-<link rel="manifest" href="./manifest.json" />
-<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
-<meta name="theme-color" content="#142e26" />
 <!DOCTYPE html>
 <html lang="de">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#0c1a15" />
+  <meta name="theme-color" content="#142e26" />
   <meta name="mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
   <title>Jessy Focus – Dominik & Karo</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -20,21 +20,15 @@
       color: #ffffff; background: transparent;
       text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
     }
-    /* Garantierte 3-Schichten-Hintergrundbühne (z-index:0, App liegt transparent auf z-index:1) */
     #bgStage {
       position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
       background: #0c1f19;
     }
-    #bgSvgWrap, #bgPhoto, #bgVeil {
-      position: absolute; inset: 0; width: 100%; height: 100%;
-    }
+    #bgSvgWrap, #bgPhoto, #bgVeil { position: absolute; inset: 0; width: 100%; height: 100%; }
     #bgPhoto { object-fit: cover; transition: opacity 0.5s ease; }
-    #bgVeil {
-      background: linear-gradient(180deg, rgba(6, 16, 13, 0.18) 0%, rgba(6, 16, 13, 0.34) 100%);
-    }
+    #bgVeil { background: linear-gradient(180deg, rgba(6, 16, 13, 0.18) 0%, rgba(6, 16, 13, 0.36) 100%); }
     #appWrapper { position: relative; z-index: 1; background: transparent; }
 
-    /* Durchscheinende Glaskarten mit hohem Kontrast */
     .glass {
       background: rgba(12, 26, 21, 0.44);
       backdrop-filter: blur(10px) saturate(135%);
@@ -49,7 +43,7 @@
       border-radius: 15px;
     }
     .glass-modal {
-      background: rgba(10, 24, 19, 0.84);
+      background: rgba(10, 24, 19, 0.88);
       backdrop-filter: blur(16px) saturate(140%);
       -webkit-backdrop-filter: blur(16px) saturate(140%);
       border: 1px solid rgba(255, 255, 255, 0.25);
@@ -74,21 +68,21 @@
       color: #ffffff; font-weight: 600;
     }
     .btn-glass:hover { background: rgba(255, 255, 255, 0.14); }
-    #zenOverlay {
+    .fs-overlay {
       position: fixed; inset: 0; z-index: 999;
-      background: rgba(7, 16, 13, 0.82);
-      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      background: rgba(7, 16, 13, 0.86);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
       display: flex; flex-direction: column; justify-content: space-between; align-items: center;
     }
     @keyframes wag { 0%, 100% { transform: rotate(-14deg); } 50% { transform: rotate(18deg); } }
     @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
-    @keyframes breathe { 0%, 100% { transform: scale(0.84); opacity: 0.65; } 50% { transform: scale(1.16); opacity: 1; } }
+    @keyframes breathe { 0%, 100% { transform: scale(0.82); opacity: 0.65; } 50% { transform: scale(1.22); opacity: 1; } }
     .jessy-tail { transform-origin: 50px 35px; animation: wag 0.48s ease-in-out infinite; }
     .bob-anim { animation: bob 1.3s ease-in-out infinite; }
     .breathe-anim { animation: breathe 8s ease-in-out infinite; }
     input, select, textarea {
-      background: rgba(8, 18, 15, 0.48);
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(8, 18, 15, 0.52);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       color: #ffffff; text-shadow: none;
     }
     select option { background: #0d211a; color: #ffffff; }
@@ -104,11 +98,8 @@
 </head>
 <body class="select-none">
 
-  <!-- ========================================================= -->
-  <!-- DREISCHICHTIGE HINTERGRUNDBÜHNE (IMMER SOFORT SICHTBAR!)  -->
-  <!-- ========================================================= -->
+  <!-- HINTERGRUNDBÜHNE -->
   <div id="bgStage">
-    <!-- Schicht 1: Detaillierte SVG-Naturlandschaft als Sofort- & Offline-Kulisse -->
     <div id="bgSvgWrap">
       <svg id="bgSvg" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice" class="w-full h-full">
         <defs>
@@ -138,22 +129,18 @@
         <path d="M0 685 Q400 645 820 695 T1200 675 L1200 900 L0 900 Z" fill="#0b1d17" />
       </svg>
     </div>
-    <!-- Schicht 2: Hochauflösendes Naturfoto -->
     <img id="bgPhoto"
       src="https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=1200&q=80"
       alt="Naturhintergrund"
       onload="this.style.opacity='1'"
       onerror="this.style.opacity='0'" />
-    <!-- Schicht 3: Leichter Kontrastschleier (damit Foto klar durchscheint) -->
     <div id="bgVeil"></div>
   </div>
 
-  <!-- ========================================================= -->
-  <!-- TRANSPARENTER APP-WRAPPER AUF Z-INDEX 1                   -->
-  <!-- ========================================================= -->
+  <!-- APP-WRAPPER -->
   <div id="appWrapper" class="pb-safe">
 
-    <!-- HEADER -->
+    <!-- HEADER (Hintergrund-Button NUR hier oben) -->
     <header class="sticky top-0 z-30 backdrop-blur-md bg-black/35 border-b border-white/20 px-3.5 py-2.5">
       <div class="max-w-xl mx-auto flex items-center justify-between gap-2">
         <div class="flex items-center gap-2.5 min-w-0">
@@ -170,42 +157,57 @@
           </div>
           <div class="min-w-0">
             <div class="flex items-center gap-1.5">
-              <span class="font-extrabold text-sm sm:text-base tracking-tight truncate">Jessy Focus</span>
-              <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+              <span class="font-extrabold text-sm sm:text-base tracking-tight truncate">Jessy</span>
+              <button type="button" data-action="open-cloud-modal" id="syncStatusBtn" class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-black/35 border border-white/20 text-[9px] font-bold shrink-0" title="Live-Sync Status">
+                <span id="syncStatusDot" class="w-1.5 h-1.5 rounded-full bg-sky-400 shrink-0"></span>
+                <span id="syncStatusTxt" class="txt-sub">Lokal</span>
+              </button>
             </div>
-            <div id="hdrSub" class="text-[11px] txt-sub truncate">RT-Klausur: noch 83 Tage (17.03.)</div>
+            <div id="hdrSub" class="text-[10px] txt-sub truncate">RT-Klausur: noch 78 Tage (17.03.)</div>
           </div>
         </div>
 
-        <div class="flex items-center gap-1.5 shrink-0">
+        <div class="flex items-center gap-1 shrink-0">
           <div class="flex rounded-full bg-black/40 p-0.5 border border-white/25">
-            <button type="button" data-action="set-user" data-user="Dominik" id="btnUserDom" class="px-3 py-1 rounded-full text-xs btn-mint">Dominik</button>
-            <button type="button" data-action="set-user" data-user="Karo" id="btnUserKaro" class="px-3 py-1 rounded-full text-xs font-semibold text-white">Karo</button>
+            <button type="button" data-action="set-user" data-user="Dominik" id="btnUserDom" class="px-2.5 py-1 rounded-full text-xs btn-mint">Dominik</button>
+            <button type="button" data-action="set-user" data-user="Karo" id="btnUserKaro" class="px-2.5 py-1 rounded-full text-xs font-semibold text-white">Karo</button>
           </div>
-          <button type="button" data-action="cycle-theme" id="btnThemeIcon" class="w-9 h-9 rounded-full btn-glass flex items-center justify-center text-sm" title="Motiv wechseln">🌲</button>
-          <button type="button" data-action="open-cloud-modal" class="w-9 h-9 rounded-full btn-glass flex items-center justify-center text-sm" title="Kalender & Cloud">📅</button>
+          <button type="button" data-action="cycle-theme" id="btnThemeIcon" class="w-8 h-8 sm:w-9 sm:h-9 rounded-full btn-glass flex items-center justify-center text-sm" title="Hintergrundmotiv wechseln">🌲</button>
+          <button type="button" data-action="open-cloud-modal" class="w-8 h-8 sm:w-9 sm:h-9 rounded-full btn-glass flex items-center justify-center text-sm" title="Kalender & Cloud">⚙️</button>
         </div>
       </div>
     </header>
 
-    <!-- MAIN CONTENT -->
+    <!-- LIVE-ÄNDERUNGS-BANNER BEI PARTNER-UPDATES -->
+    <div id="liveBannerWrap" class="hidden max-w-xl mx-auto px-3.5 pt-2.5">
+      <div class="glass px-3.5 py-2.5 border-emerald-300/60 bg-emerald-950/75 flex items-center justify-between gap-2 text-xs">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="text-base shrink-0">🔔</span>
+          <div class="min-w-0">
+            <div id="liveBannerTitle" class="font-extrabold text-emerald-200 truncate">Live-Update</div>
+            <div id="liveBannerSub" class="text-[11px] txt-sub truncate"></div>
+          </div>
+        </div>
+        <button type="button" data-action="dismiss-live-banner" class="px-2 py-1 rounded-lg btn-glass text-[11px] shrink-0">OK</button>
+      </div>
+    </div>
+
+    <!-- MAIN -->
     <main class="max-w-xl mx-auto px-3.5 pt-3.5 space-y-3.5">
 
       <!-- ===================================================== -->
       <!-- TAB 1: STARTSEITE                                     -->
       <!-- ===================================================== -->
       <section id="tab-home" class="space-y-3.5">
-        <div class="flex items-center justify-between px-1">
+        <div class="flex items-center justify-between gap-2 px-1">
           <div>
             <h1 id="greetTitle" class="text-lg sm:text-xl font-extrabold tracking-tight">Hallo Dominik 👋</h1>
             <p id="greetDate" class="text-xs txt-sub font-medium"></p>
           </div>
-          <button type="button" data-action="cycle-theme" id="btnThemePill" class="text-[11px] px-3 py-1.5 rounded-full btn-glass">
-            Motiv: Nebelwald (Auto)
-          </button>
+          <div id="proposalAlertWrap"></div>
         </div>
 
-        <!-- BLOCK 1: SWIPE-COCKPIT (KEINE < / > PFEILE, 200px RING) -->
+        <!-- BLOCK 1: SWIPE-COCKPIT -->
         <div id="cockpitCard" class="glass p-4 sm:p-5 space-y-3 cursor-grab active:cursor-grabbing">
           <div class="flex items-center justify-between gap-2">
             <span id="cockpitBadge" class="text-[11px] font-extrabold px-3 py-1 rounded-full bg-emerald-400/20 border border-emerald-300/40 text-emerald-200 truncate">
@@ -216,55 +218,90 @@
             </button>
           </div>
 
-          <div id="cockpitBody" class="flex flex-col items-center text-center space-y-3 pt-1 min-h-[288px] justify-between"></div>
+          <div id="cockpitBody" class="flex flex-col items-center text-center space-y-3 pt-1 min-h-[282px] justify-between"></div>
 
-          <div class="pt-2 border-t border-white/15 space-y-2">
-            <div class="flex items-center justify-center gap-1.5">
-              <span id="sDot0" class="h-1.5 rounded-full transition-all w-6 bg-emerald-300"></span>
-              <span id="sDot1" class="h-1.5 rounded-full transition-all w-1.5 bg-white/35"></span>
-              <span id="sDot2" class="h-1.5 rounded-full transition-all w-1.5 bg-white/35"></span>
-            </div>
-            <div class="grid grid-cols-3 gap-1.5">
-              <button type="button" data-action="set-slide" data-slide="0" id="sTab0" class="py-1.5 px-2 rounded-full text-xs btn-mint">⏱ Fokus</button>
-              <button type="button" data-action="set-slide" data-slide="1" id="sTab1" class="py-1.5 px-2 rounded-full text-xs btn-glass">🏃 Sport</button>
-              <button type="button" data-action="set-slide" data-slide="2" id="sTab2" class="py-1.5 px-2 rounded-full text-xs btn-glass">🥗 Ernährung</button>
-            </div>
+          <div class="pt-2 border-t border-white/15 flex items-center justify-center gap-2">
+            <button type="button" data-action="set-slide" data-slide="0" id="sDot0" aria-label="Fokus" class="h-1.5 rounded-full transition-all w-6 bg-emerald-300"></button>
+            <button type="button" data-action="set-slide" data-slide="1" id="sDot1" aria-label="Sport" class="h-1.5 rounded-full transition-all w-2 bg-white/35"></button>
+            <button type="button" data-action="set-slide" data-slide="2" id="sDot2" aria-label="Ernährung" class="h-1.5 rounded-full transition-all w-2 bg-white/35"></button>
+            <span id="sPageHint" class="text-[10px] txt-sub ml-1.5 font-semibold">Fokus · 1/3</span>
           </div>
         </div>
 
-        <!-- BLOCK 2: RT ORIENTIERUNG (NUR FÜR DOMINIK, BEI KARO KOMPLETT AUSGEBLENDET!) -->
+        <!-- BLOCK 2: RT ORIENTIERUNG (NUR FÜR DOMINIK) -->
         <div id="rtHomeCard" class="glass p-4 sm:p-5 space-y-3"></div>
 
-        <!-- BLOCK 3: TAGESPLAN (MIT INLINE-EDITOR) -->
-        <div class="glass p-4 sm:p-5 space-y-3">
+        <!-- BLOCK 3: GESAMMELTER START-KALENDER (MONATSANSICHT <-> TAGESANSICHT) -->
+        <div id="homeCalendarCard" class="glass p-4 sm:p-5 space-y-3">
           <div class="flex items-center justify-between gap-2 flex-wrap">
             <div class="flex items-center gap-2">
-              <h2 class="text-base font-extrabold">🗓️ Tagesplan</h2>
-              <div class="flex items-center rounded-full bg-black/35 border border-white/20 px-1 py-0.5 text-xs">
-                <button type="button" data-action="plan-day" data-delta="-1" class="px-2 py-0.5 rounded-full hover:bg-white/15 font-bold">‹</button>
-                <button type="button" data-action="plan-today" id="planDateBtn" class="px-2 py-0.5 font-bold text-emerald-200">Heute</button>
-                <button type="button" data-action="plan-day" data-delta="1" class="px-2 py-0.5 rounded-full hover:bg-white/15 font-bold">›</button>
-              </div>
+              <h2 class="text-base font-extrabold">🗓️ Kalender</h2>
+              <button type="button" data-action="toggle-home-cal-view" id="btnHomeCalView" class="px-2.5 py-1 rounded-full btn-glass text-[11px] font-bold">
+                🗓️ Monatsansicht
+              </button>
             </div>
             <div class="flex items-center gap-1.5">
-              <button type="button" data-action="sync-gcal" class="px-2.5 py-1.5 rounded-xl btn-glass text-xs">🔄 Sync</button>
-              <button type="button" data-action="toggle-block-form" class="px-3 py-1.5 rounded-xl btn-mint text-xs">+ Zeitblock</button>
+              <button type="button" data-action="sync-gcal" class="px-2.5 py-1.5 rounded-xl btn-glass text-xs" title="Google Kalender Sync">🔄</button>
+              <button type="button" data-action="open-cal-entry-form" class="px-3 py-1.5 rounded-xl btn-mint text-xs">+ Eintrag</button>
             </div>
           </div>
 
           <div id="blockFormWrap" class="hidden glass-sub p-3 space-y-2 text-xs">
             <input type="hidden" id="blkEditId" value="" />
-            <div class="grid grid-cols-3 gap-2">
-              <input id="blkTimeIn" value="14:00" placeholder="14:00" class="rounded-xl px-2.5 py-2 font-mono" />
-              <input id="blkTitleIn" placeholder="Was steht an?" class="col-span-2 rounded-xl px-3 py-2" />
+            <div class="grid grid-cols-2 gap-2">
+              <select id="blkCatIn" class="rounded-xl px-2.5 py-2 font-bold">
+                <option value="term">📅 Termin</option>
+                <option value="learn">⏱ Lernen</option>
+                <option value="sport">🏃 Sport</option>
+                <option value="food">🥗 Ernährung / Kochen</option>
+              </select>
+              <select id="blkScopeIn" class="rounded-xl px-2.5 py-2 font-bold">
+                <option value="self">👤 Nur für mich</option>
+                <option value="both">💑 Gemeinsam</option>
+              </select>
+            </div>
+            <div class="grid grid-cols-12 gap-2">
+              <input id="blkDateIn" type="date" class="col-span-5 rounded-xl px-2 py-2 text-xs" />
+              <input id="blkTimeIn" type="time" value="18:00" class="col-span-3 rounded-xl px-2 py-2 font-mono text-xs" />
+              <input id="blkTitleIn" placeholder="Titel / Ziel..." class="col-span-4 rounded-xl px-2.5 py-2 text-xs" />
             </div>
             <div class="flex gap-2">
               <button type="button" data-action="save-block" class="flex-1 py-2 rounded-xl btn-mint text-xs">✔ Speichern</button>
-              <button type="button" data-action="toggle-block-form" class="px-3 py-2 rounded-xl btn-glass text-xs">Abbrechen</button>
+              <button type="button" data-action="close-cal-entry-form" class="px-3 py-2 rounded-xl btn-glass text-xs">Abbrechen</button>
             </div>
           </div>
 
-          <div id="scheduleList" class="space-y-1.5 max-h-56 overflow-y-auto pr-0.5"></div>
+          <!-- MONATSANSICHT -->
+          <div id="homeMonthWrap" class="hidden space-y-2.5">
+            <div class="flex items-center justify-between glass-sub px-2.5 py-1.5 text-xs">
+              <button type="button" data-action="home-month-step" data-delta="-1" class="px-2.5 py-1 rounded-lg hover:bg-white/15 font-bold">‹</button>
+              <button type="button" data-action="plan-today" id="homeMonthLabel" class="font-extrabold text-emerald-200"></button>
+              <button type="button" data-action="home-month-step" data-delta="1" class="px-2.5 py-1 rounded-lg hover:bg-white/15 font-bold">›</button>
+            </div>
+            <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-extrabold txt-sub">
+              <span>Mo</span><span>Di</span><span>Mi</span><span>Do</span><span>Fr</span><span>Sa</span><span>So</span>
+            </div>
+            <div id="homeMonthGrid" class="grid grid-cols-7 gap-1.5"></div>
+            <div class="flex flex-wrap items-center justify-center gap-3 text-[10px] txt-sub pt-1">
+              <span class="inline-flex items-center gap-1"><i class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></i>Lernen</span>
+              <span class="inline-flex items-center gap-1"><i class="w-2 h-2 rounded-full bg-sky-400 inline-block"></i>Sport</span>
+              <span class="inline-flex items-center gap-1"><i class="w-2 h-2 rounded-full bg-amber-400 inline-block"></i>Ernährung</span>
+              <span class="inline-flex items-center gap-1"><i class="w-2 h-2 rounded-full bg-purple-300 inline-block"></i>Termine</span>
+            </div>
+          </div>
+
+          <!-- TAGESANSICHT -->
+          <div id="homeDayWrap" class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2 glass-sub px-2.5 py-1.5 text-xs">
+              <button type="button" data-action="plan-day" data-delta="-1" class="px-2.5 py-0.5 rounded-lg hover:bg-white/15 font-bold">‹</button>
+              <button type="button" data-action="plan-today" id="planDateBtn" class="font-extrabold text-emerald-200">Heute</button>
+              <button type="button" data-action="plan-day" data-delta="1" class="px-2.5 py-0.5 rounded-lg hover:bg-white/15 font-bold">›</button>
+            </div>
+
+            <div id="homeCalFilters" class="flex items-center gap-1.5 overflow-x-auto pb-0.5 text-[11px]"></div>
+            <div id="homeDaySummaryBar" class="text-[11px] txt-sub px-1 flex items-center justify-between"></div>
+            <div id="scheduleList" class="space-y-1.5 max-h-64 overflow-y-auto pr-0.5"></div>
+          </div>
         </div>
 
         <!-- BLOCK 4: KOMPAKTER JESSY-PFAD -->
@@ -319,7 +356,6 @@
           </div>
         </div>
 
-        <!-- Tageswald & Plus-Stunden -->
         <div class="glass p-5 space-y-3">
           <div class="flex items-center justify-between flex-wrap gap-2">
             <h2 class="text-base font-extrabold">🌲 Tageswald & Plus-Stunden</h2>
@@ -332,7 +368,6 @@
           </div>
         </div>
 
-        <!-- Stunden-Statistik -->
         <div class="glass p-5 space-y-3">
           <div class="flex items-center justify-between gap-2">
             <h2 class="text-base font-extrabold">📊 Statistik (<span id="statUserTxt">Dominik</span>)</h2>
@@ -346,11 +381,10 @@
           <div id="bars7Wrap" class="grid grid-cols-7 gap-2 h-24 items-end pt-2 px-1"></div>
         </div>
 
-        <!-- Wochen- & Monats-Rückblick-Kalender -->
         <div class="glass p-5 space-y-3.5">
           <div class="flex items-center justify-between flex-wrap gap-2">
             <div>
-              <h2 id="calTitleTxt" class="text-base font-extrabold">🗓️ Rückblick & RT-Kalender</h2>
+              <h2 id="calTitleTxt" class="text-base font-extrabold">🗓️ Rückblick & RT-Plan</h2>
               <p class="text-[11px] txt-sub">Tippe auf ein Datum für deinen Tages-Rückblick</p>
             </div>
             <select id="calSpanSel" class="rounded-xl px-3 py-1.5 text-xs font-bold">
@@ -372,7 +406,6 @@
           <div id="calGrid" class="grid grid-cols-7 gap-1.5"></div>
           <div id="calDetailBox" class="glass-sub p-3.5 space-y-2"></div>
 
-          <!-- Nebenklausur-Blocker (NUR DOMINIK) -->
           <details id="domBlockerDetails" class="glass-sub p-3">
             <summary class="text-xs font-extrabold cursor-pointer text-emerald-200">📌 Nebenklausur-Blocker anpassen</summary>
             <div class="mt-3 space-y-2 text-xs">
@@ -405,11 +438,27 @@
 
           <div class="flex flex-wrap gap-2 pt-1">
             <button type="button" data-action="open-adidas" class="px-4 py-2.5 rounded-full btn-mint text-xs">🏃 Adidas Running</button>
-            <button type="button" data-action="toggle-panel" data-panel="kraftPanel" class="px-3.5 py-2.5 rounded-full btn-glass text-xs">💪 Kraft (10/20/30 Min)</button>
-            <button type="button" data-action="toggle-panel" data-panel="medPanel" class="px-3.5 py-2.5 rounded-full btn-amber text-xs">🧘 Meditation</button>
+            <button type="button" data-action="toggle-panel" data-panel="kraftPanel" class="px-3.5 py-2.5 rounded-full btn-glass text-xs">💪 Kraft (10/20/30)</button>
+            <button type="button" data-action="open-med-fullscreen" class="px-3.5 py-2.5 rounded-full btn-amber text-xs">🧘 Meditation (Vollbild)</button>
+            <button type="button" data-action="toggle-panel" data-panel="sportPlanForm" class="px-3.5 py-2.5 rounded-full btn-glass text-xs">📅 Im Kalender planen</button>
           </div>
 
-          <!-- Kraft 10/20/30 Panel -->
+          <div id="sportPlanForm" class="hidden glass-sub p-3.5 space-y-2.5 text-xs">
+            <div class="font-extrabold text-sky-300">📅 Sporteinheit im Kalender einplanen</div>
+            <div class="grid grid-cols-2 gap-2">
+              <input id="spPlanTitle" placeholder="z. B. Joggen 5 km / Yoga" value="Joggen 5 km" class="rounded-xl px-3 py-2" />
+              <select id="spPlanScope" class="rounded-xl px-2.5 py-2 font-bold">
+                <option value="self">👤 Nur für mich</option>
+                <option value="both">💑 Gemeinsam</option>
+              </select>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <input id="spPlanDate" type="date" class="rounded-xl px-2.5 py-2" />
+              <input id="spPlanTime" type="time" value="17:30" class="rounded-xl px-2.5 py-2 font-mono" />
+            </div>
+            <button type="button" data-action="save-sport-plan" class="w-full py-2 rounded-xl btn-mint text-xs">✔ In Kalender eintragen</button>
+          </div>
+
           <div id="kraftPanel" class="hidden glass-sub p-3.5 space-y-3">
             <div class="flex items-center justify-between flex-wrap gap-2">
               <span class="text-xs font-extrabold text-emerald-200">Dauer wählen:</span>
@@ -427,37 +476,8 @@
             </div>
             <div id="kraftVideoList" class="space-y-2"></div>
           </div>
-
-          <!-- Meditation Panel -->
-          <div id="medPanel" class="hidden glass-sub p-4 space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-extrabold text-amber-200">🧘 Meditations-Klangkulisse</span>
-              <span id="medClockTxt" class="text-sm font-mono font-extrabold text-emerald-200">10:00</span>
-            </div>
-            <div class="grid grid-cols-2 gap-2">
-              <select id="medDurSel" class="rounded-xl px-3 py-2 text-xs font-bold">
-                <option value="5">5 Minuten</option>
-                <option value="10" selected>10 Minuten</option>
-                <option value="15">15 Minuten</option>
-                <option value="20">20 Minuten</option>
-              </select>
-              <select id="medKindSel" class="rounded-xl px-3 py-2 text-xs font-bold">
-                <option value="ambient">Ambient-Klänge</option>
-                <option value="rain">Sanfter Waldregen</option>
-                <option value="bowl">Klangschale</option>
-              </select>
-            </div>
-            <div id="medBreathBox" class="hidden py-2 flex justify-center">
-              <div class="w-20 h-20 rounded-full bg-emerald-400/25 border border-emerald-200/60 flex items-center justify-center text-xs font-bold breathe-anim">Atmen</div>
-            </div>
-            <div class="flex gap-2">
-              <button type="button" data-action="toggle-med" id="medPlayBtn" class="flex-1 py-2.5 rounded-full btn-mint text-xs">▶ Starten</button>
-              <button type="button" data-action="finish-med" class="px-4 py-2.5 rounded-full btn-glass text-xs">✔ Gutschreiben</button>
-            </div>
-          </div>
         </div>
 
-        <!-- Parallele Laufbahnen & 5-Sekunden-Quick-Log -->
         <div class="glass p-5 space-y-4">
           <div class="flex items-center justify-between">
             <h2 class="text-base font-extrabold">🏁 Eure Laufbahnen (Dominik & Karo)</h2>
@@ -486,19 +506,13 @@
             </div>
             <select id="quickTrackSel" class="w-full rounded-xl px-3 py-2 text-xs font-bold"></select>
             <input id="quickSlider" type="range" min="0.5" max="20" step="0.5" value="5" class="w-full" />
-            <button type="button" data-action="log-sport-quick" class="w-full py-2.5 rounded-full btn-mint text-xs">✔ Eintragen & Jessy weiterschicken</button>
+            <button type="button" data-action="log-sport-quick" class="w-full py-2.5 rounded-full btn-mint text-xs">✔ Eintragen & im Kalender vermerken</button>
           </div>
-        </div>
-
-        <!-- Paar-Feed -->
-        <div class="glass p-5 space-y-3">
-          <h2 class="text-base font-extrabold">🙌 Gemeinsamer Paar-Feed</h2>
-          <div id="sportFeedWrap" class="space-y-2"></div>
         </div>
       </section>
 
       <!-- ===================================================== -->
-      <!-- TAB 4: ERNÄHRUNG (VEGETARISCH & VEGAN)                -->
+      <!-- TAB 4: ERNÄHRUNG (SCHRITT 2: KOCHTERMINE & UHRZEIT)   -->
       <!-- ===================================================== -->
       <section id="tab-food" class="hidden space-y-3.5">
         <div class="glass p-5 space-y-3.5">
@@ -515,11 +529,64 @@
           <div id="foodHabitsGrid" class="grid grid-cols-2 gap-2 pt-1"></div>
         </div>
 
+        <!-- SCHRITT 2 NEU: GEMEINSAME KOCH-VORSCHLÄGE MIT DATUM, UHRZEIT & ABSTIMMUNG -->
+        <div class="glass p-5 space-y-3">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div>
+              <h2 class="text-base font-extrabold">💑 Gemeinsame Koch-Vorschläge</h2>
+              <p class="text-xs txt-sub">Stimmen beide zu, landet der Termin samt Uhrzeit im Kalender</p>
+            </div>
+            <button type="button" data-action="open-propose-meal" data-id="" class="px-3.5 py-1.5 rounded-full btn-amber text-xs">
+              + Kochtermin vorschlagen
+            </button>
+          </div>
+          <div id="mealProposalsBox" class="space-y-2.5"></div>
+        </div>
+
+        <!-- SCHRITT 3 NEU: EINHEITLICHE EINKAUFSLISTE (WOCHENWAHL + SOLO + ZUSAMMEN) -->
+        <div id="shoppingCard" class="glass p-5 space-y-3.5">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div>
+              <h2 class="text-base font-extrabold">🛒 Einkaufsliste & Wochenwahl</h2>
+              <p class="text-xs txt-sub">Alle Zutaten gesammelt – egal ob alleine oder zusammen gekocht wird</p>
+            </div>
+            <span id="shoppingProgressBadge" class="text-[11px] px-3 py-1 rounded-full bg-emerald-400/20 border border-emerald-300/40 text-emerald-200 font-extrabold">
+              0 offen
+            </span>
+          </div>
+
+          <!-- Ausgewählte Wochenrezepte (z. B. 4 Rezepte) + Geplante Kalender-Gerichte -->
+          <div class="glass-sub p-3 space-y-2 text-xs">
+            <div class="flex items-center justify-between gap-2">
+              <span id="weeklyMealsTitle" class="font-extrabold text-emerald-200">📌 Wochenauswahl (0 / 4 Rezepte)</span>
+              <button type="button" data-action="clear-weekly-meals" id="btnClearWeekly" class="hidden text-[11px] px-2 py-0.5 rounded-lg btn-glass">Zurücksetzen</button>
+            </div>
+            <div id="weeklyMealsChips" class="flex flex-wrap gap-1.5"></div>
+            <div id="scheduledMealsInfo" class="text-[11px] txt-sub pt-1 border-t border-white/10"></div>
+          </div>
+
+          <!-- Eigenes Produkt ergänzen -->
+          <div class="flex gap-2 text-xs">
+            <input id="shopCustomIn" placeholder="+ Eigenes Produkt (z. B. Hafermilch, Obst...)" class="flex-1 rounded-xl px-3 py-2" />
+            <button type="button" data-action="add-shop-custom" class="px-3.5 py-2 rounded-xl btn-mint text-xs shrink-0">+ Hinzufügen</button>
+          </div>
+
+          <!-- Abhakbare Gesamtliste -->
+          <div id="shoppingListBox" class="space-y-1.5 max-h-80 overflow-y-auto pr-0.5"></div>
+
+          <!-- Aktionen -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <button type="button" data-action="share-shopping-list" class="px-3.5 py-2 rounded-full btn-glass text-xs">📲 Einkaufsliste teilen / kopieren</button>
+            <button type="button" data-action="clear-shop-checked" class="px-3.5 py-2 rounded-full btn-glass text-xs">🧹 Abgehakte leeren</button>
+          </div>
+        </div>
+
+        <!-- REZEPTE & KÜHLSCHRANK -->
         <div class="glass p-5 space-y-3.5">
           <div class="flex items-center justify-between gap-2 flex-wrap">
             <div>
               <h2 class="text-base font-extrabold">🥑 Was ist im Kühlschrank?</h2>
-              <p class="text-xs txt-sub">Vegetarisch & vegan · mit direkten Rezept-Links</p>
+              <p class="text-xs txt-sub">Vegetarisch & vegan · vorschlagen oder einzeln planen</p>
             </div>
             <button type="button" data-action="toggle-panel" data-panel="newRecipeForm" class="px-3.5 py-1.5 rounded-full btn-mint text-xs">+ Eigenes Rezept</button>
           </div>
@@ -590,10 +657,8 @@
     </main>
   </div>
 
-  <!-- ========================================================= -->
-  <!-- MINIMALISTISCHER VOLLBILD-ZEN-TIMER + LO-FI MUSIK         -->
-  <!-- ========================================================= -->
-  <div id="zenOverlay" class="hidden p-6 sm:p-10">
+  <!-- VOLLBILD 1: MINIMALISTISCHER FOKUS-ZEN-TIMER -->
+  <div id="zenOverlay" class="fs-overlay hidden p-6 sm:p-10">
     <div class="w-full max-w-md flex items-center justify-between">
       <span id="zenBadge" class="text-xs uppercase tracking-[0.2em] text-emerald-200 font-extrabold">Fokus · 25/5</span>
       <button type="button" data-action="close-zen" class="px-3.5 py-1.5 rounded-full btn-glass text-xs">
@@ -626,7 +691,45 @@
     </div>
   </div>
 
-  <!-- UNTERE 5-REITER NAVIGATION -->
+  <!-- VOLLBILD 2: RUHIGE MEDITATION -->
+  <div id="medOverlay" class="fs-overlay hidden p-6 sm:p-10">
+    <div class="w-full max-w-md flex items-center justify-between">
+      <span class="text-xs uppercase tracking-[0.2em] text-amber-200 font-extrabold">🧘 Meditation</span>
+      <button type="button" data-action="close-med-fullscreen" class="px-3.5 py-1.5 rounded-full btn-glass text-xs">
+        ↙ Vollbild verlassen
+      </button>
+    </div>
+
+    <div class="flex flex-col items-center justify-center my-auto space-y-6">
+      <div class="w-40 h-40 rounded-full bg-emerald-400/20 border-2 border-emerald-200/60 flex flex-col items-center justify-center text-center breathe-anim shadow-[0_0_40px_rgba(52,211,153,0.25)]">
+        <span class="text-xs uppercase tracking-widest text-emerald-200 font-bold">Ruhig atmen</span>
+        <span id="medClockTxt" class="text-3xl font-extrabold tabular-nums mt-1">10:00</span>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5 w-64">
+        <select id="medDurSel" class="rounded-xl px-3 py-2 text-xs font-bold">
+          <option value="5">5 Minuten</option>
+          <option value="10" selected>10 Minuten</option>
+          <option value="15">15 Minuten</option>
+          <option value="20">20 Minuten</option>
+          <option value="30">30 Minuten</option>
+        </select>
+        <select id="medKindSel" class="rounded-xl px-3 py-2 text-xs font-bold">
+          <option value="ambient">Ambient-Klänge</option>
+          <option value="rain">Waldregen</option>
+          <option value="bowl">Klangschale</option>
+          <option value="silent">Stille</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="w-full max-w-md flex flex-wrap items-center justify-center gap-2.5 pb-2">
+      <button type="button" data-action="toggle-med" id="medPlayBtn" class="px-6 py-2.5 rounded-full btn-mint text-sm">▶ Starten</button>
+      <button type="button" data-action="finish-med" class="px-4 py-2.5 rounded-full btn-glass text-xs">✔ Abschließen & gutschreiben</button>
+    </div>
+  </div>
+
+  <!-- UNTERE NAVIGATION -->
   <nav class="fixed bottom-0 inset-x-0 z-40 bg-black/55 backdrop-blur-xl border-t border-white/20 nav-safe">
     <div class="max-w-xl mx-auto grid grid-cols-5 px-1 pt-1.5">
       <button type="button" data-action="switch-tab" data-tab="home" class="nav-item flex flex-col items-center py-1 text-emerald-300 font-extrabold">
@@ -647,154 +750,251 @@
     </div>
   </nav>
 
-  <!-- TOAST & GLAS-MODAL -->
+  <!-- TOAST & MODAL -->
   <div id="toastEl" class="fixed top-16 left-1/2 -translate-x-1/2 z-[1200] hidden px-4 py-2 rounded-full btn-mint text-xs shadow-2xl pointer-events-none"></div>
   <div id="modalBackdrop" class="fixed inset-0 z-[1100] hidden bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
     <div id="modalBox" class="glass-modal max-w-md w-full p-5 max-h-[88dvh] overflow-y-auto space-y-4"></div>
   </div>
 
-  <!-- ========================================================= -->
-  <!-- FEHLERFREIES VANILLA JAVASCRIPT (ZENTRALE DELEGATION)     -->
-  <!-- ========================================================= -->
   <script>
   (function () {
     'use strict';
 
     var STORAGE_KEY = 'jessy_focus_pwa_v6';
+    var DEVICE_PREF_KEY = 'jessy_focus_device_pref_v1';
+    var SESSION_DEV_KEY = 'jessy_focus_session_dev_v1';
     var NOTEBOOK_URL = 'https://gemini.google.com/notebook/2623057b-e6f9-4069-9560-1e0e50d9d275';
 
+    /* Basis-Helfer & Datumsfunktionen */
+    function toIso(d) {
+      var dt = (d instanceof Date) ? d : new Date(d);
+      return dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0') + '-' + String(dt.getDate()).padStart(2, '0');
+    }
+    function todayIso() { return toIso(new Date()); }
+    function parseIso(iso) {
+      var p = String(iso || todayIso()).split('-');
+      return new Date(Number(p[0]) || 2026, (Number(p[1]) || 1) - 1, Number(p[2]) || 1, 12, 0, 0);
+    }
+    function addDays(iso, delta) {
+      var d = parseIso(iso);
+      d.setDate(d.getDate() + Number(delta || 0));
+      return toIso(d);
+    }
+    function getMonday(iso) {
+      var d = parseIso(iso), day = d.getDay();
+      d.setDate(d.getDate() + (day === 0 ? -6 : 1 - day));
+      return toIso(d);
+    }
+    function fmt(v) { return (Number(v) || 0).toFixed(1).replace('.', ','); }
+    function fmtDe(iso, withWeekday) {
+      var d = parseIso(iso);
+      return d.toLocaleDateString('de-DE', withWeekday
+        ? { weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric' }
+        : { day: '2-digit', month: '2-digit' });
+    }
+    function esc(s) {
+      return String(s == null ? '' : s)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+    function partnerOf(u) { return u === 'Karo' ? 'Dominik' : 'Karo'; }
+
+    /* Hintergrundmotive, Kategorien, Gewohnheiten & Jessy-SVG */
     var THEMES = [
       { key: 'forest', name: 'Nebelwald', icon: '🌲', sky: ['#1e463b', '#3a6f5f', '#122922'], url: 'https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=1200&q=80' },
-      { key: 'lake', name: 'Bergsee', icon: '🏞️', sky: ['#1b3f4f', '#386c7d', '#102730'], url: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80' },
-      { key: 'mountains', name: 'Abendberge', icon: '⛰️', sky: ['#2b2640', '#5a445d', '#161b24'], url: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=80' }
+      { key: 'lake',   name: 'Bergsee',   icon: '🏞️', sky: ['#1b4965', '#3d7a8a', '#132a2e'], url: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80' },
+      { key: 'dusk',   name: 'Abendberge', icon: '⛰️', sky: ['#2b2d42', '#5c4d57', '#16241f'], url: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=80' }
     ];
-
-    var RT_UNITS = [
-      ['RT-01',1,'REVIEW','Wirkungspläne & Linearisierung konsolidieren','V01/V02 & Koffer-S. 2/4–5'],
-      ['RT-02',1,'REVIEW','Übertragungsfunktion G(s) & 9 Darstellungsformen','V04/V06 & Übersichtsblatt'],
-      ['RT-03',1,'REVIEW','Frequenzgang & Bode-Diagramm (Vorwärts/Rückwärts)','V05/V07 & PT2-Dämpfung'],
-      ['RT-04',1,'REVIEW','Ortskurve, Nyquist & Reserven konsolidieren','V09 · Nyquist (m=n-p) & Totzeit'],
-      ['RT-05',1,'REVIEW','Zustandsraum-Vorwissen & Abtast-Check (T/2)','V02/V11/V13 · Polvorgabe S. 10'],
-      ['RT-06',2,'NEU','Systemeigenschaften & Modellbildung komplett','LTI, Kausalität & relativer Grad'],
-      ['RT-07',2,'NEU','Autonome Systeme & Eigenbewegungen','V03 · Eigenwerte & Ljapunow'],
-      ['RT-08',2,'NEU','Zustandsraum-Tiefe & Normalformen','V02/V03 · Transitionsmatrix & Formen'],
-      ['RT-09',2,'NEU','Laplace-Transformation & Partialbruchzerlegung','V04 · Vollständige Zeitlösung'],
-      ['RT-10',2,'NEU','Faltung, Grenzwertsätze & BIBO-Stabilität','V04 · Anfangs-/Endwertsatz'],
-      ['RT-11',2,'NEU','Minimale Realisierung & PN-Kürzung','V02/V06 · Integratoranzahl'],
-      ['RT-12',2,'NEU','Sensitivität & Stationäre Genauigkeit','V06/V07 · S/T & Regelabweichung'],
-      ['RT-13',2,'NEU','Systemidentifikation (Kleinste Fehlerquadrate)','V08 · Pseudoinverse & Rang'],
-      ['RT-14',2,'NEU','Hurwitz-Kriterium Grundlagen','V09 · Polynom bis Ordnung 4'],
-      ['RT-15',2,'NEU','Hurwitz-Parameterbereiche & Totzeit','V09 · Stabilitätsrand'],
-      ['RT-16',2,'NEU','Reglerentwurf I – Gütemaße & Dilemma','V10 · Einschwingzeit & Stellgrenzen'],
-      ['RT-17',2,'NEU','Einstellregeln & Schwingversuch','V10 · Wendetangente, CHR & ZN'],
-      ['RT-18',2,'NEU','Führungsgrößenfilter & Kompensation','V10/V11 · Filter G_F(s)'],
-      ['RT-19',2,'NEU','Steuerbarkeit, Beobachtbarkeit & Vorfilter','V11 · Kalman-Matrizen'],
-      ['RT-20',2,'NEU','Luenberger-Beobachter & Separation','V11 · Beobachterverstärkung l'],
-      ['RT-21',2,'NEU','Vermaschte Regelkreise I – Kaskade','V12 · Von innen nach außen'],
-      ['RT-22',2,'NEU','Vermaschte Regelkreise II – Vorsteuerung','V12 · Optimales G_A(s)'],
-      ['RT-23',2,'NEU','Zeitdiskrete Regelung I – Abtastung','V13 · Rückwärtsdifferenz'],
-      ['RT-24',2,'NEU','Zeitdiskrete Regelung II – Einheitskreis','V13 · Matrix A_d & |λ|<1'],
-      ['RT-25',2,'NEU','Kalman-Filter (Zustandsschätzung)','V14 · Prädiktion & Korrektur'],
-      ['RT-26',2,'NEU','Sonderthemen & Koffer-Übersichten','Windup & Nachschlageblätter'],
-      ['RT-27',2,'REVIEW','Meilenstein Koffer-Finalisierung','Register & 15-Sek-Suchtest'],
-      ['RT-28',3,'DRILL','Drill Aufgabe 1 (Modell & Vermaschung)','Wirkungsplan-Altklausuren'],
-      ['RT-29',3,'DRILL','Drill Aufgabe 2 (Bode & Nyquist)','Frequenzgang-Routine'],
-      ['RT-30',3,'DRILL','Drill Darstellungswechsel & Zuordnung','9 Systembeschreibungen'],
-      ['RT-31',3,'DRILL','Drill Polynome, Hurwitz & Einstellregeln','Stabilität & Reglerauslegung'],
-      ['RT-32',3,'DRILL','Drill Zustandsraum, Beobachter & Kalman','Ü3, Ü11, Ü14 Vertiefung'],
-      ['RT-33',3,'DRILL','Fragenteil-Intensivtag 1 (V01–V07)','Überprüfungsfragen Teil 1'],
-      ['RT-34',3,'DRILL','Fragenteil-Intensivtag 2 (V08–V14)','Überprüfungsfragen Teil 2'],
-      ['RT-35',3,'DRILL','Komplettklausur-Training 1 (RT/H20)','Genauigkeit vor Tempo'],
-      ['RT-36',3,'DRILL','Komplettklausur-Training 2 (RT/F21)','Lösungswege & Struktur'],
-      ['RT-37',3,'DRILL','Komplettklausur-Training 3 (RT/F22)','Mit lockerer Zeitmessung'],
-      ['RT-38',3,'DRILL','Komplettklausur-Training 4 (RT/H22)','Korrekturschema-Abgleich'],
-      ['RT-39',3,'DRILL','Selbstrechenübungen-Check (Ü1–Ü7)','Lücken schließen Teil 1'],
-      ['RT-40',3,'DRILL','Selbstrechenübungen-Check (Ü8–Ü14)','Lücken schließen Teil 2'],
-      ['RT-41',3,'DRILL','Komplettklausur-Training 5 (RT/F23)','Prüfungsnaher Durchlauf'],
-      ['RT-42',3,'DRILL','Komplettklausur-Training 6 (RT/H23)','Prüfungsnaher Durchlauf'],
-      ['RT-43',3,'DRILL','Spezial-Drill: Sichere Begründungen','Präzise Argumentationen'],
-      ['RT-44',3,'REVIEW','Koffer-Upgrade vor den Generalproben','Merkblatt & Markierungen'],
-      ['RT-45',4,'SIMULATION','Generalprobe 1: RT/F24 + Auswertung','Neues Klausurformat'],
-      ['RT-46',4,'DRILL','Deep-Dive & Nacharbeit RT/F24','Schwachstellen schließen'],
-      ['RT-47',4,'SIMULATION','Generalprobe 2: RT/H24 + Auswertung','Komplettdurchlauf'],
-      ['RT-48',4,'DRILL','Deep-Dive & Nacharbeit RT/H24','Koffer-Rezepte straffen'],
-      ['RT-49',4,'SIMULATION','Generalprobe 3: RT/F25 + Auswertung','Komplettdurchlauf'],
-      ['RT-50',4,'DRILL','Deep-Dive & Nacharbeit RT/F25','Kalman & Filter sichern'],
-      ['RT-51',4,'SIMULATION','Generalprobe 4: RT/H25 + Auswertung','Zeitgefühl festigen'],
-      ['RT-52',4,'DRILL','Deep-Dive & Nacharbeit RT/H25','Allpass & Beobachter'],
-      ['RT-53',4,'SIMULATION','Generalprobe 5: RT/F26 + Auswertung','Aktuelle Klausurgeneration'],
-      ['RT-54',4,'DRILL','Deep-Dive & Nacharbeit RT/F26','Aufschaltung & Hurwitz'],
-      ['RT-55',4,'SIMULATION','Generalprobe 6: RT/H26 (Gradmesser)','Neueste Altklausur'],
-      ['RT-56',4,'DRILL','Deep-Dive & Nacharbeit RT/H26','Letzte Details klären'],
-      ['RT-57',4,'SIMULATION','Generalprobe 7: Best-of-Training','Wackelthemen meistern'],
-      ['RT-58',4,'REVIEW','Großer Überprüfungsfragen-Abschluss','V01–V14 ruhig durchgehen'],
-      ['RT-59',4,'REVIEW','Feinschliff & Übersichtsblätter','Reduziertes Pensum'],
-      ['RT-60',4,'REVIEW','Vortag: Koffer packen & ab mittags frei!','Erholt in den 17.03.']
-    ].map(function (a) { return { id: a[0], phase: a[1], tag: a[2], title: a[3], hint: a[4] }; });
-
-    var DEFAULT_RECIPES = [
-      { id: 'r1', name: 'Vegane Erdnuss-Tofu-Bowl mit Brokkoli', diet: 'Vegan', ings: ['Tofu', 'Brokkoli', 'Reis', 'Erdnussmus'], benefit: 'Hohes pflanzliches Protein & gesunde Fette – top nach dem Sport.', url: 'https://www.chefkoch.de/rs/s0/vegane+erdnuss+tofu+bowl/Rezepte.html' },
-      { id: 'r2', name: 'Rote-Linsen-Dal mit Blattspinat', diet: 'Vegan', ings: ['Rote Linsen', 'Spinat', 'Kokosmilch', 'Tomaten', 'Reis'], benefit: 'Reich an Eisen & komplexen Kohlenhydraten für langen Fokus.', url: 'https://www.chefkoch.de/rs/s0/rote+linsen+dal+spinat/Rezepte.html' },
-      { id: 'r3', name: 'Kichererbsen-Süßkartoffel-Pfanne', diet: 'Vegan', ings: ['Kichererbsen', 'Süßkartoffel', 'Spinat', 'Avocado'], benefit: 'Langsame Energie & B-Vitamine ohne Nachmittagstief.', url: 'https://www.chefkoch.de/rs/s0/kichererbsen+suesskartoffel+pfanne/Rezepte.html' },
-      { id: 'r4', name: 'Brainfood-Porridge mit Beeren & Walnüssen', diet: 'Vegan', ings: ['Haferflocken', 'Beeren', 'Walnüsse', 'Erdnussmus'], benefit: 'Omega-3 & Beta-Glucane zum Start in den Fokus-Tag.', url: 'https://www.chefkoch.de/rs/s0/porridge+beeren+walnuesse/Rezepte.html' },
-      { id: 'r5', name: 'Vollkorn-Pasta mit Bohnen & Tomaten', diet: 'Vegan', ings: ['Nudeln', 'Bohnen', 'Tomaten', 'Brokkoli'], benefit: 'In 15 Min. fertig – liefert Eiweiß & Magnesium.', url: 'https://www.chefkoch.de/rs/s0/vollkornpasta+bohnen+tomaten/Rezepte.html' },
-      { id: 'r6', name: 'Tomaten-Kichererbsen-Pfanne mit Feta', diet: 'Vegetarisch', ings: ['Tomaten', 'Kichererbsen', 'Feta', 'Spinat'], benefit: 'Schnelles Abendessen mit viel Eisen & Ballaststoffen.', url: 'https://www.chefkoch.de/rs/s0/kichererbsen+tomaten+feta/Rezepte.html' }
-    ];
-
-    var DEFAULT_VIDEOS = [
-      { id: 'v1', mins: 10, title: '10 Min Ganzkörper & Core (ohne Geräte)', url: 'https://www.youtube.com/results?search_query=10+min+ganzk%C3%B6rper+workout+ohne+ger%C3%A4te' },
-      { id: 'v2', mins: 10, title: '10 Min Rücken & Nacken Mobility', url: 'https://www.youtube.com/results?search_query=10+min+r%C3%BCcken+nacken+mobility' },
-      { id: 'v3', mins: 20, title: '20 Min Krafttraining Zuhause – Full Body', url: 'https://www.youtube.com/results?search_query=20+min+krafttraining+zuhause+ohne+ger%C3%A4te' },
-      { id: 'v4', mins: 20, title: '20 Min Core, Beine & Stabilität', url: 'https://www.youtube.com/results?search_query=20+min+core+legs+workout+home' },
-      { id: 'v5', mins: 30, title: '30 Min Full Body Strength Session', url: 'https://www.youtube.com/results?search_query=30+min+full+body+strength+workout+no+equipment' },
-      { id: 'v6', mins: 30, title: '30 Min Kraft & Deep Stretch Kombi', url: 'https://www.youtube.com/results?search_query=30+min+strength+and+mobility+workout' }
-    ];
-
+    function autoThemeIdx() {
+      var h = new Date().getHours();
+      return h < 11 ? 0 : (h < 17 ? 1 : 2);
+    }
+    var CAT_META = {
+      learn: { icon: '⏱', label: 'Lernen' },
+      sport: { icon: '🏃', label: 'Sport' },
+      food:  { icon: '🥗', label: 'Ernährung' },
+      term:  { icon: '📅', label: 'Termin' }
+    };
     var HABITS = [
-      { key: 'water', short: '💧 Wasser', full: '💧 Genug Wasser' },
-      { key: 'protein', short: '🌱 Protein', full: '🌱 Pflanzl. Protein' },
-      { key: 'fresh', short: '🥦 Frisch', full: '🥦 Obst & Gemüse' },
-      { key: 'cooked', short: '🍳 Gekocht', full: '🍳 Frisch gekocht' }
+      { key: 'water',   short: '💧 Wasser',  full: '💧 2L Wasser getrunken' },
+      { key: 'protein', short: '🌱 Protein', full: '🌱 Pflanzliches Protein' },
+      { key: 'fresh',   short: '🥦 Gemüse',  full: '🥦 Obst & frisches Gemüse' },
+      { key: 'cooked',  short: '🍳 Gekocht', full: '🍳 Frisch & gesund gekocht' }
     ];
-
-    function toIso(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
-    function parseIso(s) { var p = s.split('-').map(Number); return new Date(p[0], p[1] - 1, p[2], 12, 0, 0); }
-    function addDays(iso, n) { var d = parseIso(iso); d.setDate(d.getDate() + n); return toIso(d); }
-    function getMonday(iso) { var d = parseIso(iso); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return toIso(d); }
-    function todayIso() { return toIso(new Date()); }
-    function fmt(n) { return Number(n || 0).toFixed(1).replace('.', ','); }
-    function fmtDe(iso, full) { return parseIso(iso).toLocaleDateString('de-DE', full ? { weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric' } : { day: '2-digit', month: '2-digit' }); }
-    function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
-    function autoThemeIdx() { var h = new Date().getHours(); return h < 11 ? 0 : (h < 18 ? 1 : 2); }
-
-    function jessySvg(w) {
-      var sz = w || 46;
-      return '<svg width="' + sz + '" height="' + Math.round(sz * 0.88) + '" viewBox="0 0 68 60" class="bob-anim drop-shadow-lg" aria-label="Jessy">' +
-        '<g class="jessy-tail"><path d="M50 35 Q62 24 58 17" stroke="#f7f4ed" stroke-width="5.5" stroke-linecap="round" fill="none"/></g>' +
-        '<rect x="21" y="44" width="4.8" height="11" rx="2.3" fill="#f7f4ed"/><rect x="28" y="45" width="4.8" height="10" rx="2.3" fill="#eae5dc"/>' +
-        '<rect x="42" y="45" width="4.8" height="10" rx="2.3" fill="#f7f4ed"/><rect x="48" y="44" width="4.8" height="11" rx="2.3" fill="#eae5dc"/>' +
-        '<ellipse cx="36" cy="37" rx="18" ry="11.2" fill="#f7f4ed"/>' +
-        '<circle cx="31" cy="35" r="5" fill="#7c5338"/><circle cx="44" cy="39" r="3.9" fill="#7c5338"/>' +
-        '<circle cx="19" cy="25" r="10.8" fill="#7c5338"/>' +
-        '<ellipse cx="11.5" cy="29" rx="4" ry="7.8" fill="#4e311f"/><ellipse cx="26.5" cy="28" rx="3.8" ry="7.4" fill="#4e311f"/>' +
-        '<ellipse cx="17.5" cy="29.5" rx="5" ry="4" fill="#f7f4ed"/>' +
-        '<circle cx="15" cy="23" r="1.9" fill="#141414"/><circle cx="21.5" cy="23" r="1.9" fill="#141414"/>' +
-        '<ellipse cx="17.5" cy="28.5" rx="2.2" ry="1.5" fill="#1e1510"/>' +
-        '<rect x="15" y="33.5" width="11" height="3" rx="1.5" fill="#34d399"/>' +
+    function jessySvg(sz) {
+      var s = Number(sz) || 40;
+      return '<svg width="' + s + '" height="' + Math.round(s * 0.85) + '" viewBox="0 0 64 54" aria-hidden="true" class="drop-shadow-md">' +
+        '<g class="jessy-tail"><line x1="48" y1="32" x2="57" y2="21" stroke="#f7f4ec" stroke-width="4.5" stroke-linecap="round"/></g>' +
+        '<rect x="24" y="36" width="5" height="12" rx="2.5" fill="#e8e3d9"/>' +
+        '<rect x="39" y="36" width="5" height="12" rx="2.5" fill="#e8e3d9"/>' +
+        '<ellipse cx="36" cy="33" rx="15" ry="9" fill="#f7f4ec"/>' +
+        '<circle cx="34" cy="31" r="4" fill="#7e5438"/><circle cx="44" cy="35" r="3" fill="#7e5438"/>' +
+        '<rect x="21" y="36" width="5" height="13" rx="2.5" fill="#f7f4ec"/>' +
+        '<rect x="43" y="36" width="5" height="13" rx="2.5" fill="#f7f4ec"/>' +
+        '<circle cx="19" cy="22" r="10.5" fill="#7e5438"/>' +
+        '<ellipse cx="10.5" cy="24" rx="3.8" ry="7.5" fill="#583824"/><ellipse cx="27.5" cy="24" rx="3.8" ry="7.5" fill="#583824"/>' +
+        '<ellipse cx="19" cy="25.5" rx="5" ry="3.8" fill="#f7f4ec"/>' +
+        '<circle cx="15.5" cy="20" r="1.6" fill="#141414"/><circle cx="22.5" cy="20" r="1.6" fill="#141414"/>' +
+        '<circle cx="16" cy="19.5" r="0.6" fill="#ffffff"/><circle cx="23" cy="19.5" r="0.6" fill="#ffffff"/>' +
+        '<ellipse cx="19" cy="24.2" rx="2" ry="1.3" fill="#1e1612"/>' +
+        '<rect x="14" y="29.5" width="11" height="3.2" rx="1.6" fill="#5eead4"/>' +
+        '<circle cx="19.5" cy="33.5" r="1.6" fill="#e9c46a"/>' +
       '</svg>';
     }
 
-    function defaultPlan(person, iso) {
-      return person === 'Karo'
-        ? [{ id: 'k1_' + iso, time: '09:30', title: 'Fokus-Session', done: false }, { id: 'k2_' + iso, time: '17:30', title: 'Runde mit Jessy & Sport', done: false }]
-        : [{ id: 'd1_' + iso, time: '09:00', title: 'Fokus-Block 1 (mit Notebook)', done: false }, { id: 'd2_' + iso, time: '11:30', title: 'Fokus-Block 2 (Vertiefung)', done: false }, { id: 'd3_' + iso, time: '17:30', title: 'Runde mit Jessy & Sport', done: false }];
+    /* 60 Regelungstechnik-Einheiten (RT-01 bis RT-60, nur für Dominik) */
+    var RT_RAW = [
+      ['REVIEW', 'Wirkungspläne & Linearisierung konsolidieren', 'V01/V02 & Koffer-S. 2/4–5'],
+      ['BASICS', 'Differentialgleichungen & Arbeitspunkt', 'Übung 1 + Linearisierung um Ruhelage'],
+      ['LAPLACE', 'Laplace-Transformation & Korrespondenzen', 'Partialbruchzerlegung & Grenzwertsätze'],
+      ['UTF', 'Übertragungsfunktion G(s) & Pol-Nullstellen', 'Vom Zeitbereich in den Bildbereich'],
+      ['GLIEDER', 'Elementarglieder: P-, I-, D- & PT1-Verhalten', 'Sprung- & Impulsantworten zeichnen'],
+      ['PT2', 'PT2-Schwingungsglied & Totzeitglied', 'Dämpfungsgrad d, Kennkreisfrequenz & Überschwingen'],
+      ['BLOCK', 'Blockschaltbild-Algebra & Vereinfachung', 'Reihen-, Parallel- & Kreisstruktur umformen'],
+      ['KREIS', 'Führungs- & Störübertragungsfunktion', 'Standardregelkreis komplett herleiten'],
+      ['STATION', 'Stationäres Verhalten & bleibende Regelabweichung', 'Endwertsatz bei Sprung- und Rampeneingang'],
+      ['ÜBUNG', 'Intensiv-Übung Block 1–9 (Zeit- & Bildbereich)', 'Rechenroutine + Koffer-Formelblatt prüfen'],
+      ['STAB', 'Stabilitätsbegriff & Polstellenlage in s-Ebene', 'BIBO-Stabilität & asymptotische Stabilität'],
+      ['HURWITZ', 'Hurwitz- & Routh-Stabilitätskriterium', 'Stabilitätsgrenzen parameterabhängig berechnen'],
+      ['FREQ', 'Frequenzgang G(jω) & harmonische Anregung', 'Betrag und Phase aus Übertragungsfunktion'],
+      ['ORTSK', 'Ortskurve konstruieren & ablesen', 'Achsenschnittpunkte, ω→0 und ω→∞'],
+      ['BODE-1', 'Bode-Diagramm: Amplitudengang-Asymptoten', 'Knickfrequenzen & dB-Steigungen skizzieren'],
+      ['BODE-2', 'Bode-Diagramm: Phasengang & Totzeit', 'Phasenverlauf sauber zeichnen & kombinieren'],
+      ['BODE-3', 'Identifikation von G(s) aus gemessenem Bode-Plot', 'Klausurtypische Rückwärts-Aufgabe'],
+      ['NYQ-1', 'Vereinfachtes Nyquist-Kriterium & kritischer Punkt', 'Phasenreserve φR und Amplitudenreserve AR'],
+      ['NYQ-2', 'Allgemeines Nyquist-Kriterium (instabile Strecke)', 'Umlaufzahl & offene Pole in rechter Halbebene'],
+      ['ÜBUNG', 'Intensiv-Übung Frequenzbereich & Nyquist', '2 komplette Klausuraufgaben auf Zeit'],
+      ['REGLER', 'Idealer & realer PID-Regler im Vergleich', 'Zeitkonstanten Tn, Tv & Realisierbarkeit'],
+      ['KOMP', ' Reglerentwurf durch Pol-Nullstellen-Kompensation', 'Betragsoptimum & Symmetrisches Optimum'],
+      ['BODE-ENT', 'Frequenzkennlinien-Entwurf auf Phasenreserve', 'Lead-/Lag-Korrektur im Bode-Diagramm'],
+      ['EINSTELL', 'Einstellregeln (Ziegler-Nichols, Chien-Hrones-Reswick)', 'Schwingversuch & Wendetangentenverfahren'],
+      ['ANTIW', 'Stellgrößenbeschränkung & Anti-Windup', 'Praktische Reglereffekte verstehen'],
+      ['WOK-1', 'Wurzelortskurve (WOK): Grundregeln 1–5', 'Reelle Achse, Asymptoten & Wurzel-Schwerpunkt'],
+      ['WOK-2', 'WOK: Verzweigungspunkte & Imaginärachsen-Schnitt', 'Kritische Verstärkung K_krit bestimmen'],
+      ['WOK-3', 'Reglerauslegung mithilfe der Wurzelortskurve', 'Zusätzliche Pole & Nullstellen gezielt setzen'],
+      ['STRUK-1', 'Kaskadenregelung: Hilfsregelgröße & Entwurf', 'Innenkreis vor Außenkreis auslegen'],
+      ['STRUK-2', 'Vorsteuerung & Störgrößenaufschaltung', 'Zwei-Freiheitsgrade-Struktur berechnen'],
+      ['ÜBUNG', 'Zwischen-Check Strukturmaßnahmen & WOK', 'Koffer-Register aktualisieren'],
+      ['ZR-1', 'Zustandsraumdarstellung (A, b, c^T, d)', 'Nichtlineare Systeme auf Zustandsform bringen'],
+      ['ZR-2', 'Regelungs-, Beobachtungs- & Jordan-Normalform', 'Umrechnung zwischen G(s) und Zustandsraum'],
+      ['ZR-3', 'Transitionsmatrix Φ(t) = e^(At) & Lösung', 'Laplace-Weg (sI - A)^(-1) sicher rechnen'],
+      ['ZR-4', 'Eigenwerte, Stabilität & Zustandstransformation', 'Invarianz der Übertragungsfunktion'],
+      ['STEUER', 'Steuerbarkeit nach Kalman (Q_S-Matrix)', 'Rangprüfung & Hautus-Kriterium'],
+      ['BEOB', 'Beobachtbarkeit nach Kalman (Q_B-Matrix)', 'Dualität & strukturelle Eigenschaften'],
+      ['POLV-1', 'Zustandsrückführung & Polvorgabe (direkt)', 'Koeffizientenvergleich des char. Polynoms'],
+      ['POLV-2', 'Formel von Ackermann für Reglervektor k^T', 'Schnelle Berechnung für n=2 und n=3'],
+      ['VORFIL', 'Vorfilter V zur stationären Genauigkeit', 'Führungsverhalten auf V = 1/(c^T(-A+bk^T)^(-1)b)'],
+      ['PI-ZR', 'PI-Zustandsregler mit Integrator-Erweiterung', 'Störgrößenunterdrückung im Zustandsraum'],
+      ['LUEN-1', 'Luenberger-Beobachter & Fehlersystem', 'Beobachterverstärkung l per Polvorgabe'],
+      ['LUEN-2', 'Separationsprinzip (Regler + Beobachter)', 'Gesamtsystem-Eigenwerte nachweisen'],
+      ['ÜBUNG', 'Intensiv-Übung Zustandsraum komplett', 'Von DGL bis Ackermann & Beobachter'],
+      ['DISKRET', 'Grundlagen Abtastsysteme & Halteglied', 'Quasikontinuierliche Betrachtung & Totzeit-Näherung'],
+      ['NICHTLIN', 'Kennlinien-Glieder & Beschreibungsfunktion (Überblick)', 'Sättigung, Hysterese & Grenzzyklen'],
+      ['KOFFER-1', 'Klausurkoffer-Check: Rezeptblätter Modell & Bode', 'Schritt-für-Schritt-Kochrezepte verfeinern'],
+      ['KOFFER-2', 'Klausurkoffer-Check: Rezeptblätter WOK & Zustandsraum', 'Rechenschemata & Vorzeichenfallen markieren'],
+      ['ALT-1', 'Altklausur 1 – Teil A (Modellierung & Zeitbereich)', 'Unter Echtzeitbedingungen lösen'],
+      ['ALT-1B', 'Altklausur 1 – Teil B (Frequenzbereich & ZR) + Korrektur', 'Fehlerprotokoll ins Koffer-Blatt eintragen'],
+      ['ALT-2', 'Altklausur 2 – Komplettdurchlauf auf Zeit', '90/120 Min Simulation ohne Unterbrechung'],
+      ['ALT-2B', 'Altklausur 2 – Nachbereitung & Schwachstellen-Drill', 'Unsichere Aufgabentypen gezielt wiederholen'],
+      ['ALT-3', 'Altklausur 3 – Komplettdurchlauf auf Zeit', 'Fokus auf Tempo & saubere Skizzen'],
+      ['ALT-3B', 'Altklausur 3 – Fehleranalyse & Sonderfälle', 'Totzeit, instabile Pole & Parametergrenzen'],
+      ['ALT-4', 'Altklausur 4 – Komplettdurchlauf auf Zeit', 'Prüfungsroutine festigen'],
+      ['ALT-4B', 'Altklausur 4 – Feinschliff & Schnellchecks', 'Dimensions- und Grenzwertproben üben'],
+      ['DRILL-1', 'Speed-Drill: Bode-Skizzen & Nyquist in 15 Minuten', 'Sichere Punkte im Frequenzbereich'],
+      ['DRILL-2', 'Speed-Drill: Kalman, Ackermann & Vorfilter', 'Fehlerfreie 3x3-Matrizenrechnung'],
+      ['GENERAL', 'Generalprobe mit komplettem Klausurkoffer', 'Letzter Volltest + Koffer final packen'],
+      ['RUHE', 'Leichtes Durchblättern & Koffer bereitlegen', 'Früh schlafen – morgen entspannt abliefern!']
+    ];
+    var RT_UNITS = RT_RAW.map(function (row, idx) {
+      return { id: 'RT-' + String(idx + 1).padStart(2, '0'), tag: row[0], title: row[1], hint: row[2] };
+    });
+
+    /* Vorinstallierte Workouts & Brainfood-Rezepte */
+    var DEFAULT_VIDEOS = [
+      { id: 'v10_1', mins: 10, title: '10 Min Ganzkörper & Core (ohne Geräte)', url: 'https://www.youtube.com/results?search_query=10+min+full+body+core+workout+no+equipment' },
+      { id: 'v10_2', mins: 10, title: '10 Min Rücken & Mobility Reset', url: 'https://www.youtube.com/results?search_query=10+min+mobility+back+stretch' },
+      { id: 'v20_1', mins: 20, title: '20 Min Full Body Kraft (ohne Equipment)', url: 'https://www.youtube.com/results?search_query=20+min+full+body+strength+no+equipment' },
+      { id: 'v20_2', mins: 20, title: '20 Min Yoga Flow für Fokus & Energie', url: 'https://www.youtube.com/results?search_query=20+min+vinyasa+yoga+flow' },
+      { id: 'v30_1', mins: 30, title: '30 Min Ganzkörper-Krafttraining zuhause', url: 'https://www.youtube.com/results?search_query=30+min+full+body+home+workout+no+equipment' },
+      { id: 'v30_2', mins: 30, title: '30 Min Deep Stretch & Abend-Yoga', url: 'https://www.youtube.com/results?search_query=30+min+deep+stretch+yoga' }
+    ];
+
+    var DEFAULT_RECIPES = [
+      { id: 'r1', name: 'Cremiges Rote-Linsen-Dal mit Spinat', diet: 'Vegan', ings: ['Rote Linsen', 'Spinat', 'Kokosmilch', 'Tomaten', 'Reis'], benefit: 'Komplexe Kohlenhydrate & Eisen für konstante Konzentration.', url: 'https://www.chefkoch.de/rs/s0/rote+linsen+dal+spinat/Rezepte.html' },
+      { id: 'r2', name: 'Knusprige Erdnuss-Tofu-Bowl mit Brokkoli', diet: 'Vegan', ings: ['Tofu', 'Brokkoli', 'Reis', 'Erdnussmus'], benefit: 'Viel pflanzliches Protein & gesunde Fettsäuren ohne Mittagstief.', url: 'https://www.chefkoch.de/rs/s0/erdnuss+tofu+brokkoli+bowl/Rezepte.html' },
+      { id: 'r3', name: 'Geröstete Kichererbsen-Süßkartoffel-Pfanne', diet: 'Vegan', ings: ['Süßkartoffel', 'Kichererbsen', 'Spinat', 'Avocado'], benefit: 'Langsame Energie & B-Vitamine für lange Lerntage.', url: 'https://www.chefkoch.de/rs/s0/suesskartoffel+kichererbsen+spinat/Rezepte.html' },
+      { id: 'r4', name: 'Mediterrane Pasta mit Tomaten, Spinat & Feta', diet: 'Vegetarisch', ings: ['Nudeln', 'Tomaten', 'Spinat', 'Feta'], benefit: 'In 15 Minuten fertig – ideal für gemeinsame Feierabende.', url: 'https://www.chefkoch.de/rs/s0/pasta+tomaten+spinat+feta/Rezepte.html' },
+      { id: 'r5', name: 'Warmes Brainfood-Porridge mit Erdnussmus', diet: 'Vegan', ings: ['Haferflocken', 'Erdnussmus'], benefit: 'Stabiler Blutzucker für den ersten Fokus-Block am Morgen.', url: 'https://www.chefkoch.de/rs/s0/porridge+erdnussmus/Rezepte.html' },
+      { id: 'r6', name: 'Schnelles Bohnen-Chili mit Reis & Avocado', diet: 'Vegan', ings: ['Bohnen', 'Tomaten', 'Reis', 'Avocado'], benefit: 'Ballaststoffreich & perfekt zum Vorkochen für 2 Tage.', url: 'https://www.chefkoch.de/rs/s0/veganes+bohnen+chili/Rezepte.html' },
+      { id: 'r7', name: 'Kokos-Kichererbsen-Curry mit Brokkoli', diet: 'Vegan', ings: ['Kichererbsen', 'Kokosmilch', 'Brokkoli', 'Reis'], benefit: 'Wärmendes Soulfood mit viel Vitamin C & Eiweiß.', url: 'https://www.chefkoch.de/rs/s0/kichererbsen+kokos+curry+brokkoli/Rezepte.html' },
+      { id: 'r8', name: 'Würziger Tofu-Scramble mit Tomaten & Avocado', diet: 'Vegan', ings: ['Tofu', 'Tomaten', 'Spinat', 'Avocado'], benefit: 'Proteinreiches Schnellgericht in unter 12 Minuten.', url: 'https://www.chefkoch.de/rs/s0/tofu+scramble/Rezepte.html' }
+    ];
+
+    var DEVICE_ID = (function () {
+      try {
+        var existing = sessionStorage.getItem(SESSION_DEV_KEY);
+        if (existing) return existing;
+        var created = 'dev_' + Math.random().toString(36).slice(2, 8) + '_' + Date.now().toString(36).slice(-4);
+        sessionStorage.setItem(SESSION_DEV_KEY, created);
+        return created;
+      } catch (e) {
+        return 'dev_' + Math.random().toString(36).slice(2, 10);
+      }
+    })();
+
+    function loadDevicePrefs() {
+      try {
+        var raw = localStorage.getItem(DEVICE_PREF_KEY);
+        return raw ? JSON.parse(raw) : {};
+      } catch (e) { return {}; }
+    }
+
+    function saveDevicePrefs() {
+      try {
+        localStorage.setItem(DEVICE_PREF_KEY, JSON.stringify({
+          user: state.user,
+          themeIdx: state.themeIdx,
+          themeAuto: state.themeAuto,
+          notifySystem: Boolean(state.notifySystem),
+          cloud: state.cloud
+        }));
+      } catch (e) {}
+    }
+
+    function parseFirebaseInput(raw) {
+      var str = String(raw || '').trim();
+      if (!str) return null;
+      try {
+        var direct = JSON.parse(str);
+        if (direct && direct.apiKey && direct.projectId) return direct;
+      } catch (e) {}
+      var extracted = {};
+      var rx = /([a-zA-Z0-9_]+)\s*:\s*["']([^"']+)["']/g;
+      var m;
+      while ((m = rx.exec(str)) !== null) {
+        extracted[m[1]] = m[2];
+      }
+      if (extracted.apiKey && extracted.projectId) return extracted;
+      return null;
+    }
+
+    function inferCat(title) {
+      var t = String(title || '').toLowerCase();
+      if (/fokus|notebook|rt-|lernen|klausur|übung/.test(t)) return 'learn';
+      if (/joggen|sport|workout|kraft|yoga|meditation|runde mit jessy|laufen|rad/.test(t)) return 'sport';
+      if (/kochen|essen|rezept|bowl|dal|pasta|porridge|pfanne|frühstück/.test(t)) return 'food';
+      return 'term';
     }
 
     function createDefaultState() {
+      var td = todayIso();
       return {
+        meta: { rev: 1, updatedAt: 0, updatedBy: 'Dominik', deviceId: DEVICE_ID, lastAction: '' },
         user: 'Dominik',
         themeIdx: autoThemeIdx(),
         themeAuto: true,
+        notifySystem: false,
+        activityFeed: [],
         goalsCfg: {
           Dominik: { focusHours: 6.0, focusPeriod: 'day', plusBank: 0.0, foodDays: 22, foodPeriod: 'month' },
           Karo: { focusHours: 15.0, focusPeriod: 'week', plusBank: 0.0, foodDays: 5, foodPeriod: 'week' }
@@ -803,14 +1003,24 @@
         rtOrder: null,
         blockers: { b1Name: 'Nebenklausur 1', b1Date: '2027-02-04', b1Len: 3, b2Name: 'Nebenklausur 2', b2Date: '2027-02-18', b2Len: 3 },
         days: {},
+        calendarEvents: [
+          { id: 'ev_init_1', date: td, time: '09:00', title: 'Fokus-Block 1 (mit Notebook)', category: 'learn', scope: 'Dominik', done: false },
+          { id: 'ev_init_2', date: td, time: '11:30', title: 'Fokus-Block 2 (Vertiefung)', category: 'learn', scope: 'Dominik', done: false },
+          { id: 'ev_init_3', date: td, time: '09:30', title: 'Fokus-Session', category: 'learn', scope: 'Karo', done: false },
+          { id: 'ev_init_4', date: td, time: '17:30', title: 'Runde mit Jessy & Bewegung', category: 'sport', scope: 'both', done: false }
+        ],
+        mealProposals: [],
+        weeklyMeals: [],
+        shoppingCustom: [],
+        shoppingChecked: {},
         planDom: {},
         planKaro: {},
+        migratedLegacyPlans: true,
         tracks: [
           { id: 'run', icon: '🏃', name: 'Joggen', unit: 'km', step: 0.5, max: 20, goalDominik: 10, goalKaro: 6, doneDominik: 0, doneKaro: 0 },
           { id: 'kraft', icon: '💪', name: 'Kraft', unit: '×', step: 1, max: 6, goalDominik: 3, goalKaro: 2, doneDominik: 0, doneKaro: 0 },
           { id: 'yoga', icon: '🧘', name: 'Yoga', unit: 'Min', step: 5, max: 90, goalDominik: 45, goalKaro: 90, doneDominik: 0, doneKaro: 0 }
         ],
-        feed: [],
         videos: DEFAULT_VIDEOS,
         recipes: DEFAULT_RECIPES,
         fridge: ['Tofu', 'Rote Linsen', 'Spinat', 'Reis'],
@@ -827,28 +1037,183 @@
 
     var state = (function () {
       var def = createDefaultState();
+      var devPref = loadDevicePrefs();
       try {
         var s = localStorage.getItem(STORAGE_KEY);
-        if (!s) return def;
+        if (!s) {
+          if (devPref.user) def.user = devPref.user;
+          if (devPref.cloud) def.cloud = Object.assign({}, def.cloud, devPref.cloud);
+          return def;
+        }
         var p = JSON.parse(s);
-        return Object.assign({}, def, p, {
+        var merged = Object.assign({}, def, p, {
+          meta: Object.assign({}, def.meta, p.meta),
+          user: devPref.user || p.user || def.user,
+          themeIdx: typeof devPref.themeIdx === 'number' ? devPref.themeIdx : (p.themeIdx != null ? p.themeIdx : def.themeIdx),
+          themeAuto: typeof devPref.themeAuto === 'boolean' ? devPref.themeAuto : (p.themeAuto != null ? p.themeAuto : def.themeAuto),
+          notifySystem: typeof devPref.notifySystem === 'boolean' ? devPref.notifySystem : Boolean(p.notifySystem),
+          activityFeed: Array.isArray(p.activityFeed) ? p.activityFeed : [],
           goalsCfg: {
             Dominik: Object.assign({}, def.goalsCfg.Dominik, p.goalsCfg && p.goalsCfg.Dominik),
             Karo: Object.assign({}, def.goalsCfg.Karo, p.goalsCfg && p.goalsCfg.Karo)
           },
           blockers: Object.assign({}, def.blockers, p.blockers),
-          cloud: Object.assign({}, def.cloud, p.cloud)
+          cloud: Object.assign({}, def.cloud, p.cloud, devPref.cloud || {}),
+          tracks: (Array.isArray(p.tracks) && p.tracks.length) ? p.tracks : def.tracks,
+          videos: (Array.isArray(p.videos) && p.videos.length) ? p.videos : def.videos,
+          recipes: (Array.isArray(p.recipes) && p.recipes.length) ? p.recipes : def.recipes,
+          calendarEvents: Array.isArray(p.calendarEvents) ? p.calendarEvents : def.calendarEvents,
+          mealProposals: Array.isArray(p.mealProposals) ? p.mealProposals : [],
+          weeklyMeals: Array.isArray(p.weeklyMeals) ? p.weeklyMeals : [],
+          shoppingCustom: Array.isArray(p.shoppingCustom) ? p.shoppingCustom : [],
+          shoppingChecked: p.shoppingChecked || {}
         });
+        if (!p.migratedLegacyPlans) {
+          var seen = {};
+          merged.calendarEvents.forEach(function (ev) { seen[ev.id] = 1; });
+          ['Dominik', 'Karo'].forEach(function (who) {
+            var src = who === 'Karo' ? (p.planKaro || {}) : (p.planDom || {});
+            Object.keys(src).forEach(function (iso) {
+              (src[iso] || []).forEach(function (it) {
+                var cid = 'mig_' + who + '_' + it.id;
+                if (!seen[cid]) {
+                  seen[cid] = 1;
+                  merged.calendarEvents.push({
+                    id: cid, date: iso, time: it.time || '10:00', title: it.title || 'Eintrag',
+                    category: inferCat(it.title), scope: who, done: Boolean(it.done)
+                  });
+                }
+              });
+            });
+          });
+          merged.migratedLegacyPlans = true;
+        }
+        return merged;
       } catch (e) { return def; }
     })();
 
     var ui = {
-      tab: 'home', slide: 0, planDate: todayIso(), calSpan: 28, calCursor: todayIso(), retroDate: todayIso(),
+      tab: 'home', tabHistory: ['home'], slide: 0,
+      planDate: todayIso(), homeCalView: 'day', homeMonthCursor: todayIso().slice(0, 7) + '-01', homeCatFilter: 'all', cameFromMonth: false,
+      calSpan: 28, calCursor: todayIso(), retroDate: todayIso(),
       editRecipeLinkId: null, kraftMins: 10,
       workMins: 25, breakMins: 5, isWork: true, totalSec: 1500, leftSec: 1500, timerId: null, wakeLock: null,
       lofiOn: false, lofiCtx: null, lofiTimer: null, lofiSrcs: [],
       medId: null, medLeft: 600, medCtx: null, medSrcs: [], medBowlId: null,
-      gcalToken: null
+      gcalToken: null, suppressPush: false,
+      syncMode: 'local', syncDetail: 'Lokaler Tab-Sync aktiv', syncUid: '', lastAppliedAt: Number(state.meta.updatedAt) || 0, liveBannerTimer: null
+    };
+
+    var SYNC_KEYS = [
+      'meta', 'activityFeed', 'goalsCfg', 'rtDone', 'rtOrder', 'blockers',
+      'days', 'calendarEvents', 'mealProposals', 'weeklyMeals',
+      'shoppingCustom', 'shoppingChecked', 'tracks', 'videos',
+      'recipes', 'fridge', 'jessySteps', 'goalCards', 'goalArchive'
+    ];
+
+    function buildSharedPayload() {
+      var out = {};
+      SYNC_KEYS.forEach(function (k) { out[k] = state[k]; });
+      return out;
+    }
+
+    var liveChannel = null;
+    try {
+      if ('BroadcastChannel' in window) {
+        liveChannel = new BroadcastChannel('jessy_focus_live_room');
+        liveChannel.onmessage = function (ev) {
+          if (ev && ev.data && ev.data.room === (state.cloud.room || 'dominik-karo-jessy')) {
+            window.JessySyncBridge.applyRemoteState(ev.data.payload, 'Tab-Sync');
+          }
+        };
+      }
+    } catch (e) {}
+
+    function showLiveUpdateBanner(meta) {
+      if (!meta || !meta.lastAction) return;
+      var actor = meta.updatedBy || 'Partner';
+      var titleEl = document.getElementById('liveBannerTitle');
+      var subEl = document.getElementById('liveBannerSub');
+      var wrapEl = document.getElementById('liveBannerWrap');
+      if (titleEl && subEl && wrapEl) {
+        titleEl.textContent = actor + ' hat gerade aktualisiert';
+        subEl.textContent = meta.lastAction + ' · ' + new Date(meta.updatedAt || Date.now()).toTimeString().slice(0, 5) + ' Uhr';
+        wrapEl.classList.remove('hidden');
+        clearTimeout(ui.liveBannerTimer);
+        ui.liveBannerTimer = setTimeout(function () { wrapEl.classList.add('hidden'); }, 6500);
+      }
+      if (state.notifySystem && 'Notification' in window && Notification.permission === 'granted' && document.hidden) {
+        try {
+          new Notification('Jessy Focus · ' + actor, { body: meta.lastAction, icon: './icons/icon-192.png' });
+        } catch (e) {}
+      }
+    }
+
+    function renderSyncStatusBadge() {
+      var dot = document.getElementById('syncStatusDot');
+      var txt = document.getElementById('syncStatusTxt');
+      if (!dot || !txt) return;
+      if (ui.syncMode === 'cloud') {
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0';
+        txt.textContent = 'Live';
+      } else if (ui.syncMode === 'connecting') {
+        dot.className = 'w-2 h-2 rounded-full bg-amber-300 animate-pulse shrink-0';
+        txt.textContent = 'Sync…';
+      } else if (ui.syncMode === 'error') {
+        dot.className = 'w-2 h-2 rounded-full bg-rose-400 shrink-0';
+        txt.textContent = 'Fehler';
+      } else {
+        dot.className = 'w-2 h-2 rounded-full bg-sky-400 shrink-0';
+        txt.textContent = 'Lokal';
+      }
+      var modalStatus = document.getElementById('mSyncStatusLine');
+      if (modalStatus) modalStatus.textContent = ui.syncDetail + (ui.syncUid ? ' · UID: ' + ui.syncUid : '');
+    }
+
+    window.JessySyncBridge = {
+      onLocalChange: null,
+      reconnect: null,
+      getDeviceId: function () { return DEVICE_ID; },
+      getSharedPayload: buildSharedPayload,
+      getCloudSetup: function () {
+        var customCfg = parseFirebaseInput(state.cloud.firebaseJson);
+        return {
+          customConfig: customCfg,
+          room: (state.cloud.room || 'dominik-karo-jessy').trim().toLowerCase().replace(/[^a-z0-9_-]/g, '-'),
+          updatedAt: Number(state.meta.updatedAt) || 0
+        };
+      },
+      setStatus: function (mode, detail, uid) {
+        ui.syncMode = mode || 'local';
+        ui.syncDetail = detail || '';
+        if (uid != null) ui.syncUid = uid;
+        renderSyncStatusBadge();
+      },
+      applyRemoteState: function (remoteState, originLabel) {
+        if (!remoteState || !remoteState.meta) return;
+        if (remoteState.meta.deviceId && remoteState.meta.deviceId === DEVICE_ID) return;
+        var remTs = Number(remoteState.meta.updatedAt) || 0;
+        var locTs = Number(state.meta.updatedAt) || 0;
+        if (remTs > 0 && remTs <= ui.lastAppliedAt && locTs > 0) return;
+        if (locTs > 0 && remTs > 0 && remTs < locTs) return;
+
+        ui.lastAppliedAt = Math.max(ui.lastAppliedAt, remTs);
+        var keepUser = state.user, keepTheme = state.themeIdx, keepAuto = state.themeAuto, keepCloud = state.cloud, keepNotify = state.notifySystem;
+        SYNC_KEYS.forEach(function (k) {
+          if (remoteState[k] !== undefined) state[k] = remoteState[k];
+        });
+        state.user = keepUser;
+        state.themeIdx = keepTheme;
+        state.themeAuto = keepAuto;
+        state.cloud = keepCloud;
+        state.notifySystem = keepNotify;
+
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+        renderAll();
+        if (originLabel !== 'Initial') {
+          showLiveUpdateBanner(remoteState.meta);
+        }
+      }
     };
 
     function ensureDay(iso) {
@@ -860,15 +1225,78 @@
           logs: []
         };
       }
-      if (!state.planDom[iso]) state.planDom[iso] = defaultPlan('Dominik', iso);
-      if (!state.planKaro[iso]) state.planKaro[iso] = defaultPlan('Karo', iso);
       return state.days[iso];
     }
 
-    function save() {
+    function save(actionDesc, localOnly) {
+      saveDevicePrefs();
+      if (!localOnly) {
+        var now = Date.now();
+        state.meta.rev = (Number(state.meta.rev) || 0) + 1;
+        state.meta.updatedAt = now;
+        state.meta.updatedBy = state.user;
+        state.meta.deviceId = DEVICE_ID;
+        if (actionDesc) {
+          state.meta.lastAction = actionDesc;
+          if (!Array.isArray(state.activityFeed)) state.activityFeed = [];
+          state.activityFeed.unshift({
+            id: 'act_' + now,
+            time: new Date(now).toTimeString().slice(0, 5),
+            actor: state.user,
+            text: actionDesc
+          });
+          if (state.activityFeed.length > 12) state.activityFeed = state.activityFeed.slice(0, 12);
+        }
+        ui.lastAppliedAt = now;
+      }
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      if (!localOnly) {
+        if (liveChannel) {
+          try { liveChannel.postMessage({ room: state.cloud.room || 'dominik-karo-jessy', payload: buildSharedPayload() }); } catch (e) {}
+        }
+        if (typeof window.JessySyncBridge.onLocalChange === 'function') {
+          try { window.JessySyncBridge.onLocalChange(buildSharedPayload()); } catch (e) {}
+        }
+      }
       renderAll();
     }
+
+    /* Android Zurück-Taste */
+    function pushNavState(tag) {
+      if (ui.suppressPush) return;
+      try { history.pushState({ jf: tag || 'nav' }, ''); } catch (e) {}
+    }
+    try { history.replaceState({ jf: 'root' }, ''); } catch (e) {}
+
+    window.addEventListener('popstate', function () {
+      ui.suppressPush = true;
+      try {
+        if (!document.getElementById('zenOverlay').classList.contains('hidden')) {
+          closeZen(true);
+        } else if (!document.getElementById('medOverlay').classList.contains('hidden')) {
+          closeMedFullscreen(true);
+        } else if (!document.getElementById('modalBackdrop').classList.contains('hidden')) {
+          closeModal(true);
+        } else if (!document.getElementById('blockFormWrap').classList.contains('hidden')) {
+          document.getElementById('blockFormWrap').classList.add('hidden');
+        } else if (ui.tab === 'home' && ui.homeCalView === 'day' && ui.cameFromMonth) {
+          ui.cameFromMonth = false;
+          ui.homeCalView = 'month';
+          renderHomeCalendar();
+        } else if (ui.tab === 'home' && ui.homeCalView === 'month') {
+          ui.homeCalView = 'day';
+          renderHomeCalendar();
+        } else if (ui.tabHistory.length > 1) {
+          ui.tabHistory.pop();
+          var prevTab = ui.tabHistory[ui.tabHistory.length - 1] || 'home';
+          switchTab(prevTab, true);
+        } else if (ui.tab !== 'home') {
+          switchTab('home', true);
+        }
+      } finally {
+        ui.suppressPush = false;
+      }
+    });
 
     var toastT = null;
     function showToast(msg) {
@@ -876,19 +1304,20 @@
       el.textContent = msg;
       el.classList.remove('hidden');
       clearTimeout(toastT);
-      toastT = setTimeout(function () { el.classList.add('hidden'); }, 2400);
+      toastT = setTimeout(function () { el.classList.add('hidden'); }, 2600);
     }
 
     function showModal(html) {
       document.getElementById('modalBox').innerHTML = html;
       document.getElementById('modalBackdrop').classList.remove('hidden');
+      pushNavState('modal');
     }
     function closeModal() {
       document.getElementById('modalBackdrop').classList.add('hidden');
       document.getElementById('modalBox').innerHTML = '';
     }
 
-    /* RT Queue & Kalender */
+    /* RT Queue & Kalender-Helfer */
     var HOLIDAYS = { '2026-12-24': 1, '2026-12-25': 1, '2026-12-26': 1, '2026-12-31': 1, '2027-01-01': 1 };
     function orderedRtUnits() {
       if (!state.rtOrder) return RT_UNITS;
@@ -909,7 +1338,7 @@
         else if (cur === '2026-12-27') map[cur] = { kind: 'BUF', code: '🗂', title: 'Setup & Koffer-Start', hint: 'Ordner & Register richten' };
         else if (b1[cur]) map[cur] = { kind: 'BLK', code: '📌', title: state.blockers.b1Name || 'Nebenklausur 1', hint: 'Blocker – Queue rückt weiter' };
         else if (b2[cur]) map[cur] = { kind: 'BLK', code: '📌', title: state.blockers.b2Name || 'Nebenklausur 2', hint: 'Blocker – Queue rückt weiter' };
-        else if (dow === 0) map[cur] = { kind: 'BUF', code: '🔄', title: '🔄 Wiederholung (geschützter Sonntag)', hint: '7. Tag: Reine Wiederholung & Koffer-Pflege' };
+        else if (dow === 0) map[cur] = { kind: 'BUF', code: '🔄', title: '🔄 Wiederholung (Sonntag)', hint: '7. Tag: Reine Wiederholung & Koffer-Pflege' };
         else if (q < units.length) {
           var u = units[q++];
           map[cur] = { kind: 'RT', code: u.id, unit: u, title: u.id + ': ' + u.title, hint: u.hint };
@@ -922,6 +1351,367 @@
       var list = orderedRtUnits();
       for (var i = 0; i < list.length; i++) if (state.rtDone.indexOf(list[i].id) === -1) return list[i];
       return list[list.length - 1];
+    }
+
+    function addCalendarEvent(opts) {
+      var ev = {
+        id: opts.id || ('ev_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6)),
+        date: opts.date || todayIso(),
+        time: opts.time || '18:00',
+        title: opts.title || 'Eintrag',
+        category: CAT_META[opts.category] ? opts.category : inferCat(opts.title),
+        scope: opts.scope || state.user,
+        done: Boolean(opts.done),
+        recipeId: opts.recipeId || null,
+        ings: Array.isArray(opts.ings) ? opts.ings : null,
+        url: opts.url || ''
+      };
+      state.calendarEvents.push(ev);
+      return ev;
+    }
+
+    function eventsForDay(iso, person, catFilter) {
+      var list = state.calendarEvents.filter(function (ev) {
+        if (ev.date !== iso) return false;
+        if (ev.scope !== 'both' && ev.scope !== person) return false;
+        if (catFilter && catFilter !== 'all' && ev.category !== catFilter) return false;
+        return true;
+      });
+      list.sort(function (a, b) { return (a.time || '99:99').localeCompare(b.time || '99:99'); });
+      return list;
+    }
+
+    function dayCategoryFlags(iso, person, rtMap) {
+      var flags = { learn: false, sport: false, food: false, term: false };
+      state.calendarEvents.forEach(function (ev) {
+        if (ev.date !== iso) return;
+        if (ev.scope !== 'both' && ev.scope !== person) return;
+        if (flags.hasOwnProperty(ev.category)) flags[ev.category] = true;
+      });
+      var d = state.days[iso];
+      if (d) {
+        if (hoursOn(person, iso) > 0) flags.learn = true;
+        var hab = person === 'Karo' ? (d.habKaro || {}) : (d.habDom || {});
+        if (hab.water || hab.protein || hab.fresh || hab.cooked) flags.food = true;
+      }
+      if (person === 'Dominik' && rtMap && rtMap[iso] && rtMap[iso].kind === 'RT') flags.learn = true;
+      return flags;
+    }
+
+    /* =========================================================
+       SCHRITT 2: KOCHTERMINE MIT UHRZEIT-VORSCHLAG & ABSTIMMUNG
+    ========================================================= */
+    function syncProposalToCalendar(mp) {
+      var bothVoted = mp.votes.indexOf('Dominik') > -1 && mp.votes.indexOf('Karo') > -1;
+      var evId = mp.calendarEventId || ('ev_mp_' + mp.id);
+      mp.calendarEventId = evId;
+      var existing = state.calendarEvents.find(function (x) { return x.id === evId; });
+      if (bothVoted) {
+        var title = '💑 Kochen: ' + mp.recipeName;
+        if (existing) {
+          existing.date = mp.date;
+          existing.time = mp.time || '18:30';
+          existing.title = title;
+          existing.category = 'food';
+          existing.scope = 'both';
+          existing.recipeId = mp.recipeId || null;
+          existing.ings = mp.ings || [];
+          existing.url = mp.recipeUrl || '';
+        } else {
+          addCalendarEvent({
+            id: evId,
+            date: mp.date,
+            time: mp.time || '18:30',
+            title: title,
+            category: 'food',
+            scope: 'both',
+            recipeId: mp.recipeId || null,
+            ings: mp.ings || [],
+            url: mp.recipeUrl || ''
+          });
+        }
+      } else if (existing) {
+        state.calendarEvents = state.calendarEvents.filter(function (x) { return x.id !== evId; });
+      }
+    }
+
+    function encodeSharePayload(obj) {
+      try { return btoa(unescape(encodeURIComponent(JSON.stringify(obj)))); } catch (e) { return ''; }
+    }
+    function decodeSharePayload(str) {
+      try { return JSON.parse(decodeURIComponent(escape(atob(str)))); } catch (e) { return null; }
+    }
+
+    function buildProposalShareLink(mp) {
+      var base = location.href.split('#')[0];
+      var payload = {
+        id: mp.id, recipeId: mp.recipeId || null, recipeName: mp.recipeName,
+        recipeUrl: mp.recipeUrl || '', ings: mp.ings || [],
+        date: mp.date, time: mp.time || '18:30', note: mp.note || '',
+        proposer: mp.proposer, votes: mp.votes
+      };
+      return base + '#mp=' + encodeSharePayload(payload);
+    }
+
+    function shareProposalExternally(mp) {
+      var url = buildProposalShareLink(mp);
+      var partner = partnerOf(state.user);
+      var msg = '💑 Koch-Vorschlag von ' + state.user + ': „' + mp.recipeName + '“ am ' + fmtDe(mp.date, false) + ' um ' + (mp.time || '18:30') + ' Uhr' + (mp.note ? ' (' + mp.note + ')' : '') + '. Hier abstimmen:';
+      if (navigator.share) {
+        navigator.share({ title: 'Koch-Vorschlag für ' + partner, text: msg, url: url }).catch(function () {});
+      } else if (copyTextSafe(msg + ' ' + url)) {
+        showToast('📲 Vorschlags-Link kopiert!');
+      } else {
+        showToast('Vorschlag in der App gespeichert.');
+      }
+    }
+
+    function checkIncomingProposalHash() {
+      var h = location.hash || '';
+      if (h.indexOf('#pair=') === 0) {
+        var pairData = decodeSharePayload(h.slice(6));
+        try { history.replaceState({ jf: 'root' }, '', location.pathname + location.search); } catch (e) {}
+        if (pairData && pairData.room) {
+          if (pairData.fb) state.cloud.firebaseJson = JSON.stringify(pairData.fb);
+          state.cloud.room = pairData.room;
+          if (pairData.forUser === 'Dominik' || pairData.forUser === 'Karo') state.user = pairData.forUser;
+          saveDevicePrefs();
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+          if (typeof window.JessySyncBridge.reconnect === 'function') {
+            window.JessySyncBridge.reconnect();
+          }
+          showToast('☁️ Gerät mit Raum „' + pairData.room + '“ gekoppelt!');
+        }
+        return;
+      }
+      if (h.indexOf('#mp=') !== 0) return;
+      var data = decodeSharePayload(h.slice(4));
+      try { history.replaceState({ jf: 'root' }, '', location.pathname + location.search); } catch (e) {}
+      if (!data || !data.id || !data.recipeName) return;
+      var ex = state.mealProposals.find(function (x) { return x.id === data.id; });
+      if (ex) {
+        ex.date = data.date || ex.date;
+        ex.time = data.time || ex.time;
+        ex.note = data.note || ex.note;
+        (data.votes || []).forEach(function (v) { if (ex.votes.indexOf(v) === -1) ex.votes.push(v); });
+        syncProposalToCalendar(ex);
+      } else {
+        var added = {
+          id: data.id, recipeId: data.recipeId || null, recipeName: data.recipeName,
+          recipeUrl: data.recipeUrl || '', ings: Array.isArray(data.ings) ? data.ings : [],
+          date: data.date || todayIso(), time: data.time || '18:30', note: data.note || '',
+          proposer: data.proposer || 'Dominik', votes: Array.isArray(data.votes) ? data.votes : ['Dominik'],
+          calendarEventId: 'ev_mp_' + data.id
+        };
+        state.mealProposals.unshift(added);
+        syncProposalToCalendar(added);
+      }
+      ui.tab = 'food';
+      ['home', 'learn', 'sport', 'food', 'goals'].forEach(function (id) {
+        document.getElementById('tab-' + id).classList.toggle('hidden', id !== 'food');
+      });
+      document.querySelectorAll('.nav-item').forEach(function (b) {
+        var on = b.getAttribute('data-tab') === 'food';
+        b.className = 'nav-item flex flex-col items-center py-1 ' + (on ? 'text-emerald-300 font-extrabold' : 'text-white/75');
+      });
+      showToast('💌 Koch-Vorschlag empfangen: ' + data.recipeName);
+      save('Koch-Vorschlag importiert');
+    }
+
+    function openProposeMealModal(recipeId) {
+      var rec = state.recipes.find(function (r) { return r.id === recipeId; }) || null;
+      var partner = partnerOf(state.user);
+      var defDate = ui.planDate >= todayIso() ? ui.planDate : todayIso();
+      var optsHtml = state.recipes.map(function (r) {
+        return '<option value="' + esc(r.id) + '"' + (rec && rec.id === r.id ? ' selected' : '') + '>' + esc(r.name) + '</option>';
+      }).join('') + '<option value="__custom__"' + (!rec ? ' selected' : '') + '>✨ Eigenes Wunschgericht eingeben...</option>';
+
+      showModal(
+        '<div class="flex items-center justify-between">' +
+          '<h3 class="text-base font-extrabold">💑 Gemeinsam kochen vorschlagen</h3>' +
+          '<button type="button" data-action="close-modal" class="w-8 h-8 rounded-full btn-glass text-xs">✕</button>' +
+        '</div>' +
+        '<p class="text-xs txt-sub">Schlage <strong>' + esc(partner) + '</strong> ein Rezept mit Datum & Uhrzeit vor. Stimmen beide zu, landet es automatisch im Kalender.</p>' +
+        '<div class="space-y-2.5 text-xs">' +
+          '<div><label class="block text-[11px] txt-sub mb-1 font-bold">Rezept auswählen</label>' +
+            '<select id="mpRecSel" class="w-full rounded-xl px-3 py-2 font-bold">' + optsHtml + '</select>' +
+          '</div>' +
+          '<div id="mpCustomWrap" class="' + (rec ? 'hidden ' : '') + 'space-y-2">' +
+            '<input id="mpCustomName" placeholder="Gerichtname (z. B. Gemüse-Lasagne)" class="w-full rounded-xl px-3 py-2" />' +
+            '<input id="mpCustomIngs" placeholder="Zutaten mit Komma (für Einkaufsliste)" class="w-full rounded-xl px-3 py-2" />' +
+          '</div>' +
+          '<div class="grid grid-cols-2 gap-2">' +
+            '<div><label class="block text-[11px] txt-sub mb-1 font-bold">📅 Wunschtag</label>' +
+              '<input id="mpDateIn" type="date" value="' + defDate + '" class="w-full rounded-xl px-2.5 py-2" /></div>' +
+            '<div><label class="block text-[11px] txt-sub mb-1 font-bold">🕒 Uhrzeit-Vorschlag</label>' +
+              '<input id="mpTimeIn" type="time" value="18:30" class="w-full rounded-xl px-2.5 py-2 font-mono font-bold" /></div>' +
+          '</div>' +
+          '<div><label class="block text-[11px] txt-sub mb-1 font-bold">Kurze Nachricht (optional)</label>' +
+            '<input id="mpNoteIn" placeholder="z. B. Passt dir 18:30 Uhr? Ich kaufe ein 😊" class="w-full rounded-xl px-3 py-2" />' +
+          '</div>' +
+        '</div>' +
+        '<div class="space-y-2 pt-1">' +
+          '<button type="button" data-action="submit-meal-proposal" data-share="0" class="w-full py-2.5 rounded-full btn-mint text-xs">💌 Vorschlag für ' + esc(partner) + ' speichern</button>' +
+          '<button type="button" data-action="submit-meal-proposal" data-share="1" class="w-full py-2 rounded-full btn-glass text-xs">📲 Speichern & Direktlink senden (WhatsApp)</button>' +
+        '</div>'
+      );
+
+      var selEl = document.getElementById('mpRecSel');
+      if (selEl) {
+        selEl.addEventListener('change', function () {
+          document.getElementById('mpCustomWrap').classList.toggle('hidden', selEl.value !== '__custom__');
+        });
+      }
+    }
+
+    function openEditProposalTimeModal(propId) {
+      var mp = state.mealProposals.find(function (x) { return x.id === propId; });
+      if (!mp) return;
+      showModal(
+        '<div class="flex items-center justify-between">' +
+          '<h3 class="text-base font-extrabold">🕒 Tag & Uhrzeit anpassen</h3>' +
+          '<button type="button" data-action="close-modal" class="w-8 h-8 rounded-full btn-glass text-xs">✕</button>' +
+        '</div>' +
+        '<div class="text-xs font-bold text-amber-200">🍲 ' + esc(mp.recipeName) + '</div>' +
+        '<div class="grid grid-cols-2 gap-2 text-xs">' +
+          '<div><label class="block text-[11px] txt-sub mb-1 font-bold">📅 Datum</label>' +
+            '<input id="mpEditDate" type="date" value="' + esc(mp.date) + '" class="w-full rounded-xl px-2.5 py-2" /></div>' +
+          '<div><label class="block text-[11px] txt-sub mb-1 font-bold">🕒 Neue Uhrzeit</label>' +
+            '<input id="mpEditTime" type="time" value="' + esc(mp.time || '18:30') + '" class="w-full rounded-xl px-2.5 py-2 font-mono font-bold" /></div>' +
+        '</div>' +
+        '<input id="mpEditNote" value="' + esc(mp.note || '') + '" placeholder="Notiz (z. B. Lieber erst um 19:15?)" class="w-full rounded-xl px-3 py-2 text-xs" />' +
+        '<button type="button" data-action="save-proposal-time" data-id="' + esc(mp.id) + '" class="w-full py-2.5 rounded-full btn-mint text-xs">✔ Zeitvorschlag aktualisieren</button>'
+      );
+    }
+
+    function openSoloMealModal(recipeId) {
+      var rec = state.recipes.find(function (r) { return r.id === recipeId; });
+      if (!rec) return;
+      var defDate = ui.planDate >= todayIso() ? ui.planDate : todayIso();
+      showModal(
+        '<div class="flex items-center justify-between">' +
+          '<h3 class="text-base font-extrabold">📅 Rezept für mich einplanen</h3>' +
+          '<button type="button" data-action="close-modal" class="w-8 h-8 rounded-full btn-glass text-xs">✕</button>' +
+        '</div>' +
+        '<div class="glass-sub p-3 text-xs space-y-1">' +
+          '<div class="font-extrabold text-emerald-200">🥗 ' + esc(rec.name) + '</div>' +
+          '<div class="txt-sub text-[11px]">Zutaten: ' + esc((rec.ings || []).join(', ')) + '</div>' +
+        '</div>' +
+        '<div class="grid grid-cols-2 gap-2 text-xs">' +
+          '<div><label class="block text-[11px] txt-sub mb-1 font-bold">📅 Tag im Kalender</label>' +
+            '<input id="soloMealDate" type="date" value="' + defDate + '" class="w-full rounded-xl px-2.5 py-2" /></div>' +
+          '<div><label class="block text-[11px] txt-sub mb-1 font-bold">🕒 Uhrzeit</label>' +
+            '<input id="soloMealTime" type="time" value="13:00" class="w-full rounded-xl px-2.5 py-2 font-mono font-bold" /></div>' +
+        '</div>' +
+        '<button type="button" data-action="submit-solo-meal" data-id="' + esc(rec.id) + '" class="w-full py-2.5 rounded-full btn-mint text-xs">✔ In meinen Kalender (' + esc(state.user) + ') eintragen</button>'
+      );
+    }
+
+    /* =========================================================
+       SCHRITT 3: EINHEITLICHE EINKAUFSLISTE (SOLO + ZUSAMMEN + WOCHE)
+    ========================================================= */
+    function copyTextSafe(text) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      return ok;
+    }
+
+    function buildUnifiedShoppingList() {
+      var today = todayIso();
+      var sources = [];
+      var coveredRecipeIds = {};
+
+      /* 1. Alle geplanten Kochtermine ab heute (Solo Dominik, Solo Karo & Gemeinsam) */
+      state.calendarEvents.forEach(function (ev) {
+        if (ev.category !== 'food' || ev.done || ev.date < today) return;
+        var ings = (Array.isArray(ev.ings) && ev.ings.length) ? ev.ings.slice() : [];
+        if (!ings.length && ev.recipeId) {
+          var found = state.recipes.find(function (r) { return r.id === ev.recipeId; });
+          if (found && Array.isArray(found.ings)) ings = found.ings.slice();
+        }
+        if (!ings.length) return;
+        if (ev.recipeId) coveredRecipeIds[ev.recipeId] = ev.date;
+        var cleanTitle = String(ev.title || '').replace(/^[💑🥗🍳🍲\s]+/, '').replace(/^Kochen:\s*/i, '');
+        var whoTag = ev.scope === 'both' ? '💑 Zusammen' : ('👤 ' + ev.scope);
+        sources.push({
+          kind: 'cal',
+          recipeId: ev.recipeId || null,
+          title: cleanTitle,
+          badge: whoTag + ' · ' + fmtDe(ev.date, false),
+          ings: ings
+        });
+      });
+
+      /* 2. Ausgewählte Wochenrezepte (ohne Doppelzählung, falls schon im Kalender datiert) */
+      (state.weeklyMeals || []).forEach(function (rid) {
+        var r = state.recipes.find(function (x) { return x.id === rid; });
+        if (!r || coveredRecipeIds[r.id]) return;
+        sources.push({
+          kind: 'week',
+          recipeId: r.id,
+          title: r.name,
+          badge: '📌 Wochenwahl',
+          ings: r.ings || []
+        });
+      });
+
+      /* 3. Zutaten gebündelt zusammenführen */
+      var map = {};
+      var items = [];
+      sources.forEach(function (src) {
+        (src.ings || []).forEach(function (rawIng) {
+          var name = String(rawIng || '').trim();
+          if (!name) return;
+          var key = 'ing_' + name.toLowerCase();
+          if (!map[key]) {
+            var inFridge = state.fridge.some(function (f) { return f.toLowerCase() === name.toLowerCase(); });
+            map[key] = {
+              key: key,
+              name: name,
+              count: 0,
+              origins: [],
+              inFridge: inFridge,
+              customId: null,
+              checked: Boolean(state.shoppingChecked[key])
+            };
+            items.push(map[key]);
+          }
+          map[key].count++;
+          var lbl = src.title + ' (' + src.badge + ')';
+          if (map[key].origins.indexOf(lbl) === -1) map[key].origins.push(lbl);
+        });
+      });
+
+      /* 4. Eigene manuelle Einkaufs-Einträge */
+      (state.shoppingCustom || []).forEach(function (c) {
+        var cKey = 'cust_' + c.id;
+        items.push({
+          key: cKey,
+          name: c.name,
+          count: 1,
+          origins: ['✍️ Eigener Eintrag'],
+          inFridge: false,
+          customId: c.id,
+          checked: Boolean(state.shoppingChecked[cKey])
+        });
+      });
+
+      /* Sortierung: Offen zuerst, danach bereits abgehakt */
+      items.sort(function (a, b) {
+        if (a.checked !== b.checked) return a.checked ? 1 : -1;
+        return a.name.localeCompare(b.name, 'de');
+      });
+
+      var openCount = items.filter(function (i) { return !i.checked; }).length;
+      return { items: items, sources: sources, coveredRecipeIds: coveredRecipeIds, openCount: openCount };
     }
 
     function hoursOn(person, iso) {
@@ -991,7 +1781,7 @@
       '</div>';
     }
 
-    /* Lo-Fi Web Audio Synthesizer (Am7 – Dm9 – G13 – Cmaj7) */
+    /* Lo-Fi Web Audio */
     function startLofi() {
       if (ui.medId) stopMed();
       stopLofi();
@@ -1076,18 +1866,43 @@
       } catch (e) {}
     }
 
-    /* Timer & Zen Fullscreen */
-    function openZen() {
-      document.getElementById('zenOverlay').classList.remove('hidden');
+    function requestFsAndWake() {
       try { if (document.documentElement.requestFullscreen && !document.fullscreenElement) document.documentElement.requestFullscreen().catch(function () {}); } catch (e) {}
       try { if (navigator.wakeLock && navigator.wakeLock.request && !ui.wakeLock) navigator.wakeLock.request('screen').then(function (w) { ui.wakeLock = w; }).catch(function () {}); } catch (e) {}
+    }
+    function exitFs() {
+      try { if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(function () {}); } catch (e) {}
+    }
+
+    function openZen() {
+      var wasHidden = document.getElementById('zenOverlay').classList.contains('hidden');
+      document.getElementById('zenOverlay').classList.remove('hidden');
+      if (wasHidden) pushNavState('zen');
+      requestFsAndWake();
       if (!ui.timerId) toggleTimer();
       renderTimerState();
     }
     function closeZen() {
       document.getElementById('zenOverlay').classList.add('hidden');
-      try { if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(function () {}); } catch (e) {}
+      exitFs();
     }
+
+    function openMedFullscreen() {
+      var wasHidden = document.getElementById('medOverlay').classList.contains('hidden');
+      document.getElementById('medOverlay').classList.remove('hidden');
+      if (wasHidden) pushNavState('med');
+      requestFsAndWake();
+      if (!ui.medId) {
+        var mins = Number(document.getElementById('medDurSel').value) || 10;
+        document.getElementById('medClockTxt').textContent = String(mins).padStart(2, '0') + ':00';
+      }
+    }
+    function closeMedFullscreen() {
+      stopMed();
+      document.getElementById('medOverlay').classList.add('hidden');
+      exitFs();
+    }
+
     function toggleTimer() {
       if (ui.timerId) { clearInterval(ui.timerId); ui.timerId = null; renderTimerState(); return; }
       ui.timerId = setInterval(function () {
@@ -1101,6 +1916,7 @@
       }, 1000);
       renderTimerState();
     }
+
     function creditFocus(mins) {
       var p = state.user, cfg = state.goalsCfg[p], today = todayIso(), d = ensureDay(today), addH = +(mins / 60).toFixed(2);
       if (p === 'Karo') { d.hKaro = +(Number(d.hKaro || 0) + addH).toFixed(2); d.bKaro = Number(d.bKaro || 0) + 1; }
@@ -1113,10 +1929,15 @@
         }
       }
       d.trees = Number(d.trees || 0) + 1;
+      addCalendarEvent({
+        date: today, time: new Date().toTimeString().slice(0, 5),
+        title: 'Fokus-Block (' + mins + ' Min)', category: 'learn', scope: p, done: true
+      });
       advanceJessy(mins >= 45 ? 0.8 : 0.5, 'Fokus-Block (' + mins + ' Min)', today);
       showToast('🌲 +' + mins + ' Min Fokus gespeichert!');
-      save();
+      save('Fokus-Block +' + mins + ' Min');
     }
+
     function usePlusHalf() {
       var p = state.user, cfg = state.goalsCfg[p], bank = Number(cfg.plusBank || 0);
       if (bank <= 0) { showToast('Noch kein Plus-Polster angesammelt.'); return; }
@@ -1126,8 +1947,9 @@
       if (p === 'Karo') d.hKaro = +(Number(d.hKaro || 0) + take).toFixed(2);
       else d.hDom = +(Number(d.hDom || 0) + take).toFixed(2);
       showToast('🪙 +' + fmt(take) + ' h eingesetzt!');
-      save();
+      save('Plus-Polster eingesetzt');
     }
+
     function renderTimerState() {
       var m = String(Math.floor(Math.max(0, ui.leftSec) / 60)).padStart(2, '0');
       var s = String(Math.max(0, ui.leftSec) % 60).padStart(2, '0');
@@ -1150,11 +1972,12 @@
     /* Meditation Audio */
     function startMedAudio() {
       stopMedAudio();
+      var kind = document.getElementById('medKindSel').value;
+      if (kind === 'silent') return;
       try {
         var Ctx = window.AudioContext || window.webkitAudioContext; if (!Ctx) return;
         var ctx = new Ctx(); if (ctx.state === 'suspended') ctx.resume();
         ui.medCtx = ctx;
-        var kind = document.getElementById('medKindSel').value;
         if (kind === 'ambient') {
           var g = ctx.createGain(); g.gain.value = 0.05; g.connect(ctx.destination);
           [174.61, 220, 261.63, 329.63].forEach(function (f, i) {
@@ -1189,12 +2012,12 @@
       if (ui.medId) { clearInterval(ui.medId); ui.medId = null; }
       stopMedAudio();
       document.getElementById('medPlayBtn').textContent = '▶ Starten';
-      document.getElementById('medBreathBox').classList.add('hidden');
     }
     function finishMed() {
       var mins = Number(document.getElementById('medDurSel').value) || 10;
       stopMed(); playChime();
       document.getElementById('medClockTxt').textContent = String(mins).padStart(2, '0') + ':00';
+      closeMedFullscreen();
       logSport('yoga', mins, '🧘 ' + mins + ' Min Meditation');
     }
 
@@ -1205,10 +2028,13 @@
       if (state.user === 'Karo') tr.doneKaro = +(Number(tr.doneKaro || 0) + val).toFixed(1);
       else tr.doneDominik = +(Number(tr.doneDominik || 0) + val).toFixed(1);
       var msg = customText || (tr.icon + ' ' + tr.name + ': +' + String(val).replace('.', ',') + ' ' + tr.unit);
-      state.feed.unshift({ id: 'fd_' + Date.now(), user: state.user, text: msg, claps: 0 });
+      addCalendarEvent({
+        date: todayIso(), time: new Date().toTimeString().slice(0, 5),
+        title: msg, category: 'sport', scope: state.user, done: true
+      });
       advanceJessy(1.0, msg, todayIso());
       showToast('🏃 ' + msg + ' eingetragen!');
-      save();
+      save(msg);
     }
 
     function toggleHabit(key) {
@@ -1223,10 +2049,10 @@
         advanceJessy(0.35, 'Ernährung: ' + (def ? def.short : key), today);
         showToast('🥗 ' + (def ? def.short : key) + ' abgehakt!');
       }
-      save();
+      save('Ernährungs-Haken');
     }
 
-    /* Modals für Ziele & Cloud/Google Kalender */
+    /* Modals */
     function openGoalsModal() {
       var p = state.user, cfg = state.goalsCfg[p];
       showModal(
@@ -1254,34 +2080,68 @@
     }
 
     function openCloudModal() {
+      var feedHtml = (state.activityFeed && state.activityFeed.length)
+        ? state.activityFeed.slice(0, 5).map(function (a) {
+            return '<div class="flex items-center justify-between gap-2 py-1 border-b border-white/10 last:border-0">' +
+              '<span class="truncate"><strong>' + esc(a.actor) + ':</strong> ' + esc(a.text) + '</span>' +
+              '<span class="text-[10px] txt-sub shrink-0">' + esc(a.time) + '</span>' +
+            '</div>';
+          }).join('')
+        : '<div class="txt-sub text-[11px]">Noch keine Aktivitäten protokolliert.</div>';
+
+      var notifyOn = Boolean(state.notifySystem && 'Notification' in window && Notification.permission === 'granted');
+
       showModal(
-        '<div class="flex items-center justify-between"><h3 class="text-base font-extrabold">📅 Kalender & Cloud-Sync</h3><button type="button" data-action="close-modal" class="w-8 h-8 rounded-full btn-glass text-xs">✕</button></div>' +
+        '<div class="flex items-center justify-between"><h3 class="text-base font-extrabold">⚙️ Live-Sync & Kalender</h3><button type="button" data-action="close-modal" class="w-8 h-8 rounded-full btn-glass text-xs">✕</button></div>' +
         '<div class="space-y-3 text-xs">' +
+          '<div class="glass-sub p-3.5 space-y-2.5">' +
+            '<div class="flex items-center justify-between gap-2">' +
+              '<span class="font-extrabold text-emerald-300">1. Gemeinsamer Live-Sync (Alle Geräte)</span>' +
+              '<span class="text-[10px] px-2 py-0.5 rounded-full ' + (ui.syncMode === 'cloud' ? 'btn-mint' : 'bg-sky-400/20 text-sky-200 font-bold') + '">' + (ui.syncMode === 'cloud' ? '☁️ Cloud Live' : '🔗 Lokal / Tab') + '</span>' +
+            '</div>' +
+            '<div id="mSyncStatusLine" class="text-[11px] txt-sub break-all">' + esc(ui.syncDetail + (ui.syncUid ? ' · UID: ' + ui.syncUid : '')) + '</div>' +
+            '<textarea id="mFbJson" rows="3" placeholder=\'Firebase Config hier einfügen (const firebaseConfig = {...} oder JSON)\' class="w-full rounded-xl px-3 py-1.5 font-mono text-[11px]">' + esc(state.cloud.firebaseJson || '') + '</textarea>' +
+            '<div class="grid grid-cols-2 gap-2">' +
+              '<input id="mFbRoom" value="' + esc(state.cloud.room || 'dominik-karo-jessy') + '" placeholder="Gemeinsamer Raum-Code" class="rounded-xl px-3 py-2 font-bold" />' +
+              '<button type="button" data-action="save-cloud-cfg" class="py-2 rounded-xl btn-mint text-xs">☁️ Verbinden</button>' +
+            '</div>' +
+            '<div class="flex flex-wrap gap-1.5 pt-0.5">' +
+              '<button type="button" data-action="share-pair-link" class="px-3 py-1.5 rounded-xl btn-amber text-[11px]">📲 Kopplungs-Link für ' + esc(partnerOf(state.user)) + '</button>' +
+              '<button type="button" data-action="send-sync-ping" class="px-3 py-1.5 rounded-xl btn-glass text-[11px]">🧪 Live-Test senden</button>' +
+              '<button type="button" data-action="simulate-partner-ping" class="px-3 py-1.5 rounded-xl btn-glass text-[11px]">🔔 Banner testen</button>' +
+              '<button type="button" data-action="toggle-sys-notify" class="px-3 py-1.5 rounded-xl ' + (notifyOn ? 'btn-mint' : 'btn-glass') + ' text-[11px]">' + (notifyOn ? '🔔 Push: An' : '🔕 Push: Aus') + '</button>' +
+            '</div>' +
+            '<details class="text-[11px] txt-sub pt-1">' +
+              '<summary class="cursor-pointer font-bold text-emerald-200">Kurzanleitung: Firebase kostenlos verbinden (2 Min.)</summary>' +
+              '<ol class="list-decimal pl-4 mt-1.5 space-y-1">' +
+                '<li>Auf <strong>console.firebase.google.com</strong> Projekt anlegen.</li>' +
+                '<li><strong>Authentication</strong> → Anonym aktivieren.</li>' +
+                '<li><strong>Firestore Database</strong> erstellen (Regel: <code>allow read, write: if request.auth != null;</code>).</li>' +
+                '<li>Web-App (<code>&lt;/&gt;</code>) anlegen, <code>firebaseConfig</code> oben einfügen → <strong>Verbinden</strong> → <strong>Kopplungs-Link</strong> an Karo senden!</li>' +
+              '</ol>' +
+            '</details>' +
+          '</div>' +
+
+          '<div class="glass-sub p-3.5 space-y-1.5">' +
+            '<div class="font-extrabold text-amber-200">📜 Letzte gemeinsame Änderungen</div>' +
+            feedHtml +
+          '</div>' +
+
           '<div class="glass-sub p-3.5 space-y-2">' +
-            '<div class="font-extrabold text-emerald-300">1. Google Kalender (dhsimoes98@gmail.com)</div>' +
+            '<div class="font-extrabold text-emerald-300">2. Google Kalender (dhsimoes98@gmail.com)</div>' +
             '<input id="mGcMail" type="email" value="' + esc(state.cloud.gcalEmail || 'dhsimoes98@gmail.com') + '" class="w-full rounded-xl px-3 py-2" />' +
             '<input id="mGcCid" value="' + esc(state.cloud.gcalClientId || '') + '" placeholder="Google OAuth Client-ID (...apps.googleusercontent.com)" class="w-full rounded-xl px-3 py-2" />' +
-            '<button type="button" data-action="connect-gcal" class="w-full py-2 rounded-xl btn-mint text-xs">🔐 Verbinden & Termine laden</button>' +
+            '<button type="button" data-action="connect-gcal" class="w-full py-2 rounded-xl btn-glass text-xs">🔐 Verbinden & Termine laden</button>' +
           '</div>' +
+
           '<div class="glass-sub p-3.5 space-y-2">' +
-            '<div class="font-extrabold text-sky-300">2. Kalender (.ics) & Backup (.json)</div>' +
+            '<div class="font-extrabold text-sky-300">3. Kalender (.ics) & Backup (.json)</div>' +
             '<div class="flex flex-wrap gap-2">' +
               '<label class="px-3 py-2 rounded-xl btn-glass cursor-pointer">📂 .ics Import<input id="mIcsIn" type="file" accept=".ics,text/calendar" class="hidden"/></label>' +
-              '<button type="button" data-action="export-ics" class="px-3 py-2 rounded-xl btn-glass">⬇ Erfolge (.ics)</button>' +
+              '<button type="button" data-action="export-ics" class="px-3 py-2 rounded-xl btn-glass">⬇ Kalender (.ics)</button>' +
               '<button type="button" data-action="export-json" class="px-3 py-2 rounded-xl btn-glass">⬇ Backup (.json)</button>' +
               '<label class="px-3 py-2 rounded-xl btn-glass cursor-pointer">⬆ Backup laden<input id="mJsonIn" type="file" accept="application/json" class="hidden"/></label>' +
             '</div>' +
-          '</div>' +
-          '<div class="glass-sub p-3.5 space-y-2">' +
-            '<div class="font-extrabold text-amber-300">3. Optionaler Firebase Paar-Sync</div>' +
-            '<textarea id="mFbJson" rows="2" placeholder=\'{"apiKey":"...","projectId":"..."}\' class="w-full rounded-xl px-3 py-1.5">' + esc(state.cloud.firebaseJson || '') + '</textarea>' +
-            '<input id="mFbRoom" value="' + esc(state.cloud.room || 'dominik-karo-jessy') + '" placeholder="Raum-Code" class="w-full rounded-xl px-3 py-1.5" />' +
-            '<button type="button" data-action="save-cloud-cfg" class="w-full py-2 rounded-xl btn-glass">Konfiguration speichern</button>' +
-          '</div>' +
-          '<div class="glass-sub p-3 text-[11px] txt-sub space-y-1">' +
-            '<div class="font-bold text-emerald-200">📱 Samsung Galaxy S23 / S23 FE Routinen:</div>' +
-            '<div>• <strong>Fokus:</strong> App geöffnet <em>Jessy Focus</em> → Nicht stören Ein.</div>' +
-            '<div>• <strong>Laufen:</strong> App geöffnet <em>Adidas Running</em> → GPS Ein, WLAN Aus, Mobile Daten Ein.</div>' +
           '</div>' +
         '</div>'
       );
@@ -1316,16 +2176,13 @@
               var n = 0;
               (data.items || []).forEach(function (ev) {
                 var st = (ev.start && (ev.start.dateTime || ev.start.date)) || ''; if (!st) return;
-                var dIso = st.slice(0, 10), tm = st.indexOf('T') > -1 ? st.slice(11, 16) : 'Tag';
-                ensureDay(dIso);
-                var arr = state.user === 'Karo' ? state.planKaro[dIso] : state.planDom[dIso], id = 'gc_' + ev.id;
-                if (!arr.some(function (x) { return x.id === id; })) {
-                  arr.push({ id: id, time: tm, title: ev.summary || 'Termin', done: false });
-                  arr.sort(function (a, b) { return (a.time || '').localeCompare(b.time || ''); });
+                var dIso = st.slice(0, 10), tm = st.indexOf('T') > -1 ? st.slice(11, 16) : '08:00', id = 'gc_' + ev.id;
+                if (!state.calendarEvents.some(function (x) { return x.id === id; })) {
+                  addCalendarEvent({ id: id, date: dIso, time: tm, title: ev.summary || 'Termin', category: 'term', scope: state.user });
                   n++;
                 }
               });
-              closeModal(); showToast('📅 ' + n + ' Google-Termine geladen!'); save();
+              closeModal(); showToast('📅 ' + n + ' Google-Termine geladen!'); save('Google Kalender Sync');
             }).catch(function () { showToast('Kalender-Abruf fehlgeschlagen.'); });
           }
         });
@@ -1363,14 +2220,12 @@
           var sm = b.match(/SUMMARY[^:]*:(.+)/), dt = b.match(/DTSTART[^:]*:(\d{8})(?:T(\d{4}))?/);
           if (sm && dt) {
             var iso = dt[1].slice(0, 4) + '-' + dt[1].slice(4, 6) + '-' + dt[1].slice(6, 8);
-            var tm = dt[2] ? dt[2].slice(0, 2) + ':' + dt[2].slice(2, 4) : 'Tag';
-            ensureDay(iso);
-            var arr = state.user === 'Karo' ? state.planKaro[iso] : state.planDom[iso];
-            arr.push({ id: 'ics_' + Date.now() + '_' + n, time: tm, title: sm[1].trim(), done: false });
+            var tm = dt[2] ? dt[2].slice(0, 2) + ':' + dt[2].slice(2, 4) : '09:00';
+            addCalendarEvent({ id: 'ics_' + Date.now() + '_' + n, date: iso, time: tm, title: sm[1].trim(), category: 'term', scope: state.user });
             n++;
           }
         });
-        closeModal(); showToast('📂 ' + n + ' Termine importiert!'); save();
+        closeModal(); showToast('📂 ' + n + ' Termine importiert!'); save('.ics Import');
       };
       r.readAsText(f);
     }
@@ -1379,7 +2234,7 @@
       var f = e.target.files && e.target.files[0]; if (!f) return;
       var r = new FileReader();
       r.onload = function () {
-        try { state = Object.assign({}, state, JSON.parse(String(r.result))); closeModal(); showToast('✅ Backup geladen!'); save(); }
+        try { state = Object.assign({}, state, JSON.parse(String(r.result))); closeModal(); showToast('✅ Backup geladen!'); save('Backup geladen'); }
         catch (err) { showToast('Ungültige JSON-Datei.'); }
       };
       r.readAsText(f);
@@ -1387,20 +2242,18 @@
 
     function exportIcs() {
       var lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Jessy Focus//DE'];
-      Object.keys(state.days).forEach(function (iso) {
-        (state.days[iso].logs || []).forEach(function (l, i) {
-          var d = iso.replace(/-/g, '');
-          lines.push('BEGIN:VEVENT', 'UID:' + d + '_' + i + '@jessyfocus', 'DTSTART:' + d + 'T180000', 'DTEND:' + d + 'T183000', 'SUMMARY:✅ ' + (l.user || '') + ': ' + String(l.text || '').replace(/[\r\n,;]/g, ' '), 'END:VEVENT');
-        });
+      state.calendarEvents.forEach(function (ev, i) {
+        var d = (ev.date || todayIso()).replace(/-/g, ''), t = (ev.time || '18:00').replace(':', '') + '00';
+        lines.push('BEGIN:VEVENT', 'UID:' + d + '_' + i + '@jessyfocus', 'DTSTART:' + d + 'T' + t, 'DTEND:' + d + 'T' + t, 'SUMMARY:' + String(ev.title || '').replace(/[\r\n,;]/g, ' '), 'END:VEVENT');
       });
       lines.push('END:VCALENDAR');
       var a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([lines.join('\r\n')], { type: 'text/calendar;charset=utf-8' }));
-      a.download = 'jessy-focus-erfolge.ics'; a.click();
+      a.download = 'jessy-focus-kalender.ics'; a.click();
     }
 
     /* =========================================================
-       RENDERING ALLER 5 TABS & HINTERGRUND-LAYER
+       RENDERING
     ========================================================= */
     function renderBackground() {
       var idx = state.themeAuto ? autoThemeIdx() : (state.themeIdx % THEMES.length);
@@ -1414,7 +2267,6 @@
         img.src = th.url;
       }
       document.getElementById('btnThemeIcon').textContent = th.icon;
-      document.getElementById('btnThemePill').textContent = 'Motiv: ' + th.name + (state.themeAuto ? ' (Auto)' : '');
     }
 
     function renderAll() {
@@ -1422,20 +2274,29 @@
       ensureDay(today);
       renderBackground();
 
-      document.getElementById('btnUserDom').className = isDom ? 'px-3 py-1 rounded-full text-xs btn-mint' : 'px-3 py-1 rounded-full text-xs font-semibold text-white';
-      document.getElementById('btnUserKaro').className = !isDom ? 'px-3 py-1 rounded-full text-xs btn-amber' : 'px-3 py-1 rounded-full text-xs font-semibold text-white';
+      document.getElementById('btnUserDom').className = isDom ? 'px-2.5 py-1 rounded-full text-xs btn-mint' : 'px-2.5 py-1 rounded-full text-xs font-semibold text-white';
+      document.getElementById('btnUserKaro').className = !isDom ? 'px-2.5 py-1 rounded-full text-xs btn-amber' : 'px-2.5 py-1 rounded-full text-xs font-semibold text-white';
       var remDays = Math.max(0, Math.ceil((parseIso('2027-03-17') - new Date()) / 86400000));
       document.getElementById('hdrSub').textContent = isDom ? ('RT-Klausur: noch ' + remDays + ' Tage (17.03.)') : 'Dein Fokus & Wochenbalance';
       document.getElementById('greetTitle').textContent = 'Hallo ' + p + ' 👋';
       document.getElementById('greetDate').textContent = fmtDe(today, true);
 
+      /* Hinweis-Badge auf Startseite bei offenen Koch-Vorschlägen */
+      var openProps = state.mealProposals.filter(function (mp) { return mp.votes.indexOf(p) === -1; }).length;
+      document.getElementById('proposalAlertWrap').innerHTML = openProps > 0
+        ? '<button type="button" data-action="switch-tab" data-tab="food" class="px-3 py-1.5 rounded-full btn-amber text-xs animate-pulse">💌 ' + openProps + ' Koch-Vorschlag</button>'
+        : '';
+
       renderCockpit();
-      renderHomeBlocks();
+      renderRtHome();
+      renderHomeCalendar();
+      renderHomeJessy();
       renderLearn();
       renderSport();
       renderFood();
       renderGoals();
       renderTimerState();
+      renderSyncStatusBadge();
     }
 
     function renderCockpit() {
@@ -1446,11 +2307,12 @@
         '🏃 Sport diese Woche · ' + p,
         '🥗 Ernährung (' + (nSt.period === 'week' ? 'Woche' : 'Monat') + ') · ' + p
       ];
+      var hints = ['Fokus · 1/3', 'Sport · 2/3', 'Ernährung · 3/3'];
       document.getElementById('cockpitBadge').textContent = badges[ui.slide];
+      document.getElementById('sPageHint').textContent = hints[ui.slide];
 
       for (var i = 0; i < 3; i++) {
-        document.getElementById('sDot' + i).className = i === ui.slide ? 'h-1.5 rounded-full transition-all w-6 bg-emerald-300' : 'h-1.5 rounded-full transition-all w-1.5 bg-white/35';
-        document.getElementById('sTab' + i).className = i === ui.slide ? 'py-1.5 px-2 rounded-full text-xs btn-mint' : 'py-1.5 px-2 rounded-full text-xs btn-glass';
+        document.getElementById('sDot' + i).className = i === ui.slide ? 'h-1.5 rounded-full transition-all w-6 bg-emerald-300' : 'h-1.5 rounded-full transition-all w-2 bg-white/35';
       }
 
       var body = document.getElementById('cockpitBody');
@@ -1475,6 +2337,7 @@
           '</div>';
       } else {
         var hab = p === 'Karo' ? d.habKaro : d.habDom;
+        var shopInfo = buildUnifiedShoppingList();
         body.innerHTML =
           ring200(nSt.healthy / nSt.target, '#a3e635', nSt.healthy + ' / ' + nSt.target, 'Tage gesund (' + (nSt.period === 'week' ? 'Woche' : 'Monat') + ')') +
           '<div class="text-xs text-amber-200 font-bold">🍳 ' + nSt.cooked + '× gekocht</div>' +
@@ -1483,48 +2346,150 @@
               var on = Boolean(hab[h.key]);
               return '<button type="button" data-action="toggle-habit" data-habit="' + h.key + '" class="py-2 px-1 rounded-xl text-[11px] truncate ' + (on ? 'btn-mint' : 'btn-glass') + '">' + (on ? '✓ ' : '') + esc(h.short) + '</button>';
             }).join('') +
-          '</div>';
+          '</div>' +
+          '<button type="button" data-action="jump-shopping" class="w-full py-2 rounded-full btn-glass text-xs">🛒 Einkaufsliste (' + shopInfo.openCount + ' offen)</button>';
       }
     }
 
-    function renderHomeBlocks() {
+    function renderRtHome() {
       var isDom = state.user === 'Dominik', rtCard = document.getElementById('rtHomeCard');
-      if (isDom) {
-        rtCard.style.display = '';
-        var u = nextRtUnit();
-        rtCard.innerHTML =
-          '<div class="flex items-center justify-between gap-2">' +
-            '<span class="text-[10px] uppercase tracking-wider text-emerald-300 font-extrabold">WAS ALS NÄCHSTES SINN MACHT</span>' +
-            '<span class="text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-400/20 border border-emerald-300/40 text-emerald-100 font-bold">' + esc(u.id + ' · ' + u.tag) + '</span>' +
-          '</div>' +
-          '<div><h2 class="text-base font-extrabold leading-snug">' + esc(u.title) + '</h2><p class="text-xs txt-sub mt-1">' + esc(u.hint) + '</p></div>' +
-          '<div class="flex flex-wrap gap-2 pt-0.5">' +
-            '<button type="button" data-action="start-zen-timer" class="px-4 py-2 rounded-full btn-mint text-xs">▶ Fokus-Timer starten</button>' +
-            '<a href="' + NOTEBOOK_URL + '" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-full btn-glass text-xs">📓 Notebook öffnen</a>' +
-            '<button type="button" data-action="complete-rt" data-rtid="' + u.id + '" class="px-3.5 py-2 rounded-full btn-glass text-xs">✔ Thema fertig</button>' +
-          '</div>';
-      } else {
-        rtCard.style.display = 'none';
-        rtCard.innerHTML = '';
+      if (!isDom) { rtCard.style.display = 'none'; rtCard.innerHTML = ''; return; }
+      rtCard.style.display = '';
+      var u = nextRtUnit();
+      rtCard.innerHTML =
+        '<div class="flex items-center justify-between gap-2">' +
+          '<span class="text-[10px] uppercase tracking-wider text-emerald-300 font-extrabold">WAS ALS NÄCHSTES SINN MACHT</span>' +
+          '<span class="text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-400/20 border border-emerald-300/40 text-emerald-100 font-bold">' + esc(u.id + ' · ' + u.tag) + '</span>' +
+        '</div>' +
+        '<div><h2 class="text-base font-extrabold leading-snug">' + esc(u.title) + '</h2><p class="text-xs txt-sub mt-1">' + esc(u.hint) + '</p></div>' +
+        '<div class="flex flex-wrap gap-2 pt-0.5">' +
+          '<button type="button" data-action="start-zen-timer" class="px-4 py-2 rounded-full btn-mint text-xs">▶ Fokus-Timer starten</button>' +
+          '<a href="' + NOTEBOOK_URL + '" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-full btn-glass text-xs">📓 Notebook öffnen</a>' +
+          '<button type="button" data-action="complete-rt" data-rtid="' + u.id + '" class="px-3.5 py-2 rounded-full btn-glass text-xs">✔ Thema fertig</button>' +
+        '</div>';
+    }
+
+    function renderHomeCalendar() {
+      var p = state.user, isDom = (p === 'Dominik'), today = todayIso();
+      var rtMap = isDom ? buildRtMap() : {};
+      var isMonth = ui.homeCalView === 'month';
+
+      document.getElementById('btnHomeCalView').textContent = isMonth ? '📋 Tagesansicht' : '🗓️ Monatsansicht';
+      document.getElementById('homeMonthWrap').classList.toggle('hidden', !isMonth);
+      document.getElementById('homeDayWrap').classList.toggle('hidden', isMonth);
+
+      if (isMonth) {
+        var mDate = parseIso(ui.homeMonthCursor);
+        var yr = mDate.getFullYear(), mo = mDate.getMonth();
+        document.getElementById('homeMonthLabel').textContent = mDate.toLocaleDateString('de-DE', { month: 'long', year: 'numeric' });
+
+        var firstIso = yr + '-' + String(mo + 1).padStart(2, '0') + '-01';
+        var gridStart = getMonday(firstIso);
+        var cells = [];
+        for (var i = 0; i < 42; i++) {
+          var cIso = addDays(gridStart, i);
+          var cDt = parseIso(cIso);
+          var inMonth = cDt.getMonth() === mo;
+          if (!inMonth && i >= 35 && parseIso(addDays(gridStart, 35)).getMonth() !== mo) break;
+          var isToday = cIso === today, isSel = cIso === ui.planDate;
+          var fl = dayCategoryFlags(cIso, p, rtMap);
+          var dots =
+            (fl.learn ? '<i class="w-1.5 h-1.5 rounded-full bg-emerald-400"></i>' : '') +
+            (fl.sport ? '<i class="w-1.5 h-1.5 rounded-full bg-sky-400"></i>' : '') +
+            (fl.food  ? '<i class="w-1.5 h-1.5 rounded-full bg-amber-400"></i>' : '') +
+            (fl.term  ? '<i class="w-1.5 h-1.5 rounded-full bg-purple-300"></i>' : '');
+          var rtCode = (isDom && rtMap[cIso] && rtMap[cIso].kind === 'RT') ? rtMap[cIso].code.replace('RT-', 'R') : '';
+
+          cells.push(
+            '<button type="button" data-action="pick-home-month-day" data-date="' + cIso + '" class="p-1.5 rounded-xl min-h-[50px] flex flex-col items-center justify-between transition ' +
+              (inMonth ? 'glass-sub' : 'bg-black/15 opacity-45 rounded-xl') +
+              (isToday ? ' border-emerald-300/80 bg-emerald-500/20' : '') +
+              (isSel ? ' ring-2 ring-emerald-300' : '') + '">' +
+              '<span class="text-[11px] font-extrabold ' + (isToday ? 'text-emerald-200' : '') + '">' + cDt.getDate() + '</span>' +
+              (rtCode ? '<span class="text-[9px] text-emerald-200/90 font-bold leading-none">' + esc(rtCode) + '</span>' : '<span class="h-2"></span>') +
+              '<span class="flex items-center gap-0.5 h-2">' + (dots || '<i class="w-1 h-1 rounded-full bg-white/15"></i>') + '</span>' +
+            '</button>'
+          );
+        }
+        document.getElementById('homeMonthGrid').innerHTML = cells.join('');
+        return;
       }
 
+      /* TAGESANSICHT */
       ensureDay(ui.planDate);
-      document.getElementById('planDateBtn').textContent = ui.planDate === todayIso() ? 'Heute' : fmtDe(ui.planDate, false);
-      var list = isDom ? state.planDom[ui.planDate] : state.planKaro[ui.planDate];
-      document.getElementById('scheduleList').innerHTML = list.length ? list.map(function (it) {
-        return '<div class="flex items-center justify-between gap-2 px-3 py-2 glass-sub">' +
-          '<button type="button" data-action="toggle-block" data-id="' + esc(it.id) + '" class="flex items-center gap-2 text-left min-w-0 flex-1">' +
-            '<span class="w-4 h-4 rounded border border-emerald-300/60 flex items-center justify-center text-[10px] shrink-0 ' + (it.done ? 'bg-emerald-400 text-slate-950 font-extrabold' : '') + '">' + (it.done ? '✔' : '') + '</span>' +
-            '<span class="text-xs font-mono text-emerald-200 shrink-0">' + esc(it.time) + '</span>' +
-            '<span class="text-xs truncate ' + (it.done ? 'line-through opacity-60' : 'font-semibold') + '">' + esc(it.title) + '</span>' +
-          '</button>' +
-          '<div class="flex items-center gap-1 shrink-0">' +
-            '<button type="button" data-action="edit-block" data-id="' + esc(it.id) + '" class="px-1.5 py-0.5 rounded hover:bg-white/15 text-xs">✎</button>' +
-            '<button type="button" data-action="del-block" data-id="' + esc(it.id) + '" class="px-1.5 py-0.5 rounded hover:bg-rose-500/30 text-xs">✕</button>' +
-          '</div>' +
-        '</div>';
-      }).join('') : '<div class="text-xs txt-sub py-2">Noch keine Zeitblöcke – tippe auf „+ Zeitblock“.</div>';
+      document.getElementById('planDateBtn').textContent = ui.planDate === today ? ('Heute · ' + fmtDe(ui.planDate, false)) : fmtDe(ui.planDate, true);
 
+      var filterDefs = [
+        { k: 'all', lbl: 'Alle' },
+        { k: 'learn', lbl: '⏱ Lernen' },
+        { k: 'sport', lbl: '🏃 Sport' },
+        { k: 'food', lbl: '🥗 Essen' },
+        { k: 'term', lbl: '📅 Termine' }
+      ];
+      document.getElementById('homeCalFilters').innerHTML = filterDefs.map(function (f) {
+        var on = ui.homeCatFilter === f.k;
+        return '<button type="button" data-action="set-home-cat" data-cat="' + f.k + '" class="px-2.5 py-1 rounded-full shrink-0 ' + (on ? 'btn-mint font-extrabold' : 'btn-glass') + '">' + f.lbl + '</button>';
+      }).join('');
+
+      var dObj = state.days[ui.planDate] || {};
+      var dHrs = hoursOn(p, ui.planDate);
+      var dHab = isDom ? (dObj.habDom || {}) : (dObj.habKaro || {});
+      var habCnt = (dHab.water ? 1 : 0) + (dHab.protein ? 1 : 0) + (dHab.fresh ? 1 : 0) + (dHab.cooked ? 1 : 0);
+      document.getElementById('homeDaySummaryBar').innerHTML =
+        '<span>⏱ Fokus: <strong class="text-emerald-200">' + fmt(dHrs) + ' h</strong></span>' +
+        '<span>🥗 Ernährung: <strong class="text-lime-200">' + habCnt + '/4 Haken</strong></span>';
+
+      var rows = [];
+      var rtSlot = isDom ? rtMap[ui.planDate] : null;
+      if (rtSlot && (ui.homeCatFilter === 'all' || ui.homeCatFilter === 'learn')) {
+        var rtDone = rtSlot.unit && state.rtDone.indexOf(rtSlot.unit.id) > -1;
+        rows.push(
+          '<div class="flex items-center justify-between gap-2 px-3 py-2 glass-sub border-l-4 border-l-emerald-400">' +
+            '<div class="min-w-0 flex-1">' +
+              '<div class="flex items-center gap-1.5">' +
+                '<span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-400/20 text-emerald-200 font-bold">⏱ RT-Plan</span>' +
+                '<span class="text-xs font-bold truncate ' + (rtDone ? 'line-through opacity-60' : '') + '">' + esc(rtSlot.title) + '</span>' +
+              '</div>' +
+              '<div class="text-[10px] txt-sub truncate mt-0.5">' + esc(rtSlot.hint) + '</div>' +
+            '</div>' +
+            (rtSlot.unit ? '<button type="button" data-action="toggle-rt-done" data-rtid="' + rtSlot.unit.id + '" class="px-2.5 py-1 rounded-full text-[11px] ' + (rtDone ? 'btn-mint' : 'btn-glass') + '">' + (rtDone ? '✔' : 'Abhaken') + '</button>' : '') +
+          '</div>'
+        );
+      }
+
+      var evs = eventsForDay(ui.planDate, p, ui.homeCatFilter);
+      evs.forEach(function (it) {
+        var cm = CAT_META[it.category] || CAT_META.term;
+        var sharedTag = it.scope === 'both' ? '<span class="text-[10px] px-1.5 py-0.5 rounded-full bg-amber-400/25 text-amber-100 font-bold shrink-0">💑</span>' : '';
+        var recUrl = it.url || '';
+        if (!recUrl && it.recipeId) {
+          var foundRec = state.recipes.find(function (r) { return r.id === it.recipeId; });
+          if (foundRec) recUrl = foundRec.url || '';
+        }
+        rows.push(
+          '<div class="flex items-center justify-between gap-2 px-3 py-2 glass-sub">' +
+            '<button type="button" data-action="toggle-block" data-id="' + esc(it.id) + '" class="flex items-center gap-2 text-left min-w-0 flex-1">' +
+              '<span class="w-4 h-4 rounded border border-emerald-300/60 flex items-center justify-center text-[10px] shrink-0 ' + (it.done ? 'bg-emerald-400 text-slate-950 font-extrabold' : '') + '">' + (it.done ? '✔' : '') + '</span>' +
+              '<span class="text-xs shrink-0" title="' + esc(cm.label) + '">' + cm.icon + '</span>' +
+              '<span class="text-xs font-mono text-emerald-200 shrink-0">' + esc(it.time) + '</span>' +
+              '<span class="text-xs truncate ' + (it.done ? 'line-through opacity-60' : 'font-semibold') + '">' + esc(it.title) + '</span>' +
+              sharedTag +
+            '</button>' +
+            '<div class="flex items-center gap-1 shrink-0">' +
+              (recUrl ? '<a href="' + esc(recUrl) + '" target="_blank" rel="noopener" class="px-1.5 py-0.5 rounded hover:bg-white/15 text-xs" title="Zum Rezept">🔗</a>' : '') +
+              '<button type="button" data-action="edit-block" data-id="' + esc(it.id) + '" class="px-1.5 py-0.5 rounded hover:bg-white/15 text-xs">✎</button>' +
+              '<button type="button" data-action="del-block" data-id="' + esc(it.id) + '" class="px-1.5 py-0.5 rounded hover:bg-rose-500/30 text-xs">✕</button>' +
+            '</div>' +
+          '</div>'
+        );
+      });
+
+      document.getElementById('scheduleList').innerHTML = rows.length
+        ? rows.join('')
+        : '<div class="text-xs txt-sub py-3 text-center">Keine Einträge für diese Auswahl – tippe auf „+ Eintrag“ oder wechsle in die Monatsansicht.</div>';
+    }
+
+    function renderHomeJessy() {
       var act = state.goalCards.find(function (g) { return g.active; }) || state.goalCards[0];
       var pct = act ? Math.min(100, Math.round((state.jessySteps / act.stations) * 100)) : 0;
       document.getElementById('homeGoalTitle').textContent = act ? act.title : 'Wählt euer nächstes gemeinsames Ziel';
@@ -1552,7 +2517,7 @@
 
       document.getElementById('learnNotebookLink').style.display = isDom ? '' : 'none';
       document.getElementById('domBlockerDetails').style.display = isDom ? '' : 'none';
-      document.getElementById('calTitleTxt').textContent = isDom ? '🗓️ Rückblick & RT-Kalender' : '🗓️ Wochen- & Monats-Rückblick';
+      document.getElementById('calTitleTxt').textContent = isDom ? '🗓️ Rückblick & RT-Plan' : '🗓️ Wochen- & Monats-Rückblick';
 
       document.getElementById('statUserTxt').textContent = p;
       var mSum = 0, bars = [];
@@ -1639,6 +2604,9 @@
     }
 
     function renderSport() {
+      var spDateEl = document.getElementById('spPlanDate');
+      if (spDateEl && !spDateEl.value) spDateEl.value = todayIso();
+
       var boxPerson = function (person) {
         var chips = state.tracks.map(function (t) {
           var g = Number(person === 'Karo' ? t.goalKaro : t.goalDominik), d = Number(person === 'Karo' ? t.doneKaro : t.doneDominik) || 0;
@@ -1659,6 +2627,7 @@
       document.getElementById('kraftVideoList').innerHTML = state.videos.filter(function (v) { return Number(v.mins) === ui.kraftMins; }).map(function (v) {
         return '<div class="flex items-center justify-between gap-2 p-2.5 glass-sub text-xs">' +
           '<a href="' + esc(v.url) + '" target="_blank" rel="noopener" class="text-emerald-200 font-semibold hover:underline flex-1">▶ ' + esc(v.title) + ' ↗</a>' +
+          '<button type="button" data-action="plan-video-cal" data-title="' + esc(v.title) + '" class="px-2 py-1 rounded-full btn-glass text-[11px] shrink-0" title="Im Kalender planen">📅</button>' +
           '<button type="button" data-action="complete-video" data-title="' + esc(v.title) + '" class="px-2.5 py-1 rounded-full btn-mint text-[11px] shrink-0">✔ Erledigt</button>' +
         '</div>';
       }).join('');
@@ -1686,13 +2655,6 @@
       sel.innerHTML = state.tracks.map(function (t) { return '<option value="' + t.id + '">' + t.icon + ' ' + esc(t.name) + ' (' + esc(t.unit) + ')</option>'; }).join('');
       if (state.tracks.some(function (t) { return t.id === prev; })) sel.value = prev;
       syncSlider(false);
-
-      document.getElementById('sportFeedWrap').innerHTML = state.feed.length ? state.feed.slice(0, 8).map(function (f) {
-        return '<div class="flex items-center justify-between gap-2 px-3.5 py-2.5 glass-sub text-xs">' +
-          '<div><strong class="text-emerald-200">' + esc(f.user) + '</strong> · ' + esc(f.text) + '</div>' +
-          '<button type="button" data-action="high-five" data-id="' + f.id + '" class="px-2.5 py-1 rounded-full btn-glass text-xs">🙌 ' + (f.claps || 0) + '</button>' +
-        '</div>';
-      }).join('') : '<div class="text-xs txt-sub">Tragt euer erstes Training ein!</div>';
     }
 
     function syncSlider(reset) {
@@ -1715,6 +2677,93 @@
         return '<button type="button" data-action="toggle-habit" data-habit="' + h.key + '" class="p-3 rounded-2xl text-left text-xs ' + (on ? 'btn-mint' : 'btn-glass') + '">' + (on ? '✔ ' : '') + esc(h.full) + '</button>';
       }).join('');
 
+      /* SCHRITT 2: Gemeinsame Koch-Vorschläge Liste */
+      var propsSorted = state.mealProposals.slice().sort(function (a, b) {
+        return (a.date + 'T' + (a.time || '18:30')).localeCompare(b.date + 'T' + (b.time || '18:30'));
+      });
+      document.getElementById('mealProposalsBox').innerHTML = propsSorted.length
+        ? propsSorted.map(function (mp) {
+            var both = mp.votes.indexOf('Dominik') > -1 && mp.votes.indexOf('Karo') > -1;
+            var myVote = mp.votes.indexOf(p) > -1;
+            var waitingForMe = !myVote;
+            return '<div class="p-3.5 glass-sub space-y-2 border ' + (both ? 'border-emerald-300/60 bg-emerald-500/15' : (waitingForMe ? 'border-amber-300/70 bg-amber-500/10' : 'border-white/15')) + '">' +
+              '<div class="flex items-start justify-between gap-2">' +
+                '<div class="min-w-0">' +
+                  '<div class="flex items-center gap-1.5 flex-wrap">' +
+                    '<strong class="text-sm">🍲 ' + esc(mp.recipeName) + '</strong>' +
+                    (both
+                      ? '<span class="text-[10px] px-2 py-0.5 rounded-full btn-mint">💑 Im Kalender!</span>'
+                      : '<span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-400/25 text-amber-100 font-bold">Vorschlag von ' + esc(mp.proposer) + '</span>') +
+                  '</div>' +
+                  '<div class="text-xs text-emerald-200 font-bold mt-1">📅 ' + fmtDe(mp.date, true) + ' · 🕒 ' + esc(mp.time || '18:30') + ' Uhr</div>' +
+                  (mp.note ? '<div class="text-[11px] txt-sub mt-0.5">💬 „' + esc(mp.note) + '“</div>' : '') +
+                  '<div class="text-[11px] txt-sub mt-0.5">Stimmen: <strong>' + esc(mp.votes.join(' & ') || '—') + '</strong></div>' +
+                '</div>' +
+                '<button type="button" data-action="del-meal-proposal" data-id="' + esc(mp.id) + '" class="text-xs px-1.5 py-0.5 rounded hover:bg-rose-500/30 shrink-0" title="Entfernen">✕</button>' +
+              '</div>' +
+              '<div class="flex flex-wrap items-center gap-1.5 pt-1">' +
+                '<button type="button" data-action="vote-meal-proposal" data-id="' + esc(mp.id) + '" class="px-3.5 py-1.5 rounded-full text-xs ' + (myVote ? 'btn-mint' : 'btn-amber') + '">' +
+                  (myVote ? '❤️ Bin dabei (' + esc(p) + ')' : '❤️ Zustimmen (' + esc(p) + ')') +
+                '</button>' +
+                '<button type="button" data-action="edit-proposal-time" data-id="' + esc(mp.id) + '" class="px-3 py-1.5 rounded-full btn-glass text-xs">🕒 Uhrzeit/Tag</button>' +
+                '<button type="button" data-action="share-meal-proposal" data-id="' + esc(mp.id) + '" class="px-3 py-1.5 rounded-full btn-glass text-xs" title="Link senden">📲 Senden</button>' +
+                (mp.recipeUrl ? '<a href="' + esc(mp.recipeUrl) + '" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-full btn-glass text-xs">🔗 Rezept ↗</a>' : '') +
+              '</div>' +
+            '</div>';
+          }).join('')
+        : '<div class="text-xs txt-sub glass-sub p-3 text-center">Noch kein gemeinsamer Kochtermin vorgeschlagen – wähle unten bei einem Rezept „💑 Vorschlagen“!</div>';
+
+      /* SCHRITT 3: Wochenauswahl & Einheitliche Einkaufsliste rendern */
+      var shopData = buildUnifiedShoppingList();
+      var totalItems = shopData.items.length;
+      var doneItems = totalItems - shopData.openCount;
+      document.getElementById('shoppingProgressBadge').textContent = totalItems
+        ? (shopData.openCount + ' offen · ' + doneItems + '/' + totalItems + ' ✔')
+        : '0 Einträge';
+
+      var wCount = (state.weeklyMeals || []).length;
+      document.getElementById('weeklyMealsTitle').textContent = '📌 Wochenauswahl (' + wCount + ' / 4 Rezepte)';
+      document.getElementById('btnClearWeekly').classList.toggle('hidden', wCount === 0);
+
+      document.getElementById('weeklyMealsChips').innerHTML = wCount
+        ? state.weeklyMeals.map(function (rid) {
+            var wr = state.recipes.find(function (x) { return x.id === rid; });
+            if (!wr) return '';
+            var schedDate = shopData.coveredRecipeIds[rid];
+            return '<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-400/20 border border-emerald-300/40 text-[11px]">' +
+              '<span class="font-bold text-emerald-100">' + esc(wr.name) + '</span>' +
+              (schedDate
+                ? '<span class="text-[10px] text-amber-200">(' + fmtDe(schedDate, false) + ')</span>'
+                : '<button type="button" data-action="open-solo-meal" data-id="' + esc(wr.id) + '" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-white/20 text-[10px]" title="Tag im Kalender wählen">📅</button>') +
+              '<button type="button" data-action="toggle-weekly-meal" data-id="' + esc(wr.id) + '" class="hover:text-rose-300 font-bold" title="Aus Wochenwahl entfernen">✕</button>' +
+            '</div>';
+          }).join('')
+        : '<span class="text-[11px] txt-sub">Wähle unten z. B. 4 Rezepte mit „📌 Woche“ aus oder plane Gerichte im Kalender.</span>';
+
+      var calSources = shopData.sources.filter(function (s) { return s.kind === 'cal'; });
+      document.getElementById('scheduledMealsInfo').innerHTML = calSources.length
+        ? ('📅 Automatisch aus dem Kalender enthalten: <strong>' + calSources.map(function (s) { return esc(s.title + ' (' + s.badge + ')'); }).join(' · ') + '</strong>')
+        : '📅 Noch keine kommenden Solo- oder gemeinsamen Kochtermine im Kalender.';
+
+      document.getElementById('shoppingListBox').innerHTML = totalItems
+        ? shopData.items.map(function (it) {
+            return '<div class="flex items-center justify-between gap-2 px-3 py-2 glass-sub ' + (it.checked ? 'opacity-60' : '') + '">' +
+              '<button type="button" data-action="toggle-shop-item" data-key="' + esc(it.key) + '" class="flex items-start gap-2.5 text-left min-w-0 flex-1">' +
+                '<span class="mt-0.5 w-4 h-4 rounded border border-emerald-300/70 flex items-center justify-center text-[10px] shrink-0 ' + (it.checked ? 'bg-emerald-400 text-slate-950 font-extrabold' : '') + '">' + (it.checked ? '✔' : '') + '</span>' +
+                '<div class="min-w-0 flex-1">' +
+                  '<div class="flex items-center gap-1.5 flex-wrap">' +
+                    '<span class="text-xs font-bold ' + (it.checked ? 'line-through txt-sub' : 'text-white') + '">' + esc(it.name) + '</span>' +
+                    (it.count > 1 ? '<span class="text-[10px] px-1.5 py-0.5 rounded-full bg-amber-400/25 text-amber-100 font-extrabold">' + it.count + '×</span>' : '') +
+                    (it.inFridge ? '<span class="text-[10px] px-1.5 py-0.5 rounded-full bg-emerald-400/20 text-emerald-200">🥑 im Kühlschrank</span>' : '') +
+                  '</div>' +
+                  '<div class="text-[10px] txt-sub truncate mt-0.5">' + esc(it.origins.join(' · ')) + '</div>' +
+                '</div>' +
+              '</button>' +
+              (it.customId ? '<button type="button" data-action="del-shop-custom" data-id="' + esc(it.customId) + '" class="px-1.5 py-0.5 rounded hover:bg-rose-500/30 text-xs shrink-0">✕</button>' : '') +
+            '</div>';
+          }).join('')
+        : '<div class="text-xs txt-sub glass-sub p-3 text-center">Deine Einkaufsliste ist noch leer – markiere unten Rezepte für die Woche, plane Kochtermine oder füge eigene Produkte hinzu.</div>';
+
       var ings = ['Tofu', 'Rote Linsen', 'Kichererbsen', 'Spinat', 'Brokkoli', 'Reis', 'Haferflocken', 'Süßkartoffel', 'Avocado', 'Erdnussmus', 'Kokosmilch', 'Nudeln', 'Tomaten', 'Bohnen', 'Feta'];
       state.recipes.forEach(function (r) { (r.ings || []).forEach(function (i) { if (ings.indexOf(i) === -1) ings.push(i); }); });
 
@@ -1731,6 +2780,7 @@
       document.getElementById('recipesBox').innerHTML = sorted.map(function (r) {
         var url = r.url || ('https://www.chefkoch.de/rs/s0/' + encodeURIComponent(r.name) + '/Rezepte.html');
         var editing = ui.editRecipeLinkId === r.id;
+        var inWeek = (state.weeklyMeals || []).indexOf(r.id) > -1;
         return '<div class="p-3.5 glass-sub space-y-2">' +
           '<div class="flex items-start justify-between gap-2">' +
             '<div>' +
@@ -1746,10 +2796,13 @@
               '<button type="button" data-action="save-recipe-link" data-id="' + r.id + '" class="px-3 py-1.5 rounded-xl btn-mint text-xs">✔</button>' +
             '</div>'
           ) : '') +
-          '<div class="flex flex-wrap gap-2 pt-0.5">' +
-            '<a href="' + esc(url) + '" target="_blank" rel="noopener" class="px-3.5 py-1.5 rounded-full btn-mint text-xs">🔗 Zum Rezept ↗</a>' +
-            '<button type="button" data-action="edit-recipe-link" data-id="' + r.id + '" class="px-3 py-1.5 rounded-full btn-glass text-xs">🔗 Link ändern</button>' +
-            '<button type="button" data-action="cook-recipe" data-name="' + esc(r.name) + '" class="px-3.5 py-1.5 rounded-full btn-glass text-xs">🍳 Heute gekocht</button>' +
+          '<div class="flex flex-wrap gap-1.5 pt-0.5">' +
+            '<button type="button" data-action="toggle-weekly-meal" data-id="' + r.id + '" class="px-3 py-1.5 rounded-full text-xs ' + (inWeek ? 'btn-mint' : 'btn-glass') + '">' + (inWeek ? '✔ In Wochenwahl' : '📌 Woche') + '</button>' +
+            '<button type="button" data-action="open-propose-meal" data-id="' + r.id + '" class="px-3 py-1.5 rounded-full btn-amber text-xs">💑 Vorschlagen</button>' +
+            '<button type="button" data-action="open-solo-meal" data-id="' + r.id + '" class="px-3 py-1.5 rounded-full btn-glass text-xs">📅 Alleine planen</button>' +
+            '<a href="' + esc(url) + '" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-full btn-glass text-xs">🔗 Rezept ↗</a>' +
+            '<button type="button" data-action="edit-recipe-link" data-id="' + r.id + '" class="px-2.5 py-1.5 rounded-full btn-glass text-xs" title="Link ändern">🔗✎</button>' +
+            '<button type="button" data-action="cook-recipe" data-id="' + r.id + '" data-name="' + esc(r.name) + '" class="px-3 py-1.5 rounded-full btn-glass text-xs">🍳 Gekocht</button>' +
           '</div>' +
         '</div>';
       }).join('');
@@ -1801,8 +2854,14 @@
         : '<div class="text-xs txt-sub">Noch keine eingelösten Ziele.</div>';
     }
 
-    function switchTab(t) {
+    function switchTab(t, fromPop) {
+      if (t === ui.tab) return;
       ui.tab = t;
+      if (!fromPop) {
+        ui.tabHistory.push(t);
+        if (ui.tabHistory.length > 15) ui.tabHistory.shift();
+        pushNavState('tab-' + t);
+      }
       ['home', 'learn', 'sport', 'food', 'goals'].forEach(function (id) {
         document.getElementById('tab-' + id).classList.toggle('hidden', id !== t);
       });
@@ -1814,16 +2873,21 @@
     }
 
     /* =========================================================
-       ZENTRALE KLICK-DELEGATION FÜR ALLE [data-action] BUTTONS
+       ZENTRALE EVENT-DELEGATION
     ========================================================= */
     document.addEventListener('click', function (e) {
-      if (e.target.id === 'modalBackdrop') { closeModal(); return; }
-      var btn = e.target.closest('[data-action]');
+      if (e.target && e.target.id === 'modalBackdrop') { closeModal(); return; }
+      var btn = (e.target && e.target.closest) ? e.target.closest('[data-action]') : null;
       if (!btn) return;
       var act = btn.getAttribute('data-action');
-
-      if (act === 'set-user') { state.user = btn.getAttribute('data-user'); save(); }
-      else if (act === 'cycle-theme') { state.themeAuto = false; state.themeIdx = (state.themeIdx + 1) % THEMES.length; save(); }
+      if (act === 'set-user') { state.user = btn.getAttribute('data-user'); save(null, true); }
+      else if (act === 'cycle-theme') {
+        state.themeAuto = false; state.themeIdx = (state.themeIdx + 1) % THEMES.length;
+        showToast('Motiv: ' + THEMES[state.themeIdx].name); save(null, true);
+      }
+      else if (act === 'dismiss-live-banner') {
+        document.getElementById('liveBannerWrap').classList.add('hidden');
+      }
       else if (act === 'open-cloud-modal') { openCloudModal(); }
       else if (act === 'open-goals-modal') { openGoalsModal(); }
       else if (act === 'close-modal') { closeModal(); }
@@ -1832,6 +2896,8 @@
       else if (act === 'use-plus') { usePlusHalf(); }
       else if (act === 'start-zen-timer') { openZen(); }
       else if (act === 'close-zen') { closeZen(); }
+      else if (act === 'open-med-fullscreen') { openMedFullscreen(); }
+      else if (act === 'close-med-fullscreen') { closeMedFullscreen(); }
       else if (act === 'toggle-timer') { toggleTimer(); }
       else if (act === 'toggle-lofi') { if (ui.lofiOn) stopLofi(); else startLofi(); }
       else if (act === 'set-pomo') {
@@ -1852,12 +2918,12 @@
       else if (act === 'toggle-habit') { toggleHabit(btn.getAttribute('data-habit')); }
       else if (act === 'complete-rt') {
         var rid = btn.getAttribute('data-rtid');
-        if (state.rtDone.indexOf(rid) === -1) { state.rtDone.push(rid); advanceJessy(0.6, rid + ' abgeschlossen', todayIso()); showToast('🎉 ' + rid + ' fertig!'); save(); }
+        if (state.rtDone.indexOf(rid) === -1) { state.rtDone.push(rid); advanceJessy(0.6, rid + ' abgeschlossen', todayIso()); showToast('🎉 ' + rid + ' fertig!'); save(rid + ' erledigt'); }
       }
       else if (act === 'toggle-rt-done') {
         var tid = btn.getAttribute('data-rtid'), ix = state.rtDone.indexOf(tid);
-        if (ix > -1) state.rtDone.splice(ix, 1); else { state.rtDone.push(tid); advanceJessy(0.6, tid + ' abgeschlossen', ui.retroDate); }
-        save();
+        if (ix > -1) state.rtDone.splice(ix, 1); else { state.rtDone.push(tid); advanceJessy(0.6, tid + ' abgeschlossen', ui.planDate); }
+        save(tid + ' Status geändert');
       }
       else if (act === 'pull-rt-front') {
         var pid = btn.getAttribute('data-rtid');
@@ -1866,52 +2932,281 @@
         while (firstOpen < ord.length && state.rtDone.indexOf(ord[firstOpen]) > -1) firstOpen++;
         ord.splice(firstOpen, 0, pid);
         state.rtOrder = ord;
-        showToast('⬆ ' + pid + ' als Nächstes vorgezogen!');
-        save();
+        showToast('⬆ ' + pid + ' vorgezogen!');
+        save(pid + ' vorgezogen');
       }
-      else if (act === 'plan-day') { ui.planDate = addDays(ui.planDate, Number(btn.getAttribute('data-delta'))); renderHomeBlocks(); }
-      else if (act === 'plan-today') { ui.planDate = todayIso(); renderHomeBlocks(); }
+      /* Start-Kalender Navigation */
+      else if (act === 'toggle-home-cal-view') {
+        ui.cameFromMonth = false;
+        ui.homeCalView = (ui.homeCalView === 'month') ? 'day' : 'month';
+        if (ui.homeCalView === 'month') {
+          ui.homeMonthCursor = ui.planDate.slice(0, 7) + '-01';
+          pushNavState('cal-month');
+        }
+        renderHomeCalendar();
+      }
+      else if (act === 'home-month-step') {
+        var md = parseIso(ui.homeMonthCursor);
+        md.setMonth(md.getMonth() + Number(btn.getAttribute('data-delta')));
+        md.setDate(1);
+        ui.homeMonthCursor = toIso(md);
+        renderHomeCalendar();
+      }
+      else if (act === 'pick-home-month-day') {
+        ui.planDate = btn.getAttribute('data-date');
+        ui.homeCalView = 'day';
+        ui.cameFromMonth = true;
+        pushNavState('cal-day-from-month');
+        renderHomeCalendar();
+      }
+      else if (act === 'set-home-cat') {
+        ui.homeCatFilter = btn.getAttribute('data-cat') || 'all';
+        renderHomeCalendar();
+      }
+      else if (act === 'plan-day') { ui.planDate = addDays(ui.planDate, Number(btn.getAttribute('data-delta'))); renderHomeCalendar(); }
+      else if (act === 'plan-today') {
+        ui.planDate = todayIso();
+        ui.homeMonthCursor = ui.planDate.slice(0, 7) + '-01';
+        renderHomeCalendar();
+      }
       else if (act === 'sync-gcal') { if (state.cloud.gcalClientId) connectGcal(); else openCloudModal(); }
-      else if (act === 'toggle-block-form') {
+      else if (act === 'open-cal-entry-form') {
         document.getElementById('blkEditId').value = '';
         document.getElementById('blkTitleIn').value = '';
-        document.getElementById('blockFormWrap').classList.toggle('hidden');
+        document.getElementById('blkDateIn').value = ui.planDate;
+        document.getElementById('blkCatIn').value = (ui.homeCatFilter !== 'all') ? ui.homeCatFilter : 'term';
+        document.getElementById('blkScopeIn').value = 'self';
+        document.getElementById('blockFormWrap').classList.remove('hidden');
+        pushNavState('cal-form');
+      }
+      else if (act === 'close-cal-entry-form') {
+        document.getElementById('blockFormWrap').classList.add('hidden');
       }
       else if (act === 'save-block') {
-        ensureDay(ui.planDate);
-        var list = state.user === 'Karo' ? state.planKaro[ui.planDate] : state.planDom[ui.planDate];
         var eid = document.getElementById('blkEditId').value;
-        var tm = document.getElementById('blkTimeIn').value.trim() || '10:00';
+        var dt = document.getElementById('blkDateIn').value || ui.planDate;
+        var tm = document.getElementById('blkTimeIn').value || '18:00';
         var ti = document.getElementById('blkTitleIn').value.trim();
+        var cat = document.getElementById('blkCatIn').value || 'term';
+        var scp = document.getElementById('blkScopeIn').value === 'both' ? 'both' : state.user;
         if (!ti) { showToast('Bitte Titel eingeben.'); return; }
         if (eid) {
-          var ex = list.find(function (x) { return x.id === eid; });
-          if (ex) { ex.time = tm; ex.title = ti; }
-        } else list.push({ id: 'b_' + Date.now(), time: tm, title: ti, done: false });
-        list.sort(function (a, b) { return (a.time || '').localeCompare(b.time || ''); });
+          var ex = state.calendarEvents.find(function (x) { return x.id === eid; });
+          if (ex) { ex.date = dt; ex.time = tm; ex.title = ti; ex.category = cat; ex.scope = scp; }
+        } else {
+          addCalendarEvent({ date: dt, time: tm, title: ti, category: cat, scope: scp });
+        }
+        ui.planDate = dt;
         document.getElementById('blockFormWrap').classList.add('hidden');
-        save();
+        showToast('📅 Im Kalender gespeichert!');
+        save('Kalendereintrag: ' + ti);
       }
       else if (act === 'toggle-block') {
-        var l1 = state.user === 'Karo' ? state.planKaro[ui.planDate] : state.planDom[ui.planDate];
-        var f1 = l1.find(function (x) { return x.id === btn.getAttribute('data-id'); });
-        if (f1) { f1.done = !f1.done; if (f1.done) advanceJessy(0.15, 'Tagesplan: ' + f1.title, ui.planDate); save(); }
+        var f1 = state.calendarEvents.find(function (x) { return x.id === btn.getAttribute('data-id'); });
+        if (f1) { f1.done = !f1.done; if (f1.done) advanceJessy(0.2, 'Kalender: ' + f1.title, f1.date); save('Eintrag abgehakt'); }
       }
       else if (act === 'edit-block') {
-        var l2 = state.user === 'Karo' ? state.planKaro[ui.planDate] : state.planDom[ui.planDate];
-        var f2 = l2.find(function (x) { return x.id === btn.getAttribute('data-id'); });
+        var f2 = state.calendarEvents.find(function (x) { return x.id === btn.getAttribute('data-id'); });
         if (f2) {
           document.getElementById('blkEditId').value = f2.id;
+          document.getElementById('blkDateIn').value = f2.date;
           document.getElementById('blkTimeIn').value = f2.time;
           document.getElementById('blkTitleIn').value = f2.title;
+          document.getElementById('blkCatIn').value = f2.category || 'term';
+          document.getElementById('blkScopeIn').value = f2.scope === 'both' ? 'both' : 'self';
           document.getElementById('blockFormWrap').classList.remove('hidden');
         }
       }
       else if (act === 'del-block') {
         var bid = btn.getAttribute('data-id');
-        if (state.user === 'Karo') state.planKaro[ui.planDate] = state.planKaro[ui.planDate].filter(function (x) { return x.id !== bid; });
-        else state.planDom[ui.planDate] = state.planDom[ui.planDate].filter(function (x) { return x.id !== bid; });
-        save();
+        state.calendarEvents = state.calendarEvents.filter(function (x) { return x.id !== bid; });
+        save('Kalendereintrag gelöscht');
+      }
+      /* SCHRITT 2 EVENTS: Gemeinsame Koch-Vorschläge & Solo-Planung */
+      else if (act === 'open-propose-meal') {
+        openProposeMealModal(btn.getAttribute('data-id'));
+      }
+      else if (act === 'submit-meal-proposal') {
+        var selVal = document.getElementById('mpRecSel').value;
+        var mpRec = state.recipes.find(function (r) { return r.id === selVal; }) || null;
+        var rName = mpRec ? mpRec.name : (document.getElementById('mpCustomName').value.trim() || '');
+        if (!rName) { showToast('Bitte Gericht auswählen oder eingeben.'); return; }
+        var rIngs = mpRec ? (mpRec.ings || []) : document.getElementById('mpCustomIngs').value.split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+        var rUrl = mpRec ? (mpRec.url || '') : '';
+        var pDate = document.getElementById('mpDateIn').value || todayIso();
+        var pTime = document.getElementById('mpTimeIn').value || '18:30';
+        var pNote = document.getElementById('mpNoteIn').value.trim();
+
+        var newProp = {
+          id: 'mp_' + Date.now(),
+          recipeId: mpRec ? mpRec.id : null,
+          recipeName: rName,
+          recipeUrl: rUrl,
+          ings: rIngs,
+          date: pDate,
+          time: pTime,
+          note: pNote,
+          proposer: state.user,
+          votes: [state.user],
+          calendarEventId: ''
+        };
+        newProp.calendarEventId = 'ev_mp_' + newProp.id;
+        state.mealProposals.unshift(newProp);
+        syncProposalToCalendar(newProp);
+        closeModal();
+        showToast('💌 Koch-Vorschlag (' + pTime + ' Uhr) erstellt!');
+        save('Koch-Vorschlag: ' + rName + ' (' + fmtDe(pDate, false) + ', ' + pTime + ')');
+        if (btn.getAttribute('data-share') === '1') {
+          shareProposalExternally(newProp);
+        }
+      }
+      else if (act === 'vote-meal-proposal') {
+        var vmp = state.mealProposals.find(function (x) { return x.id === btn.getAttribute('data-id'); });
+        if (vmp) {
+          var vIdx = vmp.votes.indexOf(state.user);
+          if (vIdx > -1) vmp.votes.splice(vIdx, 1);
+          else vmp.votes.push(state.user);
+          syncProposalToCalendar(vmp);
+          var nowBoth = vmp.votes.indexOf('Dominik') > -1 && vmp.votes.indexOf('Karo') > -1;
+          if (nowBoth) {
+            ui.planDate = vmp.date;
+            showToast('💑 Beide dafür! ' + vmp.recipeName + ' (' + vmp.time + ') steht im Kalender.');
+          } else {
+            showToast('Stimme aktualisiert.');
+          }
+          save('Abstimmung Koch-Vorschlag: ' + vmp.recipeName);
+        }
+      }
+      else if (act === 'edit-proposal-time') {
+        openEditProposalTimeModal(btn.getAttribute('data-id'));
+      }
+      else if (act === 'save-proposal-time') {
+        var emp = state.mealProposals.find(function (x) { return x.id === btn.getAttribute('data-id'); });
+        if (emp) {
+          emp.date = document.getElementById('mpEditDate').value || emp.date;
+          emp.time = document.getElementById('mpEditTime').value || emp.time;
+          emp.note = document.getElementById('mpEditNote').value.trim();
+          syncProposalToCalendar(emp);
+          closeModal();
+          showToast('🕒 Zeit auf ' + fmtDe(emp.date, false) + ', ' + emp.time + ' Uhr angepasst!');
+          save('Kochtermin-Zeit angepasst: ' + emp.recipeName);
+        }
+      }
+      else if (act === 'share-meal-proposal') {
+        var smp = state.mealProposals.find(function (x) { return x.id === btn.getAttribute('data-id'); });
+        if (smp) shareProposalExternally(smp);
+      }
+      else if (act === 'del-meal-proposal') {
+        var dmpId = btn.getAttribute('data-id');
+        var dmp = state.mealProposals.find(function (x) { return x.id === dmpId; });
+        if (dmp && dmp.calendarEventId) {
+          state.calendarEvents = state.calendarEvents.filter(function (x) { return x.id !== dmp.calendarEventId; });
+        }
+        state.mealProposals = state.mealProposals.filter(function (x) { return x.id !== dmpId; });
+        showToast('Vorschlag entfernt.');
+        save('Koch-Vorschlag entfernt');
+      }
+      else if (act === 'open-solo-meal') {
+        openSoloMealModal(btn.getAttribute('data-id'));
+      }
+      else if (act === 'submit-solo-meal') {
+        var sRec = state.recipes.find(function (r) { return r.id === btn.getAttribute('data-id'); });
+        if (!sRec) return;
+        var sDate = document.getElementById('soloMealDate').value || todayIso();
+        var sTime = document.getElementById('soloMealTime').value || '13:00';
+        addCalendarEvent({
+          date: sDate, time: sTime, title: '🥗 ' + sRec.name,
+          category: 'food', scope: state.user, recipeId: sRec.id,
+          ings: sRec.ings || [], url: sRec.url || ''
+        });
+        ui.planDate = sDate;
+        closeModal();
+        showToast('📅 ' + sRec.name + ' (' + sTime + ' Uhr) im Kalender!');
+        save('Einzel-Rezept geplant: ' + sRec.name);
+      }
+      /* SCHRITT 3 EVENTS: Wochenauswahl & Einheitliche Einkaufsliste */
+      else if (act === 'jump-shopping') {
+        switchTab('food');
+        setTimeout(function () {
+          var el = document.getElementById('shoppingCard');
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 80);
+      }
+      else if (act === 'toggle-weekly-meal') {
+        var wrId = btn.getAttribute('data-id');
+        var wIdx = state.weeklyMeals.indexOf(wrId);
+        if (wIdx > -1) {
+          state.weeklyMeals.splice(wIdx, 1);
+          showToast('Aus Wochenauswahl entfernt.');
+        } else {
+          state.weeklyMeals.push(wrId);
+          showToast('📌 Zur Wochenauswahl (' + state.weeklyMeals.length + '/4) & Einkaufsliste hinzugefügt!');
+        }
+        save('Wochenauswahl aktualisiert');
+      }
+      else if (act === 'clear-weekly-meals') {
+        state.weeklyMeals = [];
+        showToast('Wochenauswahl geleert.');
+        save('Wochenauswahl geleert');
+      }
+      else if (act === 'toggle-shop-item') {
+        var sKey = btn.getAttribute('data-key');
+        state.shoppingChecked[sKey] = !state.shoppingChecked[sKey];
+        save('Einkaufsliste abgehakt');
+      }
+      else if (act === 'add-shop-custom') {
+        var scIn = document.getElementById('shopCustomIn');
+        var scVal = scIn ? scIn.value.trim() : '';
+        if (!scVal) { showToast('Bitte Produkt eingeben.'); return; }
+        state.shoppingCustom.push({ id: 'sc_' + Date.now(), name: scVal });
+        scIn.value = '';
+        showToast('🛒 ' + scVal + ' hinzugefügt!');
+        save('Einkaufsliste: +' + scVal);
+      }
+      else if (act === 'del-shop-custom') {
+        var dcId = btn.getAttribute('data-id');
+        delete state.shoppingChecked['cust_' + dcId];
+        state.shoppingCustom = state.shoppingCustom.filter(function (c) { return c.id !== dcId; });
+        save('Einkaufs-Eintrag entfernt');
+      }
+      else if (act === 'clear-shop-checked') {
+        state.shoppingCustom = state.shoppingCustom.filter(function (c) { return !state.shoppingChecked['cust_' + c.id]; });
+        state.shoppingChecked = {};
+        showToast('🧹 Abgehakte Produkte zurückgesetzt!');
+        save('Einkaufsliste bereinigt');
+      }
+      else if (act === 'share-shopping-list') {
+        var sList = buildUnifiedShoppingList();
+        var openItems = sList.items.filter(function (i) { return !i.checked; });
+        if (!openItems.length) { showToast('Alle Zutaten sind bereits abgehakt!'); return; }
+        var txt = '🛒 Einkaufsliste (Jessy Focus):\n' + openItems.map(function (i) {
+          return '☐ ' + i.name + (i.count > 1 ? ' (' + i.count + '×)' : '');
+        }).join('\n');
+        if (navigator.share) {
+          navigator.share({ title: 'Einkaufsliste', text: txt }).catch(function () {});
+        } else if (copyTextSafe(txt)) {
+          showToast('📋 Einkaufsliste in Zwischenablage kopiert!');
+        } else {
+          showToast('Teilen auf diesem Gerät nicht verfügbar.');
+        }
+      }
+      /* Sport in Kalender planen */
+      else if (act === 'save-sport-plan') {
+        var spT = document.getElementById('spPlanTitle').value.trim() || 'Sporteinheit';
+        var spD = document.getElementById('spPlanDate').value || todayIso();
+        var spTm = document.getElementById('spPlanTime').value || '17:30';
+        var spSc = document.getElementById('spPlanScope').value === 'both' ? 'both' : state.user;
+        addCalendarEvent({ date: spD, time: spTm, title: '🏃 ' + spT, category: 'sport', scope: spSc });
+        document.getElementById('sportPlanForm').classList.add('hidden');
+        showToast('📅 Sport im Kalender eingetragen!');
+        save('Sport geplant: ' + spT);
+      }
+      else if (act === 'plan-video-cal') {
+        var vTitle = btn.getAttribute('data-title');
+        document.getElementById('spPlanTitle').value = vTitle;
+        document.getElementById('spPlanDate').value = todayIso();
+        document.getElementById('sportPlanForm').classList.remove('hidden');
+        showToast('📅 Datum/Uhrzeit wählen & speichern');
       }
       else if (act === 'cal-page') { ui.calCursor = addDays(ui.calCursor, Number(btn.getAttribute('data-dir')) * (Number(ui.calSpan) || 28)); renderLearn(); }
       else if (act === 'pick-retro-day') { ui.retroDate = btn.getAttribute('data-date'); renderLearn(); }
@@ -1922,11 +3217,11 @@
         state.blockers.b2Name = document.getElementById('b2NameIn').value.trim() || 'Nebenklausur 2';
         state.blockers.b2Date = document.getElementById('b2DateIn').value || '2027-02-18';
         state.blockers.b2Len = Math.max(0, Number(document.getElementById('b2LenIn').value) || 0);
-        showToast('📌 RT-Queue aktualisiert!'); save();
+        showToast('📌 RT-Queue aktualisiert!'); save('Blocker angepasst');
       }
       else if (act === 'reset-sport-week') {
         state.tracks.forEach(function (t) { t.doneDominik = 0; t.doneKaro = 0; });
-        showToast('🏁 Neue Sportwoche gestartet!'); save();
+        showToast('🏁 Neue Sportwoche gestartet!'); save('Sportwoche zurückgesetzt');
       }
       else if (act === 'open-adidas') {
         if (/Android/i.test(navigator.userAgent)) window.location.href = 'intent://#Intent;package=com.runtastic.android;S.browser_fallback_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.runtastic.android;end';
@@ -1939,7 +3234,7 @@
         if (!vt || !vu) { showToast('Bitte Titel & Link eingeben.'); return; }
         state.videos.unshift({ id: 'v_' + Date.now(), mins: ui.kraftMins, title: vt, url: vu });
         document.getElementById('vidTitleIn').value = ''; document.getElementById('vidUrlIn').value = '';
-        document.getElementById('newVidForm').classList.add('hidden'); save();
+        document.getElementById('newVidForm').classList.add('hidden'); save('Workout-Video gespeichert');
       }
       else if (act === 'complete-video') { logSport('kraft', 1, '💪 ' + btn.getAttribute('data-title')); }
       else if (act === 'toggle-med') {
@@ -1947,8 +3242,7 @@
         if (ui.lofiOn) stopLofi();
         ui.medLeft = (Number(document.getElementById('medDurSel').value) || 10) * 60;
         startMedAudio();
-        document.getElementById('medPlayBtn').textContent = '⏹ Stopp';
-        document.getElementById('medBreathBox').classList.remove('hidden');
+        document.getElementById('medPlayBtn').textContent = '⏹ Pause / Stopp';
         ui.medId = setInterval(function () {
           ui.medLeft--;
           var mm = String(Math.floor(Math.max(0, ui.medLeft) / 60)).padStart(2, '0'), ss = String(Math.max(0, ui.medLeft) % 60).padStart(2, '0');
@@ -1968,13 +3262,9 @@
           doneDominik: 0, doneKaro: 0
         });
         document.getElementById('trNameIn').value = '';
-        document.getElementById('newTrackForm').classList.add('hidden'); save();
+        document.getElementById('newTrackForm').classList.add('hidden'); save('Sportart hinzugefügt');
       }
       else if (act === 'log-sport-quick') { logSport(document.getElementById('quickTrackSel').value, document.getElementById('quickSlider').value); }
-      else if (act === 'high-five') {
-        var hf = state.feed.find(function (x) { return x.id === btn.getAttribute('data-id'); });
-        if (hf) { hf.claps = (hf.claps || 0) + 1; save(); }
-      }
       else if (act === 'toggle-ing') {
         var ing = btn.getAttribute('data-ing'), ii = state.fridge.indexOf(ing);
         if (ii > -1) state.fridge.splice(ii, 1); else state.fridge.push(ing);
@@ -1992,7 +3282,7 @@
         document.getElementById('recNameIn').value = ''; document.getElementById('recIngsIn').value = '';
         document.getElementById('recBenefitIn').value = ''; document.getElementById('recUrlIn').value = '';
         document.getElementById('newRecipeForm').classList.add('hidden');
-        showToast('🥗 Rezept gespeichert!'); save();
+        showToast('🥗 Rezept gespeichert!'); save('Rezept hinzugefügt: ' + rn);
       }
       else if (act === 'edit-recipe-link') {
         var eid2 = btn.getAttribute('data-id');
@@ -2006,16 +3296,19 @@
         ui.editRecipeLinkId = null; showToast('🔗 Rezept-Link aktualisiert!'); save();
       }
       else if (act === 'cook-recipe') {
-        var cn = btn.getAttribute('data-name'), td = ensureDay(todayIso());
+        var cn = btn.getAttribute('data-name'), rId = btn.getAttribute('data-id'), td = ensureDay(todayIso());
+        var cRec = state.recipes.find(function (x) { return x.id === rId; });
         var ch = state.user === 'Karo' ? td.habKaro : td.habDom;
         ch.cooked = true;
         if (state.user === 'Karo') td.cKaro = Number(td.cKaro || 0) + 1; else td.cDom = Number(td.cDom || 0) + 1;
+        addCalendarEvent({ date: todayIso(), time: new Date().toTimeString().slice(0, 5), title: '🍳 Gekocht: ' + cn, category: 'food', scope: state.user, done: true, recipeId: rId, ings: cRec ? cRec.ings : [], url: cRec ? cRec.url : '' });
         advanceJessy(0.5, 'Gekocht: ' + cn, todayIso());
-        showToast('🍳 ' + cn + ' gezählt!'); save();
+        showToast('🍳 ' + cn + ' gezählt & im Kalender!'); save('Gekocht: ' + cn);
       }
       else if (act === 'del-recipe') {
         var dr = btn.getAttribute('data-id');
-        state.recipes = state.recipes.filter(function (x) { return x.id !== dr; }); save();
+        state.weeklyMeals = (state.weeklyMeals || []).filter(function (id) { return id !== dr; });
+        state.recipes = state.recipes.filter(function (x) { return x.id !== dr; }); save('Rezept gelöscht');
       }
       else if (act === 'create-goal-card') {
         var gt = document.getElementById('gTitleIn').value.trim();
@@ -2030,7 +3323,7 @@
             img: imgData || 'https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=600&q=75'
           });
           document.getElementById('gTitleIn').value = ''; document.getElementById('gNoteIn').value = ''; document.getElementById('gPhotoIn').value = '';
-          showToast('🃏 Karteikarte angelegt!'); save();
+          showToast('🃏 Karteikarte angelegt!'); save('Neue Zielkarte: ' + gt);
         };
         if (!gf) { addG(null); return; }
         var fr = new FileReader();
@@ -2047,18 +3340,18 @@
       }
       else if (act === 'vote-goal') {
         var vg = state.goalCards.find(function (x) { return x.id === btn.getAttribute('data-id'); });
-        if (vg) { var vi = vg.votes.indexOf(state.user); if (vi > -1) vg.votes.splice(vi, 1); else vg.votes.push(state.user); save(); }
+        if (vg) { var vi = vg.votes.indexOf(state.user); if (vi > -1) vg.votes.splice(vi, 1); else vg.votes.push(state.user); save('Abstimmung Zielkarte'); }
       }
       else if (act === 'activate-goal') {
         var aid = btn.getAttribute('data-id');
         state.goalCards.forEach(function (g) { g.active = (g.id === aid); });
-        showToast('🐾 Ziel für Jessy aktiviert!'); save();
+        showToast('🐾 Ziel für Jessy aktiviert!'); save('Aktives Ziel geändert');
       }
       else if (act === 'del-goal') {
         var gid = btn.getAttribute('data-id');
         state.goalCards = state.goalCards.filter(function (g) { return g.id !== gid; });
         if (state.goalCards.length && !state.goalCards.some(function (g) { return g.active; })) state.goalCards[0].active = true;
-        save();
+        save('Zielkarte gelöscht');
       }
       else if (act === 'redeem-goal') {
         var ag = state.goalCards.find(function (g) { return g.active; }) || state.goalCards[0];
@@ -2067,7 +3360,7 @@
         state.jessySteps = Math.max(0, +(state.jessySteps - ag.stations).toFixed(2));
         state.goalCards = state.goalCards.filter(function (g) { return g.id !== ag.id; });
         if (state.goalCards.length) state.goalCards[0].active = true;
-        playChime(); showToast('🎉 Gemeinsames Ziel eingelöst!'); save();
+        playChime(); showToast('🎉 Gemeinsames Ziel eingelöst!'); save('Ziel eingelöst: ' + ag.title);
       }
       else if (act === 'save-personal-goals') {
         var u = state.user, c = state.goalsCfg[u];
@@ -2081,7 +3374,7 @@
           var val = Math.max(0, Number(el.value) || 0);
           if (u === 'Karo') t.goalKaro = val; else t.goalDominik = val;
         });
-        closeModal(); showToast('✅ Ziele für ' + u + ' gespeichert!'); save();
+        closeModal(); showToast('✅ Ziele für ' + u + ' gespeichert!'); save('Ziele angepasst');
       }
       else if (act === 'connect-gcal') { connectGcal(); }
       else if (act === 'export-ics') { exportIcs(); }
@@ -2091,13 +3384,79 @@
         a2.download = 'jessy-focus-backup-' + todayIso() + '.json'; a2.click();
       }
       else if (act === 'save-cloud-cfg') {
-        state.cloud.firebaseJson = document.getElementById('mFbJson').value.trim();
+        var rawFb = document.getElementById('mFbJson').value.trim();
+        var parsedFb = parseFirebaseInput(rawFb);
+        if (rawFb && !parsedFb) {
+          showToast('Firebase-Config unvollständig (apiKey & projectId benötigt).');
+          return;
+        }
+        state.cloud.firebaseJson = parsedFb ? JSON.stringify(parsedFb, null, 2) : '';
         state.cloud.room = document.getElementById('mFbRoom').value.trim() || 'dominik-karo-jessy';
-        closeModal(); showToast('☁️ Gespeichert!'); save();
+        save(null, true);
+        if (typeof window.JessySyncBridge.reconnect === 'function') {
+          window.JessySyncBridge.reconnect();
+        }
+        closeModal();
+        showToast(parsedFb ? '☁️ Verbinde Live-Sync…' : '🔗 Lokaler Sync gespeichert.');
+      }
+      else if (act === 'share-pair-link') {
+        var fbEl = document.getElementById('mFbJson');
+        var rmEl = document.getElementById('mFbRoom');
+        var cfgObj = parseFirebaseInput(fbEl ? fbEl.value : state.cloud.firebaseJson);
+        var rmVal = (rmEl ? rmEl.value.trim() : state.cloud.room) || 'dominik-karo-jessy';
+        if (cfgObj) {
+          state.cloud.firebaseJson = JSON.stringify(cfgObj);
+          state.cloud.room = rmVal;
+          save(null, true);
+        }
+        var targetPartner = partnerOf(state.user);
+        var pairUrl = location.href.split('#')[0] + '#pair=' + encodeSharePayload({
+          fb: cfgObj || null,
+          room: rmVal,
+          forUser: targetPartner
+        });
+        var pairMsg = '🐾 Jessy Focus Kopplungs-Link für ' + targetPartner + ' (einfach antippen, dann sind unsere Geräte live verbunden):';
+        if (navigator.share) {
+          navigator.share({ title: 'Jessy Focus koppeln', text: pairMsg, url: pairUrl }).catch(function () {});
+        } else if (copyTextSafe(pairUrl)) {
+          showToast('📲 Kopplungs-Link in Zwischenablage kopiert!');
+        }
+      }
+      else if (act === 'send-sync-ping') {
+        save('👋 Live-Test-Signal gesendet');
+        showToast('🧪 Live-Signal an verbundene Geräte gesendet!');
+        openCloudModal();
+      }
+      else if (act === 'simulate-partner-ping') {
+        closeModal();
+        showLiveUpdateBanner({
+          updatedBy: partnerOf(state.user),
+          lastAction: 'Koch-Vorschlag & Einkaufsliste aktualisiert (Test)',
+          updatedAt: Date.now()
+        });
+      }
+      else if (act === 'toggle-sys-notify') {
+        if (!('Notification' in window)) {
+          showToast('System-Mitteilungen werden hier nicht unterstützt.');
+          return;
+        }
+        if (Notification.permission === 'granted') {
+          state.notifySystem = !state.notifySystem;
+          save(null, true);
+          openCloudModal();
+          showToast(state.notifySystem ? '🔔 System-Mitteilungen aktiv!' : '🔕 System-Mitteilungen aus.');
+        } else {
+          Notification.requestPermission().then(function (perm) {
+            state.notifySystem = (perm === 'granted');
+            save(null, true);
+            openCloudModal();
+            showToast(perm === 'granted' ? '🔔 Mitteilungen erlaubt!' : 'Mitteilungen im Browser blockiert.');
+          });
+        }
       }
     });
 
-    /* Direkt-Inputs & Wischgeste auf dem Cockpit */
+    /* Direkt-Inputs & Wischgeste */
     document.getElementById('calSpanSel').addEventListener('change', function (e) { ui.calSpan = Number(e.target.value) || 28; renderLearn(); });
     document.getElementById('quickTrackSel').addEventListener('change', function () { syncSlider(true); });
     document.getElementById('quickSlider').addEventListener('input', function () { syncSlider(false); });
@@ -2105,6 +3464,13 @@
       if (!ui.medId) document.getElementById('medClockTxt').textContent = String(e.target.value).padStart(2, '0') + ':00';
     });
     document.getElementById('medKindSel').addEventListener('change', function () { if (ui.medId) startMedAudio(); });
+    document.getElementById('shopCustomIn').addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        var b = document.querySelector('[data-action="add-shop-custom"]');
+        if (b) b.click();
+      }
+    });
 
     (function initSwipe() {
       var card = document.getElementById('cockpitCard'), sx = 0, sy = 0, down = false;
@@ -2127,14 +3493,130 @@
       });
     })();
 
+    checkIncomingProposalHash();
     renderAll();
+
+    if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+      window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js').catch(function () {}); });
+    }
   })();
   </script>
-  <script>
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
-  }
-</script>
 
+  <!-- SCHRITT 4: ECHTZEIT-CLOUD-ADAPTER (FIREBASE FIRESTORE + FALLBACK) -->
+  <script type="module">
+    import { initializeApp, getApps, deleteApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const bridge = window.JessySyncBridge;
+    if (bridge) {
+      let activeUnsub = null;
+      let activeDb = null;
+      let activeAuth = null;
+      let activeRoomRef = null;
+      let pushTimer = null;
+
+      async function pushToCloud(sharedPayload) {
+        if (!activeDb || !activeAuth || !activeAuth.currentUser || !activeRoomRef) return;
+        const jsonStr = JSON.stringify(sharedPayload);
+        if (jsonStr.length > 950000) return;
+        try {
+          await setDoc(activeRoomRef, {
+            rev: sharedPayload.meta?.rev || 1,
+            updatedAt: sharedPayload.meta?.updatedAt || Date.now(),
+            updatedBy: sharedPayload.meta?.updatedBy || 'Dominik',
+            deviceId: bridge.getDeviceId(),
+            lastAction: sharedPayload.meta?.lastAction || '',
+            payload: jsonStr
+          });
+        } catch (err) {
+          bridge.setStatus('error', 'Schreibfehler: ' + (err?.message || 'Firestore'));
+        }
+      }
+
+      bridge.onLocalChange = (sharedPayload) => {
+        if (!activeRoomRef || !activeAuth?.currentUser) return;
+        clearTimeout(pushTimer);
+        pushTimer = setTimeout(() => pushToCloud(sharedPayload), 300);
+      };
+
+      async function connectSync() {
+        if (activeUnsub) { try { activeUnsub(); } catch {} activeUnsub = null; }
+        activeRoomRef = null;
+
+        const setup = bridge.getCloudSetup();
+        let fbConfig = setup.customConfig;
+        let useEnvAuth = false;
+
+        if (!fbConfig && typeof __firebase_config !== 'undefined' && __firebase_config) {
+          try {
+            fbConfig = typeof __firebase_config === 'string' ? JSON.parse(__firebase_config) : __firebase_config;
+            useEnvAuth = true;
+          } catch {}
+        }
+
+        if (!fbConfig || !fbConfig.apiKey || !fbConfig.projectId) {
+          bridge.setStatus('local', 'Lokaler Tab-Sync aktiv (Firebase noch nicht hinterlegt)', '');
+          return;
+        }
+
+        bridge.setStatus('connecting', 'Verbinde mit Cloud-Raum „' + setup.room + '“…', '');
+        try {
+          for (const existingApp of getApps()) {
+            if (existingApp.name === 'jessySyncApp') await deleteApp(existingApp);
+          }
+          const app = initializeApp(fbConfig, 'jessySyncApp');
+          activeAuth = getAuth(app);
+
+          if (useEnvAuth && typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+            await signInWithCustomToken(activeAuth, __initial_auth_token);
+          } else {
+            await signInAnonymously(activeAuth);
+          }
+
+          if (!activeAuth.currentUser) {
+            bridge.setStatus('error', 'Anmeldung fehlgeschlagen', '');
+            return;
+          }
+
+          activeDb = getFirestore(app);
+          const appId = (useEnvAuth && typeof __app_id !== 'undefined' && __app_id) ? __app_id : 'jessy-focus-pwa';
+          activeRoomRef = doc(activeDb, 'artifacts', appId, 'public', 'data', 'sync_rooms', setup.room);
+
+          let firstSnap = true;
+          activeUnsub = onSnapshot(
+            activeRoomRef,
+            (snap) => {
+              if (!activeAuth?.currentUser) return;
+              const isFirst = firstSnap;
+              firstSnap = false;
+              bridge.setStatus('cloud', 'Live verbunden · Raum: ' + setup.room, activeAuth.currentUser.uid);
+
+              if (!snap.exists()) {
+                const cur = bridge.getSharedPayload();
+                if ((cur.meta?.updatedAt || 0) > 0) pushToCloud(cur);
+                return;
+              }
+              const data = snap.data();
+              if (data && data.payload) {
+                try {
+                  const parsed = JSON.parse(data.payload);
+                  bridge.applyRemoteState(parsed, isFirst ? 'Initial' : 'Cloud');
+                } catch {}
+              }
+            },
+            (err) => {
+              bridge.setStatus('error', 'Cloud-Fehler: ' + (err?.message || 'Berechtigung prüfen'), '');
+            }
+          );
+        } catch (err) {
+          bridge.setStatus('error', 'Verbindung fehlgeschlagen: ' + (err?.message || 'Config prüfen'), '');
+        }
+      }
+
+      bridge.reconnect = connectSync;
+      connectSync();
+    }
+  </script>
 </body>
 </html>
