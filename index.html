@@ -163,7 +163,7 @@
                 <span id="syncStatusTxt" class="txt-sub">Lokal</span>
               </button>
             </div>
-            <div id="hdrSub" class="text-[10px] txt-sub truncate">RT-Klausur: noch 78 Tage (17.03.)</div>
+            <div id="hdrSub" class="text-[10px] txt-sub truncate">RT-Klausur: noch 75 Tage (17.03.)</div>
           </div>
         </div>
 
@@ -196,7 +196,7 @@
     <main class="max-w-xl mx-auto px-3.5 pt-3.5 space-y-3.5">
 
       <!-- ===================================================== -->
-      <!-- TAB 1: STARTSEITE                                     -->
+      <!-- TAB 1: STARTSEITE / ÜBERSICHT                         -->
       <!-- ===================================================== -->
       <section id="tab-home" class="space-y-3.5">
         <div class="flex items-center justify-between gap-2 px-1">
@@ -231,7 +231,7 @@
         <!-- BLOCK 2: RT ORIENTIERUNG (NUR FÜR DOMINIK) -->
         <div id="rtHomeCard" class="glass p-4 sm:p-5 space-y-3"></div>
 
-        <!-- BLOCK 3: GESAMMELTER START-KALENDER (MONATSANSICHT <-> TAGESANSICHT) -->
+        <!-- BLOCK 3: GESAMMELTER ÜBERSICHTS-KALENDER (MONATSANSICHT <-> TAGESANSICHT) -->
         <div id="homeCalendarCard" class="glass p-4 sm:p-5 space-y-3">
           <div class="flex items-center justify-between gap-2 flex-wrap">
             <div class="flex items-center gap-2">
@@ -256,8 +256,8 @@
                 <option value="food">🥗 Ernährung / Kochen</option>
               </select>
               <select id="blkScopeIn" class="rounded-xl px-2.5 py-2 font-bold">
-                <option value="self">👤 Nur für mich</option>
-                <option value="both">💑 Gemeinsam</option>
+                <option value="self">👤 Alleine (nur für mich)</option>
+                <option value="both">💑 Zu zweit (gemeinsam)</option>
               </select>
             </div>
             <div class="grid grid-cols-12 gap-2">
@@ -285,7 +285,7 @@
             <div class="flex flex-wrap items-center justify-center gap-3 text-[10px] txt-sub pt-1">
               <span class="inline-flex items-center gap-1"><i class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></i>Lernen</span>
               <span class="inline-flex items-center gap-1"><i class="w-2 h-2 rounded-full bg-sky-400 inline-block"></i>Sport</span>
-              <span class="inline-flex items-center gap-1"><i class="w-2 h-2 rounded-full bg-amber-400 inline-block"></i>Ernährung</span>
+              <span class="inline-flex items-center gap-1"><i class="w-2 h-2 rounded-full bg-amber-400 inline-block"></i>Kochen/Essen</span>
               <span class="inline-flex items-center gap-1"><i class="w-2 h-2 rounded-full bg-purple-300 inline-block"></i>Termine</span>
             </div>
           </div>
@@ -411,12 +411,12 @@
             <div class="mt-3 space-y-2 text-xs">
               <div class="grid grid-cols-12 gap-1.5">
                 <input id="b1NameIn" class="col-span-5 rounded-xl px-2.5 py-1.5" placeholder="Nebenklausur 1" />
-                <input id="b1DateIn" type="date" class="col-span-5 rounded-xl px-2 py-1.5" />
+                <input id="b1DateIn" type="date" class="col-span-5 rounded-xl px-2.5 py-1.5" />
                 <input id="b1LenIn" type="number" min="0" max="10" class="col-span-2 rounded-xl px-1.5 py-1.5 text-center" />
               </div>
               <div class="grid grid-cols-12 gap-1.5">
                 <input id="b2NameIn" class="col-span-5 rounded-xl px-2.5 py-1.5" placeholder="Nebenklausur 2" />
-                <input id="b2DateIn" type="date" class="col-span-5 rounded-xl px-2 py-1.5" />
+                <input id="b2DateIn" type="date" class="col-span-5 rounded-xl px-2.5 py-1.5" />
                 <input id="b2LenIn" type="number" min="0" max="10" class="col-span-2 rounded-xl px-1.5 py-1.5 text-center" />
               </div>
               <button type="button" data-action="save-blockers" class="w-full py-2 rounded-xl btn-mint text-xs">Queue neu berechnen</button>
@@ -440,23 +440,23 @@
             <button type="button" data-action="open-adidas" class="px-4 py-2.5 rounded-full btn-mint text-xs">🏃 Adidas Running</button>
             <button type="button" data-action="toggle-panel" data-panel="kraftPanel" class="px-3.5 py-2.5 rounded-full btn-glass text-xs">💪 Kraft (10/20/30)</button>
             <button type="button" data-action="open-med-fullscreen" class="px-3.5 py-2.5 rounded-full btn-amber text-xs">🧘 Meditation (Vollbild)</button>
-            <button type="button" data-action="toggle-panel" data-panel="sportPlanForm" class="px-3.5 py-2.5 rounded-full btn-glass text-xs">📅 Im Kalender planen</button>
+            <button type="button" data-action="toggle-panel" data-panel="sportPlanForm" class="px-3.5 py-2.5 rounded-full btn-glass text-xs">📅 Sport eintragen</button>
           </div>
 
           <div id="sportPlanForm" class="hidden glass-sub p-3.5 space-y-2.5 text-xs">
-            <div class="font-extrabold text-sky-300">📅 Sporteinheit im Kalender einplanen</div>
+            <div class="font-extrabold text-sky-300">📅 Sporteinheit im Sportkalender eintragen</div>
             <div class="grid grid-cols-2 gap-2">
               <input id="spPlanTitle" placeholder="z. B. Joggen 5 km / Yoga" value="Joggen 5 km" class="rounded-xl px-3 py-2" />
               <select id="spPlanScope" class="rounded-xl px-2.5 py-2 font-bold">
-                <option value="self">👤 Nur für mich</option>
-                <option value="both">💑 Gemeinsam</option>
+                <option value="self">👤 Alleine (nur für mich)</option>
+                <option value="both">💑 Zu zweit (gemeinsam)</option>
               </select>
             </div>
             <div class="grid grid-cols-2 gap-2">
               <input id="spPlanDate" type="date" class="rounded-xl px-2.5 py-2" />
               <input id="spPlanTime" type="time" value="17:30" class="rounded-xl px-2.5 py-2 font-mono" />
             </div>
-            <button type="button" data-action="save-sport-plan" class="w-full py-2 rounded-xl btn-mint text-xs">✔ In Kalender eintragen</button>
+            <button type="button" data-action="save-sport-plan" class="w-full py-2 rounded-xl btn-mint text-xs">✔ In Sportkalender & Übersicht eintragen</button>
           </div>
 
           <div id="kraftPanel" class="hidden glass-sub p-3.5 space-y-3">
@@ -476,6 +476,45 @@
             </div>
             <div id="kraftVideoList" class="space-y-2"></div>
           </div>
+        </div>
+
+        <!-- REINER SPORTKALENDER (NUR SPORT-EREIGNISSE: ALLEINE VS. ZU ZWEIT) -->
+        <div id="sportCalendarCard" class="glass p-5 space-y-3">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div>
+              <h2 class="text-base font-extrabold">🏃 Sportkalender</h2>
+              <p class="text-xs txt-sub">Nur Sport-Ereignisse · klar markiert: Alleine oder Zu zweit</p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" data-action="toggle-sport-cal-view" id="btnSportCalView" class="px-2.5 py-1.5 rounded-full btn-glass text-[11px] font-bold">
+                🗓️ Monat
+              </button>
+              <button type="button" data-action="toggle-panel" data-panel="sportPlanForm" class="px-3 py-1.5 rounded-full btn-mint text-xs">
+                + Sport
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 glass-sub px-2.5 py-1.5 text-xs">
+            <button type="button" data-action="sport-cal-step" data-delta="-1" class="px-2.5 py-0.5 rounded-lg hover:bg-white/15 font-bold">‹</button>
+            <button type="button" data-action="sport-cal-today" id="sportCalLabel" class="font-extrabold text-sky-200">Heute</button>
+            <button type="button" data-action="sport-cal-step" data-delta="1" class="px-2.5 py-0.5 rounded-lg hover:bg-white/15 font-bold">›</button>
+          </div>
+
+          <div id="sportScopeFilter" class="flex items-center gap-1.5 text-[11px]">
+            <button type="button" data-action="set-sport-filter" data-scope="all" id="spF_all" class="px-2.5 py-1 rounded-full btn-mint">Alle Sport-Events</button>
+            <button type="button" data-action="set-sport-filter" data-scope="both" id="spF_both" class="px-2.5 py-1 rounded-full btn-glass">💑 Zu zweit</button>
+            <button type="button" data-action="set-sport-filter" data-scope="solo" id="spF_solo" class="px-2.5 py-1 rounded-full btn-glass">👤 Alleine</button>
+          </div>
+
+          <div id="sportMonthWrap" class="hidden space-y-2">
+            <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-extrabold txt-sub">
+              <span>Mo</span><span>Di</span><span>Mi</span><span>Do</span><span>Fr</span><span>Sa</span><span>So</span>
+            </div>
+            <div id="sportMonthGrid" class="grid grid-cols-7 gap-1.5"></div>
+          </div>
+
+          <div id="sportDayList" class="space-y-2"></div>
         </div>
 
         <div class="glass p-5 space-y-4">
@@ -506,13 +545,19 @@
             </div>
             <select id="quickTrackSel" class="w-full rounded-xl px-3 py-2 text-xs font-bold"></select>
             <input id="quickSlider" type="range" min="0.5" max="20" step="0.5" value="5" class="w-full" />
-            <button type="button" data-action="log-sport-quick" class="w-full py-2.5 rounded-full btn-mint text-xs">✔ Eintragen & im Kalender vermerken</button>
+            <div class="flex items-center justify-between gap-2 text-xs">
+              <select id="quickScopeSel" class="rounded-xl px-2.5 py-2 font-bold flex-1">
+                <option value="self">👤 Alleine (nur für mich)</option>
+                <option value="both">💑 Zu zweit (gemeinsam)</option>
+              </select>
+            </div>
+            <button type="button" data-action="log-sport-quick" class="w-full py-2.5 rounded-full btn-mint text-xs">✔ Eintragen & im Sportkalender vermerken</button>
           </div>
         </div>
       </section>
 
       <!-- ===================================================== -->
-      <!-- TAB 4: ERNÄHRUNG (SCHRITT 2: KOCHTERMINE & UHRZEIT)   -->
+      <!-- TAB 4: ERNÄHRUNG / KOCHEN                             -->
       <!-- ===================================================== -->
       <section id="tab-food" class="hidden space-y-3.5">
         <div class="glass p-5 space-y-3.5">
@@ -529,21 +574,57 @@
           <div id="foodHabitsGrid" class="grid grid-cols-2 gap-2 pt-1"></div>
         </div>
 
-        <!-- SCHRITT 2 NEU: GEMEINSAME KOCH-VORSCHLÄGE MIT DATUM, UHRZEIT & ABSTIMMUNG -->
+        <!-- REINER KOCHKALENDER (NUR KOCH-EREIGNISSE: ALLEINE VS. ZU ZWEIT) -->
+        <div id="cookCalendarCard" class="glass p-5 space-y-3">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div>
+              <h2 class="text-base font-extrabold">🍳 Kochkalender</h2>
+              <p class="text-xs txt-sub">Nur Koch-Ereignisse · klar markiert: Alleine oder Zu zweit</p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" data-action="toggle-cook-cal-view" id="btnCookCalView" class="px-2.5 py-1.5 rounded-full btn-glass text-[11px] font-bold">
+                🗓️ Monat
+              </button>
+              <button type="button" data-action="open-propose-meal" data-id="" class="px-3 py-1.5 rounded-full btn-amber text-xs">
+                + Vorschlagen
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 glass-sub px-2.5 py-1.5 text-xs">
+            <button type="button" data-action="cook-cal-step" data-delta="-1" class="px-2.5 py-0.5 rounded-lg hover:bg-white/15 font-bold">‹</button>
+            <button type="button" data-action="cook-cal-today" id="cookCalLabel" class="font-extrabold text-amber-200">Heute</button>
+            <button type="button" data-action="cook-cal-step" data-delta="1" class="px-2.5 py-0.5 rounded-lg hover:bg-white/15 font-bold">›</button>
+          </div>
+
+          <div id="cookScopeFilter" class="flex items-center gap-1.5 text-[11px]">
+            <button type="button" data-action="set-cook-filter" data-scope="all" id="ckF_all" class="px-2.5 py-1 rounded-full btn-mint">Alle Koch-Events</button>
+            <button type="button" data-action="set-cook-filter" data-scope="both" id="ckF_both" class="px-2.5 py-1 rounded-full btn-glass">💑 Zu zweit</button>
+            <button type="button" data-action="set-cook-filter" data-scope="solo" id="ckF_solo" class="px-2.5 py-1 rounded-full btn-glass">👤 Alleine</button>
+          </div>
+
+          <div id="cookMonthWrap" class="hidden space-y-2">
+            <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-extrabold txt-sub">
+              <span>Mo</span><span>Di</span><span>Mi</span><span>Do</span><span>Fr</span><span>Sa</span><span>So</span>
+            </div>
+            <div id="cookMonthGrid" class="grid grid-cols-7 gap-1.5"></div>
+          </div>
+
+          <div id="cookDayList" class="space-y-2"></div>
+        </div>
+
+        <!-- GEMEINSAME KOCH-VORSCHLÄGE MIT DATUM, UHRZEIT & ABSTIMMUNG -->
         <div class="glass p-5 space-y-3">
           <div class="flex items-center justify-between gap-2 flex-wrap">
             <div>
-              <h2 class="text-base font-extrabold">💑 Gemeinsame Koch-Vorschläge</h2>
-              <p class="text-xs txt-sub">Stimmen beide zu, landet der Termin samt Uhrzeit im Kalender</p>
+              <h2 class="text-base font-extrabold">💑 Koch-Vorschläge & Abstimmung</h2>
+              <p class="text-xs txt-sub">Annehmen / zustimmen → erscheint sofort im Kochkalender & auf der Übersicht</p>
             </div>
-            <button type="button" data-action="open-propose-meal" data-id="" class="px-3.5 py-1.5 rounded-full btn-amber text-xs">
-              + Kochtermin vorschlagen
-            </button>
           </div>
           <div id="mealProposalsBox" class="space-y-2.5"></div>
         </div>
 
-        <!-- SCHRITT 3 NEU: EINHEITLICHE EINKAUFSLISTE (WOCHENWAHL + SOLO + ZUSAMMEN) -->
+        <!-- EINHEITLICHE EINKAUFSLISTE (WOCHENWAHL + SOLO + ZUSAMMEN) -->
         <div id="shoppingCard" class="glass p-5 space-y-3.5">
           <div class="flex items-center justify-between gap-2 flex-wrap">
             <div>
@@ -555,7 +636,6 @@
             </span>
           </div>
 
-          <!-- Ausgewählte Wochenrezepte (z. B. 4 Rezepte) + Geplante Kalender-Gerichte -->
           <div class="glass-sub p-3 space-y-2 text-xs">
             <div class="flex items-center justify-between gap-2">
               <span id="weeklyMealsTitle" class="font-extrabold text-emerald-200">📌 Wochenauswahl (0 / 4 Rezepte)</span>
@@ -565,16 +645,13 @@
             <div id="scheduledMealsInfo" class="text-[11px] txt-sub pt-1 border-t border-white/10"></div>
           </div>
 
-          <!-- Eigenes Produkt ergänzen -->
           <div class="flex gap-2 text-xs">
             <input id="shopCustomIn" placeholder="+ Eigenes Produkt (z. B. Hafermilch, Obst...)" class="flex-1 rounded-xl px-3 py-2" />
             <button type="button" data-action="add-shop-custom" class="px-3.5 py-2 rounded-xl btn-mint text-xs shrink-0">+ Hinzufügen</button>
           </div>
 
-          <!-- Abhakbare Gesamtliste -->
           <div id="shoppingListBox" class="space-y-1.5 max-h-80 overflow-y-auto pr-0.5"></div>
 
-          <!-- Aktionen -->
           <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
             <button type="button" data-action="share-shopping-list" class="px-3.5 py-2 rounded-full btn-glass text-xs">📲 Einkaufsliste teilen / kopieren</button>
             <button type="button" data-action="clear-shop-checked" class="px-3.5 py-2 rounded-full btn-glass text-xs">🧹 Abgehakte leeren</button>
@@ -733,7 +810,7 @@
   <nav class="fixed bottom-0 inset-x-0 z-40 bg-black/55 backdrop-blur-xl border-t border-white/20 nav-safe">
     <div class="max-w-xl mx-auto grid grid-cols-5 px-1 pt-1.5">
       <button type="button" data-action="switch-tab" data-tab="home" class="nav-item flex flex-col items-center py-1 text-emerald-300 font-extrabold">
-        <span class="text-lg leading-none">🏠</span><span class="text-[11px] mt-1">Start</span>
+        <span class="text-lg leading-none">🏠</span><span class="text-[11px] mt-1">Übersicht</span>
       </button>
       <button type="button" data-action="switch-tab" data-tab="learn" class="nav-item flex flex-col items-center py-1 text-white/75">
         <span class="text-lg leading-none">⏱</span><span class="text-[11px] mt-1">Lernen</span>
@@ -742,7 +819,7 @@
         <span class="text-lg leading-none">🏃</span><span class="text-[11px] mt-1">Sport</span>
       </button>
       <button type="button" data-action="switch-tab" data-tab="food" class="nav-item flex flex-col items-center py-1 text-white/75">
-        <span class="text-lg leading-none">🥗</span><span class="text-[11px] mt-1">Ernährung</span>
+        <span class="text-lg leading-none">🥗</span><span class="text-[11px] mt-1">Kochen</span>
       </button>
       <button type="button" data-action="switch-tab" data-tab="goals" class="nav-item flex flex-col items-center py-1 text-white/75">
         <span class="text-lg leading-none">🐾</span><span class="text-[11px] mt-1">Ziele</span>
@@ -773,7 +850,7 @@
     function todayIso() { return toIso(new Date()); }
     function parseIso(iso) {
       var p = String(iso || todayIso()).split('-');
-      return new Date(Number(p[0]) || 2026, (Number(p[1]) || 1) - 1, Number(p[2]) || 1, 12, 0, 0);
+      return new Date(Number(p[0]) || 2027, (Number(p[1]) || 1) - 1, Number(p[2]) || 1, 12, 0, 0);
     }
     function addDays(iso, delta) {
       var d = parseIso(iso);
@@ -812,7 +889,7 @@
     var CAT_META = {
       learn: { icon: '⏱', label: 'Lernen' },
       sport: { icon: '🏃', label: 'Sport' },
-      food:  { icon: '🥗', label: 'Ernährung' },
+      food:  { icon: '🥗', label: 'Kochen' },
       term:  { icon: '📅', label: 'Termin' }
     };
     var HABITS = [
@@ -865,7 +942,7 @@
       ['NYQ-2', 'Allgemeines Nyquist-Kriterium (instabile Strecke)', 'Umlaufzahl & offene Pole in rechter Halbebene'],
       ['ÜBUNG', 'Intensiv-Übung Frequenzbereich & Nyquist', '2 komplette Klausuraufgaben auf Zeit'],
       ['REGLER', 'Idealer & realer PID-Regler im Vergleich', 'Zeitkonstanten Tn, Tv & Realisierbarkeit'],
-      ['KOMP', ' Reglerentwurf durch Pol-Nullstellen-Kompensation', 'Betragsoptimum & Symmetrisches Optimum'],
+      ['KOMP', 'Reglerentwurf durch Pol-Nullstellen-Kompensation', 'Betragsoptimum & Symmetrisches Optimum'],
       ['BODE-ENT', 'Frequenzkennlinien-Entwurf auf Phasenreserve', 'Lead-/Lag-Korrektur im Bode-Diagramm'],
       ['EINSTELL', 'Einstellregeln (Ziegler-Nichols, Chien-Hrones-Reswick)', 'Schwingversuch & Wendetangentenverfahren'],
       ['ANTIW', 'Stellgrößenbeschränkung & Anti-Windup', 'Praktische Reglereffekte verstehen'],
@@ -1095,6 +1172,8 @@
     var ui = {
       tab: 'home', tabHistory: ['home'], slide: 0,
       planDate: todayIso(), homeCalView: 'day', homeMonthCursor: todayIso().slice(0, 7) + '-01', homeCatFilter: 'all', cameFromMonth: false,
+      sportCalDate: todayIso(), sportCalView: 'day', sportMonthCursor: todayIso().slice(0, 7) + '-01', sportScopeFilter: 'all',
+      cookCalDate: todayIso(), cookCalView: 'day', cookMonthCursor: todayIso().slice(0, 7) + '-01', cookScopeFilter: 'all',
       calSpan: 28, calCursor: todayIso(), retroDate: todayIso(),
       editRecipeLinkId: null, kraftMins: 10,
       workMins: 25, breakMins: 5, isWork: true, totalSec: 1500, leftSec: 1500, timerId: null, wakeLock: null,
@@ -1381,6 +1460,27 @@
       return list;
     }
 
+    function categoryEventsForDay(category, iso, person, scopeFilter) {
+      var list = state.calendarEvents.filter(function (ev) {
+        if (ev.category !== category || ev.date !== iso) return false;
+        if (ev.scope === 'both') {
+          return scopeFilter === 'all' || scopeFilter === 'both';
+        }
+        if (ev.scope !== person) return false;
+        return scopeFilter === 'all' || scopeFilter === 'solo';
+      });
+      list.sort(function (a, b) { return (a.time || '99:99').localeCompare(b.time || '99:99'); });
+      return list;
+    }
+
+    function cookEventsForDay(iso, person, scopeFilter) {
+      return categoryEventsForDay('food', iso, person, scopeFilter);
+    }
+
+    function sportEventsForDay(iso, person, scopeFilter) {
+      return categoryEventsForDay('sport', iso, person, scopeFilter);
+    }
+
     function dayCategoryFlags(iso, person, rtMap) {
       var flags = { learn: false, sport: false, food: false, term: false };
       state.calendarEvents.forEach(function (ev) {
@@ -1399,14 +1499,19 @@
     }
 
     /* =========================================================
-       SCHRITT 2: KOCHTERMINE MIT UHRZEIT-VORSCHLAG & ABSTIMMUNG
+       KOCHTERMINE MIT UHRZEIT-VORSCHLAG, ANNEHMEN & KALENDER
     ========================================================= */
+    function hasAcceptedProposal(mp) {
+      var votes = Array.isArray(mp.votes) ? mp.votes : [];
+      return votes.indexOf('Dominik') > -1 && votes.indexOf('Karo') > -1;
+    }
+
     function syncProposalToCalendar(mp) {
-      var bothVoted = mp.votes.indexOf('Dominik') > -1 && mp.votes.indexOf('Karo') > -1;
+      var accepted = hasAcceptedProposal(mp);
       var evId = mp.calendarEventId || ('ev_mp_' + mp.id);
       mp.calendarEventId = evId;
       var existing = state.calendarEvents.find(function (x) { return x.id === evId; });
-      if (bothVoted) {
+      if (accepted) {
         var title = '💑 Kochen: ' + mp.recipeName;
         if (existing) {
           existing.date = mp.date;
@@ -1456,7 +1561,7 @@
     function shareProposalExternally(mp) {
       var url = buildProposalShareLink(mp);
       var partner = partnerOf(state.user);
-      var msg = '💑 Koch-Vorschlag von ' + state.user + ': „' + mp.recipeName + '“ am ' + fmtDe(mp.date, false) + ' um ' + (mp.time || '18:30') + ' Uhr' + (mp.note ? ' (' + mp.note + ')' : '') + '. Hier abstimmen:';
+      var msg = '💑 Koch-Vorschlag von ' + state.user + ': „' + mp.recipeName + '“ am ' + fmtDe(mp.date, false) + ' um ' + (mp.time || '18:30') + ' Uhr' + (mp.note ? ' (' + mp.note + ')' : '') + '. Hier annehmen / abstimmen:';
       if (navigator.share) {
         navigator.share({ title: 'Koch-Vorschlag für ' + partner, text: msg, url: url }).catch(function () {});
       } else if (copyTextSafe(msg + ' ' + url)) {
@@ -1521,7 +1626,7 @@
     function openProposeMealModal(recipeId) {
       var rec = state.recipes.find(function (r) { return r.id === recipeId; }) || null;
       var partner = partnerOf(state.user);
-      var defDate = ui.planDate >= todayIso() ? ui.planDate : todayIso();
+      var defDate = ui.cookCalDate >= todayIso() ? ui.cookCalDate : todayIso();
       var optsHtml = state.recipes.map(function (r) {
         return '<option value="' + esc(r.id) + '"' + (rec && rec.id === r.id ? ' selected' : '') + '>' + esc(r.name) + '</option>';
       }).join('') + '<option value="__custom__"' + (!rec ? ' selected' : '') + '>✨ Eigenes Wunschgericht eingeben...</option>';
@@ -1531,7 +1636,7 @@
           '<h3 class="text-base font-extrabold">💑 Gemeinsam kochen vorschlagen</h3>' +
           '<button type="button" data-action="close-modal" class="w-8 h-8 rounded-full btn-glass text-xs">✕</button>' +
         '</div>' +
-        '<p class="text-xs txt-sub">Schlage <strong>' + esc(partner) + '</strong> ein Rezept mit Datum & Uhrzeit vor. Stimmen beide zu, landet es automatisch im Kalender.</p>' +
+        '<p class="text-xs txt-sub">Schlage <strong>' + esc(partner) + '</strong> ein Rezept mit Datum & Uhrzeit vor. Sobald beide annehmen, steht es im Kochkalender & auf der Übersicht.</p>' +
         '<div class="space-y-2.5 text-xs">' +
           '<div><label class="block text-[11px] txt-sub mb-1 font-bold">Rezept auswählen</label>' +
             '<select id="mpRecSel" class="w-full rounded-xl px-3 py-2 font-bold">' + optsHtml + '</select>' +
@@ -1587,10 +1692,10 @@
     function openSoloMealModal(recipeId) {
       var rec = state.recipes.find(function (r) { return r.id === recipeId; });
       if (!rec) return;
-      var defDate = ui.planDate >= todayIso() ? ui.planDate : todayIso();
+      var defDate = ui.cookCalDate >= todayIso() ? ui.cookCalDate : todayIso();
       showModal(
         '<div class="flex items-center justify-between">' +
-          '<h3 class="text-base font-extrabold">📅 Rezept für mich einplanen</h3>' +
+          '<h3 class="text-base font-extrabold">👤 Alleine kochen einplanen</h3>' +
           '<button type="button" data-action="close-modal" class="w-8 h-8 rounded-full btn-glass text-xs">✕</button>' +
         '</div>' +
         '<div class="glass-sub p-3 text-xs space-y-1">' +
@@ -1608,7 +1713,7 @@
     }
 
     /* =========================================================
-       SCHRITT 3: EINHEITLICHE EINKAUFSLISTE (SOLO + ZUSAMMEN + WOCHE)
+       EINHEITLICHE EINKAUFSLISTE (SOLO + ZUSAMMEN + WOCHE)
     ========================================================= */
     function copyTextSafe(text) {
       var ta = document.createElement('textarea');
@@ -1629,7 +1734,6 @@
       var sources = [];
       var coveredRecipeIds = {};
 
-      /* 1. Alle geplanten Kochtermine ab heute (Solo Dominik, Solo Karo & Gemeinsam) */
       state.calendarEvents.forEach(function (ev) {
         if (ev.category !== 'food' || ev.done || ev.date < today) return;
         var ings = (Array.isArray(ev.ings) && ev.ings.length) ? ev.ings.slice() : [];
@@ -1640,7 +1744,7 @@
         if (!ings.length) return;
         if (ev.recipeId) coveredRecipeIds[ev.recipeId] = ev.date;
         var cleanTitle = String(ev.title || '').replace(/^[💑🥗🍳🍲\s]+/, '').replace(/^Kochen:\s*/i, '');
-        var whoTag = ev.scope === 'both' ? '💑 Zusammen' : ('👤 ' + ev.scope);
+        var whoTag = ev.scope === 'both' ? '💑 Zu zweit' : ('👤 Alleine (' + ev.scope + ')');
         sources.push({
           kind: 'cal',
           recipeId: ev.recipeId || null,
@@ -1650,7 +1754,6 @@
         });
       });
 
-      /* 2. Ausgewählte Wochenrezepte (ohne Doppelzählung, falls schon im Kalender datiert) */
       (state.weeklyMeals || []).forEach(function (rid) {
         var r = state.recipes.find(function (x) { return x.id === rid; });
         if (!r || coveredRecipeIds[r.id]) return;
@@ -1663,7 +1766,6 @@
         });
       });
 
-      /* 3. Zutaten gebündelt zusammenführen */
       var map = {};
       var items = [];
       sources.forEach(function (src) {
@@ -1690,7 +1792,6 @@
         });
       });
 
-      /* 4. Eigene manuelle Einkaufs-Einträge */
       (state.shoppingCustom || []).forEach(function (c) {
         var cKey = 'cust_' + c.id;
         items.push({
@@ -1704,7 +1805,6 @@
         });
       });
 
-      /* Sortierung: Offen zuerst, danach bereits abgehakt */
       items.sort(function (a, b) {
         if (a.checked !== b.checked) return a.checked ? 1 : -1;
         return a.name.localeCompare(b.name, 'de');
@@ -2018,22 +2118,31 @@
       stopMed(); playChime();
       document.getElementById('medClockTxt').textContent = String(mins).padStart(2, '0') + ':00';
       closeMedFullscreen();
-      logSport('yoga', mins, '🧘 ' + mins + ' Min Meditation');
+      logSport('yoga', mins, '🧘 ' + mins + ' Min Meditation', state.user);
     }
 
-    function logSport(trackId, amount, customText) {
+    function logSport(trackId, amount, customText, scope) {
       var tr = state.tracks.find(function (t) { return t.id === trackId; }) || state.tracks[0];
       if (!tr) return;
       var val = Number(amount) || 1;
-      if (state.user === 'Karo') tr.doneKaro = +(Number(tr.doneKaro || 0) + val).toFixed(1);
-      else tr.doneDominik = +(Number(tr.doneDominik || 0) + val).toFixed(1);
+      var evScope = scope === 'both' ? 'both' : state.user;
+      if (evScope === 'both') {
+        tr.doneDominik = +(Number(tr.doneDominik || 0) + val).toFixed(1);
+        tr.doneKaro = +(Number(tr.doneKaro || 0) + val).toFixed(1);
+      } else if (state.user === 'Karo') {
+        tr.doneKaro = +(Number(tr.doneKaro || 0) + val).toFixed(1);
+      } else {
+        tr.doneDominik = +(Number(tr.doneDominik || 0) + val).toFixed(1);
+      }
       var msg = customText || (tr.icon + ' ' + tr.name + ': +' + String(val).replace('.', ',') + ' ' + tr.unit);
+      var td = todayIso();
       addCalendarEvent({
-        date: todayIso(), time: new Date().toTimeString().slice(0, 5),
-        title: msg, category: 'sport', scope: state.user, done: true
+        date: td, time: new Date().toTimeString().slice(0, 5),
+        title: msg, category: 'sport', scope: evScope, done: true
       });
-      advanceJessy(1.0, msg, todayIso());
-      showToast('🏃 ' + msg + ' eingetragen!');
+      ui.sportCalDate = td;
+      advanceJessy(evScope === 'both' ? 1.4 : 1.0, (evScope === 'both' ? '💑 ' : '') + msg, td);
+      showToast((evScope === 'both' ? '💑 ' : '🏃 ') + msg + ' eingetragen!');
       save(msg);
     }
 
@@ -2281,7 +2390,6 @@
       document.getElementById('greetTitle').textContent = 'Hallo ' + p + ' 👋';
       document.getElementById('greetDate').textContent = fmtDe(today, true);
 
-      /* Hinweis-Badge auf Startseite bei offenen Koch-Vorschlägen */
       var openProps = state.mealProposals.filter(function (mp) { return mp.votes.indexOf(p) === -1; }).length;
       document.getElementById('proposalAlertWrap').innerHTML = openProps > 0
         ? '<button type="button" data-action="switch-tab" data-tab="food" class="px-3 py-1.5 rounded-full btn-amber text-xs animate-pulse">💌 ' + openProps + ' Koch-Vorschlag</button>'
@@ -2423,7 +2531,7 @@
         { k: 'all', lbl: 'Alle' },
         { k: 'learn', lbl: '⏱ Lernen' },
         { k: 'sport', lbl: '🏃 Sport' },
-        { k: 'food', lbl: '🥗 Essen' },
+        { k: 'food', lbl: '🥗 Kochen' },
         { k: 'term', lbl: '📅 Termine' }
       ];
       document.getElementById('homeCalFilters').innerHTML = filterDefs.map(function (f) {
@@ -2460,20 +2568,24 @@
       var evs = eventsForDay(ui.planDate, p, ui.homeCatFilter);
       evs.forEach(function (it) {
         var cm = CAT_META[it.category] || CAT_META.term;
-        var sharedTag = it.scope === 'both' ? '<span class="text-[10px] px-1.5 py-0.5 rounded-full bg-amber-400/25 text-amber-100 font-bold shrink-0">💑</span>' : '';
+        var isFood = it.category === 'food';
+        var isSport = it.category === 'sport';
+        var scopeBadge = it.scope === 'both'
+          ? '<span class="text-[10px] px-1.5 py-0.5 rounded-full bg-amber-400/25 text-amber-100 font-bold shrink-0">💑 Zu zweit</span>'
+          : ((isFood || isSport) ? '<span class="text-[10px] px-1.5 py-0.5 rounded-full bg-emerald-400/20 text-emerald-100 font-bold shrink-0">👤 Alleine</span>' : '');
         var recUrl = it.url || '';
         if (!recUrl && it.recipeId) {
           var foundRec = state.recipes.find(function (r) { return r.id === it.recipeId; });
           if (foundRec) recUrl = foundRec.url || '';
         }
         rows.push(
-          '<div class="flex items-center justify-between gap-2 px-3 py-2 glass-sub">' +
+          '<div class="flex items-center justify-between gap-2 px-3 py-2 glass-sub ' + (isFood ? 'border-l-4 border-l-amber-400' : (isSport ? 'border-l-4 border-l-sky-400' : '')) + '">' +
             '<button type="button" data-action="toggle-block" data-id="' + esc(it.id) + '" class="flex items-center gap-2 text-left min-w-0 flex-1">' +
               '<span class="w-4 h-4 rounded border border-emerald-300/60 flex items-center justify-center text-[10px] shrink-0 ' + (it.done ? 'bg-emerald-400 text-slate-950 font-extrabold' : '') + '">' + (it.done ? '✔' : '') + '</span>' +
               '<span class="text-xs shrink-0" title="' + esc(cm.label) + '">' + cm.icon + '</span>' +
               '<span class="text-xs font-mono text-emerald-200 shrink-0">' + esc(it.time) + '</span>' +
               '<span class="text-xs truncate ' + (it.done ? 'line-through opacity-60' : 'font-semibold') + '">' + esc(it.title) + '</span>' +
-              sharedTag +
+              scopeBadge +
             '</button>' +
             '<div class="flex items-center gap-1 shrink-0">' +
               (recUrl ? '<a href="' + esc(recUrl) + '" target="_blank" rel="noopener" class="px-1.5 py-0.5 rounded hover:bg-white/15 text-xs" title="Zum Rezept">🔗</a>' : '') +
@@ -2603,6 +2715,68 @@
         '</div>';
     }
 
+    function renderSportCalendar() {
+      var p = state.user, today = todayIso();
+      var isMonth = ui.sportCalView === 'month';
+      document.getElementById('btnSportCalView').textContent = isMonth ? '📋 Tag' : '🗓️ Monat';
+      document.getElementById('sportMonthWrap').classList.toggle('hidden', !isMonth);
+
+      ['all', 'both', 'solo'].forEach(function (sc) {
+        var el = document.getElementById('spF_' + sc);
+        if (el) el.className = 'px-2.5 py-1 rounded-full ' + (ui.sportScopeFilter === sc ? 'btn-mint' : 'btn-glass');
+      });
+
+      if (isMonth) {
+        var mDate = parseIso(ui.sportMonthCursor);
+        var yr = mDate.getFullYear(), mo = mDate.getMonth();
+        document.getElementById('sportCalLabel').textContent = mDate.toLocaleDateString('de-DE', { month: 'long', year: 'numeric' });
+        var firstIso = yr + '-' + String(mo + 1).padStart(2, '0') + '-01';
+        var gridStart = getMonday(firstIso);
+        var cells = [];
+        for (var i = 0; i < 42; i++) {
+          var cIso = addDays(gridStart, i);
+          var cDt = parseIso(cIso);
+          var inMonth = cDt.getMonth() === mo;
+          if (!inMonth && i >= 35 && parseIso(addDays(gridStart, 35)).getMonth() !== mo) break;
+          var daySport = sportEventsForDay(cIso, p, ui.sportScopeFilter);
+          var hasBoth = daySport.some(function (e) { return e.scope === 'both'; });
+          var hasSolo = daySport.some(function (e) { return e.scope !== 'both'; });
+          var isSel = cIso === ui.sportCalDate;
+          cells.push(
+            '<button type="button" data-action="pick-sport-month-day" data-date="' + cIso + '" class="p-1.5 rounded-xl min-h-[48px] flex flex-col items-center justify-between transition ' +
+              (inMonth ? 'glass-sub' : 'bg-black/15 opacity-45 rounded-xl') +
+              (cIso === today ? ' border-sky-300/80 bg-sky-500/15' : '') +
+              (isSel ? ' ring-2 ring-sky-300' : '') + '">' +
+              '<span class="text-[11px] font-extrabold">' + cDt.getDate() + '</span>' +
+              '<span class="flex items-center gap-1 h-2.5">' +
+                (hasBoth ? '<span class="text-[9px] leading-none">💑</span>' : '') +
+                (hasSolo ? '<span class="text-[9px] leading-none">👤</span>' : '') +
+              '</span>' +
+            '</button>'
+          );
+        }
+        document.getElementById('sportMonthGrid').innerHTML = cells.join('');
+      } else {
+        document.getElementById('sportCalLabel').textContent = ui.sportCalDate === today ? ('Heute · ' + fmtDe(ui.sportCalDate, false)) : fmtDe(ui.sportCalDate, true);
+      }
+
+      var list = sportEventsForDay(ui.sportCalDate, p, ui.sportScopeFilter);
+      document.getElementById('sportDayList').innerHTML = list.length
+        ? list.map(function (ev) {
+            var isBoth = ev.scope === 'both';
+            return '<div class="flex items-center justify-between gap-2 px-3 py-2.5 glass-sub border-l-4 ' + (isBoth ? 'border-l-amber-400 bg-amber-500/10' : 'border-l-sky-400') + '">' +
+              '<button type="button" data-action="toggle-block" data-id="' + esc(ev.id) + '" class="flex items-center gap-2 text-left min-w-0 flex-1">' +
+                '<span class="w-4 h-4 rounded border border-emerald-300/70 flex items-center justify-center text-[10px] shrink-0 ' + (ev.done ? 'bg-emerald-400 text-slate-950 font-extrabold' : '') + '">' + (ev.done ? '✔' : '') + '</span>' +
+                '<span class="text-xs font-mono text-sky-200 shrink-0">' + esc(ev.time || '17:30') + '</span>' +
+                '<span class="text-xs truncate ' + (ev.done ? 'line-through opacity-60' : 'font-bold') + '">' + esc(ev.title) + '</span>' +
+                '<span class="text-[10px] px-2 py-0.5 rounded-full font-extrabold shrink-0 ' + (isBoth ? 'bg-amber-400/30 text-amber-100' : 'bg-sky-400/20 text-sky-100') + '">' + (isBoth ? '💑 Zu zweit' : '👤 Alleine') + '</span>' +
+              '</button>' +
+              '<button type="button" data-action="del-block" data-id="' + esc(ev.id) + '" class="px-1.5 py-0.5 rounded hover:bg-rose-500/30 text-xs shrink-0">✕</button>' +
+            '</div>';
+          }).join('')
+        : '<div class="text-xs txt-sub glass-sub p-3 text-center">Keine Sport-Ereignisse für diesen Tag/Filter.</div>';
+    }
+
     function renderSport() {
       var spDateEl = document.getElementById('spPlanDate');
       if (spDateEl && !spDateEl.value) spDateEl.value = todayIso();
@@ -2627,10 +2801,12 @@
       document.getElementById('kraftVideoList').innerHTML = state.videos.filter(function (v) { return Number(v.mins) === ui.kraftMins; }).map(function (v) {
         return '<div class="flex items-center justify-between gap-2 p-2.5 glass-sub text-xs">' +
           '<a href="' + esc(v.url) + '" target="_blank" rel="noopener" class="text-emerald-200 font-semibold hover:underline flex-1">▶ ' + esc(v.title) + ' ↗</a>' +
-          '<button type="button" data-action="plan-video-cal" data-title="' + esc(v.title) + '" class="px-2 py-1 rounded-full btn-glass text-[11px] shrink-0" title="Im Kalender planen">📅</button>' +
+          '<button type="button" data-action="plan-video-cal" data-title="' + esc(v.title) + '" class="px-2 py-1 rounded-full btn-glass text-[11px] shrink-0" title="Im Sportkalender planen">📅</button>' +
           '<button type="button" data-action="complete-video" data-title="' + esc(v.title) + '" class="px-2.5 py-1 rounded-full btn-mint text-[11px] shrink-0">✔ Erledigt</button>' +
         '</div>';
       }).join('');
+
+      renderSportCalendar();
 
       document.getElementById('lanesWrap').innerHTML = state.tracks.map(function (t) {
         var lane = function (person, done, goal, grad, runner) {
@@ -2666,6 +2842,76 @@
       document.getElementById('quickValTxt').textContent = String(sl.value).replace('.', ',') + ' ' + tr.unit;
     }
 
+    function renderCookCalendar() {
+      var p = state.user, today = todayIso();
+      var isMonth = ui.cookCalView === 'month';
+      document.getElementById('btnCookCalView').textContent = isMonth ? '📋 Tag' : '🗓️ Monat';
+      document.getElementById('cookMonthWrap').classList.toggle('hidden', !isMonth);
+
+      ['all', 'both', 'solo'].forEach(function (sc) {
+        var el = document.getElementById('ckF_' + sc);
+        if (el) el.className = 'px-2.5 py-1 rounded-full ' + (ui.cookScopeFilter === sc ? 'btn-mint' : 'btn-glass');
+      });
+
+      if (isMonth) {
+        var mDate = parseIso(ui.cookMonthCursor);
+        var yr = mDate.getFullYear(), mo = mDate.getMonth();
+        document.getElementById('cookCalLabel').textContent = mDate.toLocaleDateString('de-DE', { month: 'long', year: 'numeric' });
+        var firstIso = yr + '-' + String(mo + 1).padStart(2, '0') + '-01';
+        var gridStart = getMonday(firstIso);
+        var cells = [];
+        for (var i = 0; i < 42; i++) {
+          var cIso = addDays(gridStart, i);
+          var cDt = parseIso(cIso);
+          var inMonth = cDt.getMonth() === mo;
+          if (!inMonth && i >= 35 && parseIso(addDays(gridStart, 35)).getMonth() !== mo) break;
+          var dayCook = cookEventsForDay(cIso, p, ui.cookScopeFilter);
+          var hasBoth = dayCook.some(function (e) { return e.scope === 'both'; });
+          var hasSolo = dayCook.some(function (e) { return e.scope !== 'both'; });
+          var isSel = cIso === ui.cookCalDate;
+          cells.push(
+            '<button type="button" data-action="pick-cook-month-day" data-date="' + cIso + '" class="p-1.5 rounded-xl min-h-[48px] flex flex-col items-center justify-between transition ' +
+              (inMonth ? 'glass-sub' : 'bg-black/15 opacity-45 rounded-xl') +
+              (cIso === today ? ' border-amber-300/80 bg-amber-500/15' : '') +
+              (isSel ? ' ring-2 ring-amber-300' : '') + '">' +
+              '<span class="text-[11px] font-extrabold">' + cDt.getDate() + '</span>' +
+              '<span class="flex items-center gap-1 h-2.5">' +
+                (hasBoth ? '<span class="text-[9px] leading-none">💑</span>' : '') +
+                (hasSolo ? '<span class="text-[9px] leading-none">👤</span>' : '') +
+              '</span>' +
+            '</button>'
+          );
+        }
+        document.getElementById('cookMonthGrid').innerHTML = cells.join('');
+      } else {
+        document.getElementById('cookCalLabel').textContent = ui.cookCalDate === today ? ('Heute · ' + fmtDe(ui.cookCalDate, false)) : fmtDe(ui.cookCalDate, true);
+      }
+
+      var list = cookEventsForDay(ui.cookCalDate, p, ui.cookScopeFilter);
+      document.getElementById('cookDayList').innerHTML = list.length
+        ? list.map(function (ev) {
+            var isBoth = ev.scope === 'both';
+            var recUrl = ev.url || '';
+            if (!recUrl && ev.recipeId) {
+              var found = state.recipes.find(function (r) { return r.id === ev.recipeId; });
+              if (found) recUrl = found.url || '';
+            }
+            return '<div class="flex items-center justify-between gap-2 px-3 py-2.5 glass-sub border-l-4 ' + (isBoth ? 'border-l-amber-400 bg-amber-500/10' : 'border-l-emerald-400') + '">' +
+              '<button type="button" data-action="toggle-block" data-id="' + esc(ev.id) + '" class="flex items-center gap-2 text-left min-w-0 flex-1">' +
+                '<span class="w-4 h-4 rounded border border-emerald-300/70 flex items-center justify-center text-[10px] shrink-0 ' + (ev.done ? 'bg-emerald-400 text-slate-950 font-extrabold' : '') + '">' + (ev.done ? '✔' : '') + '</span>' +
+                '<span class="text-xs font-mono text-amber-200 shrink-0">' + esc(ev.time || '18:30') + '</span>' +
+                '<span class="text-xs truncate ' + (ev.done ? 'line-through opacity-60' : 'font-bold') + '">' + esc(ev.title) + '</span>' +
+                '<span class="text-[10px] px-2 py-0.5 rounded-full font-extrabold shrink-0 ' + (isBoth ? 'bg-amber-400/30 text-amber-100' : 'bg-emerald-400/20 text-emerald-100') + '">' + (isBoth ? '💑 Zu zweit' : '👤 Alleine') + '</span>' +
+              '</button>' +
+              '<div class="flex items-center gap-1 shrink-0">' +
+                (recUrl ? '<a href="' + esc(recUrl) + '" target="_blank" rel="noopener" class="px-1.5 py-0.5 rounded hover:bg-white/15 text-xs">🔗</a>' : '') +
+                '<button type="button" data-action="del-block" data-id="' + esc(ev.id) + '" class="px-1.5 py-0.5 rounded hover:bg-rose-500/30 text-xs">✕</button>' +
+              '</div>' +
+            '</div>';
+          }).join('')
+        : '<div class="text-xs txt-sub glass-sub p-3 text-center">Keine Koch-Ereignisse für diesen Tag/Filter.</div>';
+    }
+
     function renderFood() {
       var p = state.user, today = todayIso(), d = ensureDay(today), nSt = nutritionStats(p), hab = p === 'Karo' ? d.habKaro : d.habDom;
       document.getElementById('foodPeriodTag').textContent = (nSt.period === 'week' ? 'WOCHENZIEL' : 'MONATSZIEL') + ' · ' + p.toUpperCase();
@@ -2677,13 +2923,15 @@
         return '<button type="button" data-action="toggle-habit" data-habit="' + h.key + '" class="p-3 rounded-2xl text-left text-xs ' + (on ? 'btn-mint' : 'btn-glass') + '">' + (on ? '✔ ' : '') + esc(h.full) + '</button>';
       }).join('');
 
-      /* SCHRITT 2: Gemeinsame Koch-Vorschläge Liste */
+      renderCookCalendar();
+
+      /* Gemeinsame Koch-Vorschläge Liste */
       var propsSorted = state.mealProposals.slice().sort(function (a, b) {
         return (a.date + 'T' + (a.time || '18:30')).localeCompare(b.date + 'T' + (b.time || '18:30'));
       });
       document.getElementById('mealProposalsBox').innerHTML = propsSorted.length
         ? propsSorted.map(function (mp) {
-            var both = mp.votes.indexOf('Dominik') > -1 && mp.votes.indexOf('Karo') > -1;
+            var both = hasAcceptedProposal(mp);
             var myVote = mp.votes.indexOf(p) > -1;
             var waitingForMe = !myVote;
             return '<div class="p-3.5 glass-sub space-y-2 border ' + (both ? 'border-emerald-300/60 bg-emerald-500/15' : (waitingForMe ? 'border-amber-300/70 bg-amber-500/10' : 'border-white/15')) + '">' +
@@ -2692,7 +2940,7 @@
                   '<div class="flex items-center gap-1.5 flex-wrap">' +
                     '<strong class="text-sm">🍲 ' + esc(mp.recipeName) + '</strong>' +
                     (both
-                      ? '<span class="text-[10px] px-2 py-0.5 rounded-full btn-mint">💑 Im Kalender!</span>'
+                      ? '<span class="text-[10px] px-2 py-0.5 rounded-full btn-mint">💑 Angenommen · Im Kalender</span>'
                       : '<span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-400/25 text-amber-100 font-bold">Vorschlag von ' + esc(mp.proposer) + '</span>') +
                   '</div>' +
                   '<div class="text-xs text-emerald-200 font-bold mt-1">📅 ' + fmtDe(mp.date, true) + ' · 🕒 ' + esc(mp.time || '18:30') + ' Uhr</div>' +
@@ -2703,7 +2951,7 @@
               '</div>' +
               '<div class="flex flex-wrap items-center gap-1.5 pt-1">' +
                 '<button type="button" data-action="vote-meal-proposal" data-id="' + esc(mp.id) + '" class="px-3.5 py-1.5 rounded-full text-xs ' + (myVote ? 'btn-mint' : 'btn-amber') + '">' +
-                  (myVote ? '❤️ Bin dabei (' + esc(p) + ')' : '❤️ Zustimmen (' + esc(p) + ')') +
+                  (myVote ? '✔ Angenommen (' + esc(p) + ')' : '✔ Vorschlag annehmen') +
                 '</button>' +
                 '<button type="button" data-action="edit-proposal-time" data-id="' + esc(mp.id) + '" class="px-3 py-1.5 rounded-full btn-glass text-xs">🕒 Uhrzeit/Tag</button>' +
                 '<button type="button" data-action="share-meal-proposal" data-id="' + esc(mp.id) + '" class="px-3 py-1.5 rounded-full btn-glass text-xs" title="Link senden">📲 Senden</button>' +
@@ -2713,7 +2961,7 @@
           }).join('')
         : '<div class="text-xs txt-sub glass-sub p-3 text-center">Noch kein gemeinsamer Kochtermin vorgeschlagen – wähle unten bei einem Rezept „💑 Vorschlagen“!</div>';
 
-      /* SCHRITT 3: Wochenauswahl & Einheitliche Einkaufsliste rendern */
+      /* Wochenauswahl & Einheitliche Einkaufsliste rendern */
       var shopData = buildUnifiedShoppingList();
       var totalItems = shopData.items.length;
       var doneItems = totalItems - shopData.openCount;
@@ -2799,7 +3047,7 @@
           '<div class="flex flex-wrap gap-1.5 pt-0.5">' +
             '<button type="button" data-action="toggle-weekly-meal" data-id="' + r.id + '" class="px-3 py-1.5 rounded-full text-xs ' + (inWeek ? 'btn-mint' : 'btn-glass') + '">' + (inWeek ? '✔ In Wochenwahl' : '📌 Woche') + '</button>' +
             '<button type="button" data-action="open-propose-meal" data-id="' + r.id + '" class="px-3 py-1.5 rounded-full btn-amber text-xs">💑 Vorschlagen</button>' +
-            '<button type="button" data-action="open-solo-meal" data-id="' + r.id + '" class="px-3 py-1.5 rounded-full btn-glass text-xs">📅 Alleine planen</button>' +
+            '<button type="button" data-action="open-solo-meal" data-id="' + r.id + '" class="px-3 py-1.5 rounded-full btn-glass text-xs">👤 Alleine planen</button>' +
             '<a href="' + esc(url) + '" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-full btn-glass text-xs">🔗 Rezept ↗</a>' +
             '<button type="button" data-action="edit-recipe-link" data-id="' + r.id + '" class="px-2.5 py-1.5 rounded-full btn-glass text-xs" title="Link ändern">🔗✎</button>' +
             '<button type="button" data-action="cook-recipe" data-id="' + r.id + '" data-name="' + esc(r.name) + '" class="px-3 py-1.5 rounded-full btn-glass text-xs">🍳 Gekocht</button>' +
@@ -2914,7 +3162,7 @@
       else if (act === 'credit-block') { creditFocus(ui.workMins); }
       else if (act === 'finish-zen-block') { creditFocus(ui.workMins); ui.isWork = true; ui.totalSec = ui.workMins * 60; ui.leftSec = ui.totalSec; closeZen(); renderTimerState(); }
       else if (act === 'reset-timer') { if (ui.timerId) { clearInterval(ui.timerId); ui.timerId = null; } ui.isWork = true; ui.totalSec = ui.workMins * 60; ui.leftSec = ui.totalSec; renderTimerState(); }
-      else if (act === 'quick-one-workout') { logSport('kraft', 1, '💪 +1 Workout erledigt'); }
+      else if (act === 'quick-one-workout') { logSport('kraft', 1, '💪 +1 Workout erledigt', state.user); }
       else if (act === 'toggle-habit') { toggleHabit(btn.getAttribute('data-habit')); }
       else if (act === 'complete-rt') {
         var rid = btn.getAttribute('data-rtid');
@@ -2935,7 +3183,7 @@
         showToast('⬆ ' + pid + ' vorgezogen!');
         save(pid + ' vorgezogen');
       }
-      /* Start-Kalender Navigation */
+      /* Übersichts-Kalender Navigation */
       else if (act === 'toggle-home-cal-view') {
         ui.cameFromMonth = false;
         ui.homeCalView = (ui.homeCalView === 'month') ? 'day' : 'month';
@@ -2997,6 +3245,8 @@
           addCalendarEvent({ date: dt, time: tm, title: ti, category: cat, scope: scp });
         }
         ui.planDate = dt;
+        ui.cookCalDate = dt;
+        ui.sportCalDate = dt;
         document.getElementById('blockFormWrap').classList.add('hidden');
         showToast('📅 Im Kalender gespeichert!');
         save('Kalendereintrag: ' + ti);
@@ -3022,7 +3272,71 @@
         state.calendarEvents = state.calendarEvents.filter(function (x) { return x.id !== bid; });
         save('Kalendereintrag gelöscht');
       }
-      /* SCHRITT 2 EVENTS: Gemeinsame Koch-Vorschläge & Solo-Planung */
+      /* Sportkalender Navigation */
+      else if (act === 'toggle-sport-cal-view') {
+        ui.sportCalView = (ui.sportCalView === 'month') ? 'day' : 'month';
+        if (ui.sportCalView === 'month') ui.sportMonthCursor = ui.sportCalDate.slice(0, 7) + '-01';
+        renderSportCalendar();
+      }
+      else if (act === 'sport-cal-step') {
+        var sDelta = Number(btn.getAttribute('data-delta')) || 0;
+        if (ui.sportCalView === 'month') {
+          var smd = parseIso(ui.sportMonthCursor);
+          smd.setMonth(smd.getMonth() + sDelta);
+          smd.setDate(1);
+          ui.sportMonthCursor = toIso(smd);
+        } else {
+          ui.sportCalDate = addDays(ui.sportCalDate, sDelta);
+        }
+        renderSportCalendar();
+      }
+      else if (act === 'sport-cal-today') {
+        ui.sportCalDate = todayIso();
+        ui.sportMonthCursor = ui.sportCalDate.slice(0, 7) + '-01';
+        renderSportCalendar();
+      }
+      else if (act === 'pick-sport-month-day') {
+        ui.sportCalDate = btn.getAttribute('data-date');
+        ui.sportCalView = 'day';
+        renderSportCalendar();
+      }
+      else if (act === 'set-sport-filter') {
+        ui.sportScopeFilter = btn.getAttribute('data-scope') || 'all';
+        renderSportCalendar();
+      }
+      /* Kochkalender Navigation */
+      else if (act === 'toggle-cook-cal-view') {
+        ui.cookCalView = (ui.cookCalView === 'month') ? 'day' : 'month';
+        if (ui.cookCalView === 'month') ui.cookMonthCursor = ui.cookCalDate.slice(0, 7) + '-01';
+        renderCookCalendar();
+      }
+      else if (act === 'cook-cal-step') {
+        var delta = Number(btn.getAttribute('data-delta')) || 0;
+        if (ui.cookCalView === 'month') {
+          var cmd = parseIso(ui.cookMonthCursor);
+          cmd.setMonth(cmd.getMonth() + delta);
+          cmd.setDate(1);
+          ui.cookMonthCursor = toIso(cmd);
+        } else {
+          ui.cookCalDate = addDays(ui.cookCalDate, delta);
+        }
+        renderCookCalendar();
+      }
+      else if (act === 'cook-cal-today') {
+        ui.cookCalDate = todayIso();
+        ui.cookMonthCursor = ui.cookCalDate.slice(0, 7) + '-01';
+        renderCookCalendar();
+      }
+      else if (act === 'pick-cook-month-day') {
+        ui.cookCalDate = btn.getAttribute('data-date');
+        ui.cookCalView = 'day';
+        renderCookCalendar();
+      }
+      else if (act === 'set-cook-filter') {
+        ui.cookScopeFilter = btn.getAttribute('data-scope') || 'all';
+        renderCookCalendar();
+      }
+      /* Gemeinsame Koch-Vorschläge & Solo-Planung */
       else if (act === 'open-propose-meal') {
         openProposeMealModal(btn.getAttribute('data-id'));
       }
@@ -3053,6 +3367,7 @@
         newProp.calendarEventId = 'ev_mp_' + newProp.id;
         state.mealProposals.unshift(newProp);
         syncProposalToCalendar(newProp);
+        ui.cookCalDate = pDate;
         closeModal();
         showToast('💌 Koch-Vorschlag (' + pTime + ' Uhr) erstellt!');
         save('Koch-Vorschlag: ' + rName + ' (' + fmtDe(pDate, false) + ', ' + pTime + ')');
@@ -3067,10 +3382,13 @@
           if (vIdx > -1) vmp.votes.splice(vIdx, 1);
           else vmp.votes.push(state.user);
           syncProposalToCalendar(vmp);
-          var nowBoth = vmp.votes.indexOf('Dominik') > -1 && vmp.votes.indexOf('Karo') > -1;
+          var nowBoth = hasAcceptedProposal(vmp);
           if (nowBoth) {
             ui.planDate = vmp.date;
-            showToast('💑 Beide dafür! ' + vmp.recipeName + ' (' + vmp.time + ') steht im Kalender.');
+            ui.cookCalDate = vmp.date;
+            ui.homeMonthCursor = vmp.date.slice(0, 7) + '-01';
+            ui.cookMonthCursor = vmp.date.slice(0, 7) + '-01';
+            showToast('💑 Angenommen! ' + vmp.recipeName + ' (' + vmp.time + ') steht im Kalender & auf der Übersicht.');
           } else {
             showToast('Stimme aktualisiert.');
           }
@@ -3087,6 +3405,8 @@
           emp.time = document.getElementById('mpEditTime').value || emp.time;
           emp.note = document.getElementById('mpEditNote').value.trim();
           syncProposalToCalendar(emp);
+          ui.planDate = emp.date;
+          ui.cookCalDate = emp.date;
           closeModal();
           showToast('🕒 Zeit auf ' + fmtDe(emp.date, false) + ', ' + emp.time + ' Uhr angepasst!');
           save('Kochtermin-Zeit angepasst: ' + emp.recipeName);
@@ -3120,11 +3440,12 @@
           ings: sRec.ings || [], url: sRec.url || ''
         });
         ui.planDate = sDate;
+        ui.cookCalDate = sDate;
         closeModal();
         showToast('📅 ' + sRec.name + ' (' + sTime + ' Uhr) im Kalender!');
         save('Einzel-Rezept geplant: ' + sRec.name);
       }
-      /* SCHRITT 3 EVENTS: Wochenauswahl & Einheitliche Einkaufsliste */
+      /* Wochenauswahl & Einheitliche Einkaufsliste */
       else if (act === 'jump-shopping') {
         switchTab('food');
         setTimeout(function () {
@@ -3197,16 +3518,18 @@
         var spTm = document.getElementById('spPlanTime').value || '17:30';
         var spSc = document.getElementById('spPlanScope').value === 'both' ? 'both' : state.user;
         addCalendarEvent({ date: spD, time: spTm, title: '🏃 ' + spT, category: 'sport', scope: spSc });
+        ui.sportCalDate = spD;
+        ui.planDate = spD;
         document.getElementById('sportPlanForm').classList.add('hidden');
-        showToast('📅 Sport im Kalender eingetragen!');
-        save('Sport geplant: ' + spT);
+        showToast(spSc === 'both' ? '💑 Gemeinsamer Sport im Kalender!' : '👤 Sport im Kalender eingetragen!');
+        save((spSc === 'both' ? 'Sport zu zweit: ' : 'Sport: ') + spT);
       }
       else if (act === 'plan-video-cal') {
         var vTitle = btn.getAttribute('data-title');
         document.getElementById('spPlanTitle').value = vTitle;
         document.getElementById('spPlanDate').value = todayIso();
         document.getElementById('sportPlanForm').classList.remove('hidden');
-        showToast('📅 Datum/Uhrzeit wählen & speichern');
+        showToast('📅 Datum, Uhrzeit & Alleine/Zu zweit wählen');
       }
       else if (act === 'cal-page') { ui.calCursor = addDays(ui.calCursor, Number(btn.getAttribute('data-dir')) * (Number(ui.calSpan) || 28)); renderLearn(); }
       else if (act === 'pick-retro-day') { ui.retroDate = btn.getAttribute('data-date'); renderLearn(); }
@@ -3236,7 +3559,7 @@
         document.getElementById('vidTitleIn').value = ''; document.getElementById('vidUrlIn').value = '';
         document.getElementById('newVidForm').classList.add('hidden'); save('Workout-Video gespeichert');
       }
-      else if (act === 'complete-video') { logSport('kraft', 1, '💪 ' + btn.getAttribute('data-title')); }
+      else if (act === 'complete-video') { logSport('kraft', 1, '💪 ' + btn.getAttribute('data-title'), state.user); }
       else if (act === 'toggle-med') {
         if (ui.medId) { stopMed(); return; }
         if (ui.lofiOn) stopLofi();
@@ -3264,7 +3587,10 @@
         document.getElementById('trNameIn').value = '';
         document.getElementById('newTrackForm').classList.add('hidden'); save('Sportart hinzugefügt');
       }
-      else if (act === 'log-sport-quick') { logSport(document.getElementById('quickTrackSel').value, document.getElementById('quickSlider').value); }
+      else if (act === 'log-sport-quick') {
+        var qScope = document.getElementById('quickScopeSel').value === 'both' ? 'both' : state.user;
+        logSport(document.getElementById('quickTrackSel').value, document.getElementById('quickSlider').value, null, qScope);
+      }
       else if (act === 'toggle-ing') {
         var ing = btn.getAttribute('data-ing'), ii = state.fridge.indexOf(ing);
         if (ii > -1) state.fridge.splice(ii, 1); else state.fridge.push(ing);
@@ -3502,7 +3828,7 @@
   })();
   </script>
 
-  <!-- SCHRITT 4: ECHTZEIT-CLOUD-ADAPTER (FIREBASE FIRESTORE + FALLBACK) -->
+  <!-- ECHTZEIT-CLOUD-ADAPTER (FIREBASE FIRESTORE + FALLBACK) -->
   <script type="module">
     import { initializeApp, getApps, deleteApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
