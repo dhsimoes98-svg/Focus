@@ -156,14 +156,10 @@
             </svg>
           </div>
           <div class="min-w-0">
-            <div class="flex items-center gap-1.5">
+           <div class="flex items-center gap-1.5">
               <span class="font-extrabold text-sm sm:text-base tracking-tight truncate">Jessy</span>
-              <button type="button" data-action="open-cloud-modal" id="syncStatusBtn" class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-black/35 border border-white/20 text-[9px] font-bold shrink-0" title="Live-Sync Status">
-                <span id="syncStatusDot" class="w-1.5 h-1.5 rounded-full bg-sky-400 shrink-0"></span>
-                <span id="syncStatusTxt" class="txt-sub">Lokal</span>
-              </button>
             </div>
-            <div id="hdrSub" class="text-[10px] txt-sub truncate">RT-Klausur: noch 75 Tage (17.03.)</div>
+            
           </div>
         </div>
 
@@ -345,9 +341,10 @@
             </div>
           </div>
 
+          <div id="activeLearnBlockBanner" class="hidden glass-sub px-3 py-2 flex items-center justify-between gap-2 text-xs border-emerald-300/50 bg-emerald-500/15"></div>
           <div id="learnClock" class="text-5xl sm:text-6xl font-extrabold text-center tracking-tight py-1 tabular-nums">25:00</div>
 
-          <div class="flex flex-wrap items-center justify-center gap-2">
+      <div class="flex flex-wrap items-center justify-center gap-2">
             <button type="button" data-action="start-zen-timer" id="learnStartBtn" class="px-5 py-2.5 rounded-full btn-mint text-xs sm:text-sm">▶ Start im Vollbild</button>
             <button type="button" data-action="add-mins" data-mins="2" class="px-3 py-2 rounded-full btn-glass text-xs">+2 Min</button>
             <button type="button" data-action="add-mins" data-mins="5" class="px-3 py-2 rounded-full btn-glass text-xs">+5 Min</button>
@@ -355,18 +352,59 @@
             <button type="button" data-action="credit-block" class="px-3.5 py-2 rounded-full bg-emerald-400/25 border border-emerald-300/45 text-emerald-100 text-xs font-bold">✔ Block gutschreiben</button>
             <button type="button" data-action="reset-timer" class="px-3 py-2 rounded-full btn-glass text-xs">↺ Reset</button>
           </div>
+
+          <div class="pt-3 border-t border-white/15 flex flex-wrap items-center justify-between gap-2">
+            <span id="learnPlusBadge" class="text-[11px] px-3 py-1 rounded-full bg-emerald-400/20 border border-emerald-300/40 text-emerald-200 font-bold">🪙 Plus-Polster: +0,0 h</span>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" data-action="use-plus" class="px-3 py-1 rounded-full btn-glass text-[11px]">+0,5h einsetzen</button>
+              <a id="learnNotebookLink" href="https://gemini.google.com/notebook/2623057b-e6f9-4069-9560-1e0e50d9d275" target="_blank" rel="noopener" class="px-3 py-1 rounded-full btn-mint text-[11px] inline-flex items-center gap-1">📓 Notebook ↗</a>
+            </div>
+          </div>
         </div>
 
+        <!-- GEPLANTE LERNBLÖCKE (ALLEINE / ZU ZWEIT) -->
         <div class="glass p-5 space-y-3">
-          <div class="flex items-center justify-between flex-wrap gap-2">
-            <h2 class="text-base font-extrabold">🌲 Tageswald & Plus-Stunden</h2>
-            <span id="learnPlusBadge" class="text-xs px-3 py-1 rounded-full bg-emerald-400/20 border border-emerald-300/40 text-emerald-200 font-bold">🪙 Plus-Polster: +0,0 h</span>
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div>
+              <h2 class="text-base font-extrabold">📚 Geplante Lernblöcke</h2>
+              <p class="text-[11px] txt-sub">Blöcke zählen fürs Tagesziel · Timer füllt die Minuten</p>
+            </div>
+            <button type="button" data-action="toggle-panel" data-panel="learnBlockForm" class="px-3 py-1.5 rounded-full btn-mint text-xs">+ Lernblock</button>
           </div>
-          <div id="forestBox" class="glass-sub p-3.5 min-h-[50px] text-lg flex flex-wrap items-center gap-1.5"></div>
-          <div class="flex flex-wrap gap-2">
-            <button type="button" data-action="use-plus" class="px-3.5 py-2 rounded-full btn-glass text-xs">+0,5h vom Polster einsetzen</button>
-            <a id="learnNotebookLink" href="https://gemini.google.com/notebook/2623057b-e6f9-4069-9560-1e0e50d9d275" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-full btn-mint text-xs inline-flex items-center gap-1">📓 Notebook öffnen ↗</a>
+
+          <div id="learnBlockForm" class="hidden glass-sub p-3.5 space-y-2.5 text-xs">
+            <div class="grid grid-cols-2 gap-2">
+              <input id="lbTitleIn" placeholder="z. B. Fokus-Block 1 / RT" class="rounded-xl px-3 py-2" />
+              <select id="lbScopeIn" class="rounded-xl px-2.5 py-2 font-bold">
+                <option value="self">👤 Alleine (nur für mich)</option>
+                <option value="both">💑 Zu zweit (gemeinsam)</option>
+              </select>
+            </div>
+            <div class="grid grid-cols-12 gap-2">
+              <input id="lbDateIn" type="date" class="col-span-5 rounded-xl px-2 py-2" />
+              <input id="lbTimeIn" type="time" value="09:00" class="col-span-3 rounded-xl px-2 py-2 font-mono" />
+              <div class="col-span-4 relative">
+                <input id="lbMinsIn" type="number" min="5" max="600" step="5" value="60" class="w-full rounded-xl px-2.5 py-2 pr-9 font-bold" />
+                <span class="absolute right-2.5 top-2 text-[10px] txt-sub pointer-events-none">Min</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="text-[10px] txt-sub">Standard:</span>
+              <button type="button" data-action="set-lb-dur" data-mins="60" class="px-2.5 py-1 rounded-full btn-glass text-[11px] font-bold">1h</button>
+              <button type="button" data-action="set-lb-dur" data-mins="120" class="px-2.5 py-1 rounded-full btn-glass text-[11px] font-bold">2h</button>
+              <button type="button" data-action="set-lb-dur" data-mins="180" class="px-2.5 py-1 rounded-full btn-glass text-[11px] font-bold">3h</button>
+              <button type="button" data-action="set-lb-dur" data-mins="240" class="px-2.5 py-1 rounded-full btn-glass text-[11px] font-bold">4h</button>
+            </div>
+            <button type="button" data-action="save-learn-block" class="w-full py-2 rounded-xl btn-mint text-xs">✔ Lernblock einplanen</button>
           </div>
+
+          <div class="flex items-center justify-between gap-2 glass-sub px-2.5 py-1.5 text-xs">
+            <button type="button" data-action="learn-block-day" data-delta="-1" class="px-2.5 py-0.5 rounded-lg hover:bg-white/15 font-bold">‹</button>
+            <button type="button" data-action="learn-block-today" id="learnBlockDateBtn" class="font-extrabold text-emerald-200">Heute</button>
+            <button type="button" data-action="learn-block-day" data-delta="1" class="px-2.5 py-0.5 rounded-lg hover:bg-white/15 font-bold">›</button>
+          </div>
+
+          <div id="learnBlocksList" class="space-y-2"></div>
         </div>
 
         <div class="glass p-5 space-y-3">
@@ -379,6 +417,7 @@
             <div class="glass-sub p-2.5"><div class="text-[11px] txt-sub">7 Tage</div><div id="statWeek" class="text-base font-extrabold text-white">0,0 h</div></div>
             <div class="glass-sub p-2.5"><div class="text-[11px] txt-sub">30 Tage</div><div id="statMonth" class="text-base font-extrabold text-amber-200">0,0 h</div></div>
           </div>
+          <div id="statTimerRow" class="glass-sub px-3 py-2 flex items-center justify-between gap-2 flex-wrap text-[11px] txt-sub"></div>
           <div id="bars7Wrap" class="grid grid-cols-7 gap-2 h-24 items-end pt-2 px-1"></div>
         </div>
 
@@ -430,14 +469,8 @@
       <!-- TAB 3: SPORT                                          -->
       <!-- ===================================================== -->
       <section id="tab-sport" class="hidden space-y-3.5">
-        <div class="glass p-5 space-y-3.5">
-          <div class="flex items-center justify-between gap-2">
-            <h2 class="text-base font-extrabold">🎯 Diese Woche noch offen</h2>
-            <button type="button" data-action="reset-sport-week" class="text-[11px] px-3 py-1 rounded-full btn-glass">Neue Woche</button>
-          </div>
-          <div id="sportOpenGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
-
-          <div class="flex flex-wrap gap-2 pt-1">
+       <div class="glass p-5 space-y-3.5">
+          <div class="flex flex-wrap gap-2">
             <button type="button" data-action="open-adidas" class="px-4 py-2.5 rounded-full btn-mint text-xs">🏃 Adidas Running</button>
             <button type="button" data-action="toggle-panel" data-panel="kraftPanel" class="px-3.5 py-2.5 rounded-full btn-glass text-xs">💪 Kraft (10/20/30)</button>
             <button type="button" data-action="open-med-fullscreen" class="px-3.5 py-2.5 rounded-full btn-amber text-xs">🧘 Meditation (Vollbild)</button>
@@ -519,9 +552,12 @@
         </div>
 
         <div class="glass p-5 space-y-4">
-          <div class="flex items-center justify-between">
+       <div class="flex items-center justify-between gap-2 flex-wrap">
             <h2 class="text-base font-extrabold">🏁 Eure Laufbahnen (Dominik & Karo)</h2>
-            <button type="button" data-action="toggle-panel" data-panel="newTrackForm" class="text-xs px-3 py-1 rounded-full btn-glass">+ Sportart</button>
+            <div class="flex items-center gap-1.5">
+              <button type="button" data-action="reset-sport-week" class="text-xs px-3 py-1 rounded-full btn-glass">Neue Woche</button>
+              <button type="button" data-action="toggle-panel" data-panel="newTrackForm" class="text-xs px-3 py-1 rounded-full btn-glass">+ Sportart</button>
+            </div>
           </div>
 
           <div id="newTrackForm" class="hidden glass-sub p-3.5 space-y-2 text-xs">
@@ -699,12 +735,22 @@
             <button type="button" data-action="redeem-goal" id="btnRedeemGoal" class="hidden px-4 py-2 rounded-full btn-amber text-xs shrink-0 animate-bounce">🎉 Ziel einlösen!</button>
           </div>
 
-          <div class="pt-8 pb-2 px-2">
+    <div class="pt-8 pb-2 px-2">
             <div class="relative h-11 rounded-full bg-black/40 border border-white/20 flex items-center px-3">
               <div id="goalPathBar" class="absolute left-0 top-0 bottom-0 rounded-full bg-gradient-to-r from-emerald-500/85 to-teal-300/90 transition-all duration-500" style="width:25%"></div>
               <div id="goalPathDots" class="relative z-10 w-full flex items-center justify-between px-1"></div>
               <div id="goalJessyWrap" class="absolute -top-8 -translate-x-1/2 z-20 transition-all duration-500" style="left:25%"></div>
             </div>
+          </div>
+
+          <div class="pt-2 border-t border-white/15 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" data-action="adj-jessy" data-delta="-1" class="px-2.5 py-1 rounded-full btn-glass text-[11px]">-1</button>
+              <button type="button" data-action="adj-jessy" data-delta="-0.5" class="px-2.5 py-1 rounded-full btn-glass text-[11px]">-0,5</button>
+              <button type="button" data-action="adj-jessy" data-delta="0.5" class="px-2.5 py-1 rounded-full btn-mint text-[11px]">+0,5</button>
+              <button type="button" data-action="adj-jessy" data-delta="1" class="px-2.5 py-1 rounded-full btn-mint text-[11px]">+1</button>
+            </div>
+            <button type="button" data-action="reset-jessy" class="px-3 py-1 rounded-full btn-glass text-[11px] text-rose-200 hover:bg-rose-500/25">↺ Auf 0 setzen</button>
           </div>
         </div>
 
@@ -750,9 +796,10 @@
         <circle id="zenRing" cx="115" cy="115" r="102" stroke="#34d399" stroke-width="8" stroke-linecap="round" fill="none"
           stroke-dasharray="640.88" stroke-dashoffset="0" class="transition-all duration-700" />
       </svg>
-      <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+      <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-3">
         <span id="zenWord" class="text-[11px] uppercase tracking-[0.28em] text-emerald-200 font-bold mb-1.5">FOKUS</span>
         <div id="zenClock" class="text-5xl sm:text-6xl font-extrabold tracking-tight tabular-nums">25:00</div>
+        <span id="zenBlockHint" class="text-[10px] text-emerald-200/90 font-semibold mt-1.5 max-w-[175px] truncate"></span>
       </div>
     </div>
 
@@ -1176,7 +1223,8 @@
       sportCalDate: todayIso(), sportCalView: 'day', sportMonthCursor: todayIso().slice(0, 7) + '-01', sportScopeFilter: 'all',
       cookCalDate: todayIso(), cookCalView: 'day', cookMonthCursor: todayIso().slice(0, 7) + '-01', cookScopeFilter: 'all',
       calSpan: 28, calCursor: todayIso(), retroDate: todayIso(),
-      editRecipeLinkId: null, kraftMins: 10,
+    editRecipeLinkId: null, kraftMins: 10,
+      learnBlockDate: todayIso(), activeLearnBlockId: null, measuredSec: 0,
       workMins: 25, breakMins: 5, isWork: true, totalSec: 1500, leftSec: 1500, timerId: null, wakeLock: null,
       lofiOn: false, lofiCtx: null, lofiTimer: null, lofiSrcs: [],
       medId: null, medLeft: 600, medCtx: null, medSrcs: [], medBowlId: null,
@@ -1229,27 +1277,10 @@
       }
     }
 
-    function renderSyncStatusBadge() {
-      var dot = document.getElementById('syncStatusDot');
-      var txt = document.getElementById('syncStatusTxt');
-      if (!dot || !txt) return;
-      if (ui.syncMode === 'cloud') {
-        dot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0';
-        txt.textContent = 'Live';
-      } else if (ui.syncMode === 'connecting') {
-        dot.className = 'w-2 h-2 rounded-full bg-amber-300 animate-pulse shrink-0';
-        txt.textContent = 'Sync…';
-      } else if (ui.syncMode === 'error') {
-        dot.className = 'w-2 h-2 rounded-full bg-rose-400 shrink-0';
-        txt.textContent = 'Fehler';
-      } else {
-        dot.className = 'w-2 h-2 rounded-full bg-sky-400 shrink-0';
-        txt.textContent = 'Lokal';
-      }
+   function renderSyncStatusBadge() {
       var modalStatus = document.getElementById('mSyncStatusLine');
       if (modalStatus) modalStatus.textContent = ui.syncDetail + (ui.syncUid ? ' · UID: ' + ui.syncUid : '');
     }
-
     window.JessySyncBridge = {
       onLocalChange: null,
       reconnect: null,
@@ -1299,12 +1330,14 @@
     function ensureDay(iso) {
       if (!state.days[iso]) {
         state.days[iso] = {
-          hDom: 0, hKaro: 0, bDom: 0, bKaro: 0, trees: 0, cDom: 0, cKaro: 0,
+          hDom: 0, hKaro: 0, tDom: 0, tKaro: 0, bDom: 0, bKaro: 0, trees: 0, cDom: 0, cKaro: 0,
           habDom: { water: false, protein: false, fresh: false, cooked: false },
           habKaro: { water: false, protein: false, fresh: false, cooked: false },
           logs: []
         };
       }
+      if (state.days[iso].tDom == null) state.days[iso].tDom = 0;
+      if (state.days[iso].tKaro == null) state.days[iso].tKaro = 0;
       return state.days[iso];
     }
 
@@ -1433,7 +1466,7 @@
       return list[list.length - 1];
     }
 
-    function addCalendarEvent(opts) {
+  function addCalendarEvent(opts) {
       var ev = {
         id: opts.id || ('ev_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6)),
         date: opts.date || todayIso(),
@@ -1444,10 +1477,122 @@
         done: Boolean(opts.done),
         recipeId: opts.recipeId || null,
         ings: Array.isArray(opts.ings) ? opts.ings : null,
-        url: opts.url || ''
+        url: opts.url || '',
+        sportMeta: opts.sportMeta || null,
+        focusMeta: opts.focusMeta || null,
+        learnBlock: opts.learnBlock || null
       };
       state.calendarEvents.push(ev);
       return ev;
+    }
+
+    function timerHoursOn(person, iso) {
+      var d = state.days[iso];
+      return d ? Number(person === 'Karo' ? d.tKaro : d.tDom) || 0 : 0;
+    }
+
+    function weekTimerHours(person, refIso) {
+      var m = getMonday(refIso || todayIso()), s = 0;
+      for (var i = 0; i < 7; i++) s += timerHoursOn(person, addDays(m, i));
+      return +s.toFixed(2);
+    }
+
+    function addTimerHoursToDay(iso, scope, addH) {
+      if (!(addH > 0)) return;
+      var d = ensureDay(iso || todayIso());
+      var targets = scope === 'both' ? ['Dominik', 'Karo'] : [scope === 'Karo' ? 'Karo' : 'Dominik'];
+      targets.forEach(function (person) {
+        if (person === 'Karo') d.tKaro = +(Number(d.tKaro || 0) + addH).toFixed(2);
+        else d.tDom = +(Number(d.tDom || 0) + addH).toFixed(2);
+      });
+    }
+
+    function subTimerHoursFromDay(iso, scope, subH) {
+      if (!(subH > 0)) return;
+      var d = state.days[iso];
+      if (!d) return;
+      var targets = scope === 'both' ? ['Dominik', 'Karo'] : [scope === 'Karo' ? 'Karo' : 'Dominik'];
+      targets.forEach(function (person) {
+        if (person === 'Karo') d.tKaro = Math.max(0, +(Number(d.tKaro || 0) - subH).toFixed(2));
+        else d.tDom = Math.max(0, +(Number(d.tDom || 0) - subH).toFixed(2));
+      });
+    }
+
+    function setLearnBlockDone(ev, makeDone) {
+      if (!ev || !ev.learnBlock) return;
+      var lb = ev.learnBlock;
+      var want = Boolean(makeDone);
+      if (Boolean(lb.counted) === want) { ev.done = want; return; }
+      var iso = ev.date || todayIso();
+      var d = ensureDay(iso);
+      var targets = ev.scope === 'both' ? ['Dominik', 'Karo'] : [ev.scope === 'Karo' ? 'Karo' : 'Dominik'];
+      var blkH = +((Number(lb.plannedMins) || 0) / 60).toFixed(2);
+      var logText = 'Lernblock (' + lb.plannedMins + ' Min): ' + ev.title;
+
+      if (want) {
+        targets.forEach(function (person) {
+          var cfg = state.goalsCfg[person];
+          if (person === 'Karo') {
+            var pK = Number(d.hKaro || 0), nK = +(pK + blkH).toFixed(2);
+            d.hKaro = nK;
+            d.bKaro = Number(d.bKaro || 0) + 1;
+            if (cfg && cfg.focusPeriod === 'day' && nK > cfg.focusHours) {
+              var overK = +(nK - Math.max(pK, cfg.focusHours)).toFixed(2);
+              if (overK > 0) { lb.plusKaro = overK; cfg.plusBank = +(Number(cfg.plusBank || 0) + overK).toFixed(2); }
+            }
+          } else {
+            var pD = Number(d.hDom || 0), nD = +(pD + blkH).toFixed(2);
+            d.hDom = nD;
+            d.bDom = Number(d.bDom || 0) + 1;
+            if (cfg && cfg.focusPeriod === 'day' && nD > cfg.focusHours) {
+              var overD = +(nD - Math.max(pD, cfg.focusHours)).toFixed(2);
+              if (overD > 0) { lb.plusDom = overD; cfg.plusBank = +(Number(cfg.plusBank || 0) + overD).toFixed(2); }
+            }
+          }
+        });
+        var jDelta = blkH >= 1 ? 0.8 : 0.5;
+        lb.jessyDelta = jDelta;
+        lb.counted = true;
+        ev.done = true;
+        advanceJessy(jDelta, logText, iso);
+      } else {
+        targets.forEach(function (person) {
+          var cfg = state.goalsCfg[person];
+          if (person === 'Karo') {
+            d.hKaro = Math.max(0, +(Number(d.hKaro || 0) - blkH).toFixed(2));
+            d.bKaro = Math.max(0, Number(d.bKaro || 0) - 1);
+            if (cfg && Number(lb.plusKaro) > 0) cfg.plusBank = Math.max(0, +(Number(cfg.plusBank || 0) - Number(lb.plusKaro)).toFixed(2));
+            lb.plusKaro = 0;
+          } else {
+            d.hDom = Math.max(0, +(Number(d.hDom || 0) - blkH).toFixed(2));
+            d.bDom = Math.max(0, Number(d.bDom || 0) - 1);
+            if (cfg && Number(lb.plusDom) > 0) cfg.plusBank = Math.max(0, +(Number(cfg.plusBank || 0) - Number(lb.plusDom)).toFixed(2));
+            lb.plusDom = 0;
+          }
+        });
+        if (Number(lb.jessyDelta) > 0) {
+          state.jessySteps = Math.max(0, +(Number(state.jessySteps || 0) - Number(lb.jessyDelta)).toFixed(2));
+          lb.jessyDelta = 0;
+        }
+        if (Array.isArray(d.logs)) {
+          var lx = d.logs.findIndex(function (l) { return l.text === logText; });
+          if (lx > -1) d.logs.splice(lx, 1);
+        }
+        lb.counted = false;
+        ev.done = false;
+      }
+    }
+
+    function resolveTimerMins() {
+      if (ui.measuredSec >= 60) {
+        var mins = Math.round(ui.measuredSec / 60);
+        ui.measuredSec = 0;
+        if (ui.timerId) { clearInterval(ui.timerId); ui.timerId = null; }
+        ui.isWork = true; ui.totalSec = ui.workMins * 60; ui.leftSec = ui.totalSec;
+        return mins;
+      }
+      ui.measuredSec = 0;
+      return ui.workMins;
     }
 
     function eventsForDay(iso, person, catFilter) {
@@ -2020,22 +2165,32 @@
 
     function creditFocus(mins) {
       var p = state.user, cfg = state.goalsCfg[p], today = todayIso(), d = ensureDay(today), addH = +(mins / 60).toFixed(2);
-      if (p === 'Karo') { d.hKaro = +(Number(d.hKaro || 0) + addH).toFixed(2); d.bKaro = Number(d.bKaro || 0) + 1; }
-      else {
+      var plusAdded = 0;
+      if (p === 'Karo') {
+        d.hKaro = +(Number(d.hKaro || 0) + addH).toFixed(2);
+        d.bKaro = Number(d.bKaro || 0) + 1;
+      } else {
         var prev = Number(d.hDom || 0), next = +(prev + addH).toFixed(2);
-        d.hDom = next; d.bDom = Number(d.bDom || 0) + 1;
+        d.hDom = next;
+        d.bDom = Number(d.bDom || 0) + 1;
         if (cfg.focusPeriod === 'day' && next > cfg.focusHours) {
           var over = +(next - Math.max(prev, cfg.focusHours)).toFixed(2);
-          if (over > 0) cfg.plusBank = +(Number(cfg.plusBank || 0) + over).toFixed(2);
+          if (over > 0) {
+            plusAdded = over;
+            cfg.plusBank = +(Number(cfg.plusBank || 0) + over).toFixed(2);
+          }
         }
       }
       d.trees = Number(d.trees || 0) + 1;
+      var jDelta = mins >= 45 ? 0.8 : 0.5;
+      var logText = 'Fokus-Block (' + mins + ' Min)';
       addCalendarEvent({
         date: today, time: new Date().toTimeString().slice(0, 5),
-        title: 'Fokus-Block (' + mins + ' Min)', category: 'learn', scope: p, done: true
+        title: logText, category: 'learn', scope: p, done: true,
+        focusMeta: { hours: addH, plusAdded: plusAdded, jessyDelta: jDelta, logText: logText }
       });
-      advanceJessy(mins >= 45 ? 0.8 : 0.5, 'Fokus-Block (' + mins + ' Min)', today);
-      showToast('🌲 +' + mins + ' Min Fokus gespeichert!');
+      advanceJessy(jDelta, logText, today);
+      showToast('⏱ +' + mins + ' Min Fokus gespeichert!');
       save('Fokus-Block +' + mins + ' Min');
     }
 
@@ -2122,7 +2277,7 @@
       logSport('yoga', mins, '🧘 ' + mins + ' Min Meditation', state.user);
     }
 
-    function logSport(trackId, amount, customText, scope) {
+   function logSport(trackId, amount, customText, scope) {
       var tr = state.tracks.find(function (t) { return t.id === trackId; }) || state.tracks[0];
       if (!tr) return;
       var val = Number(amount) || 1;
@@ -2137,12 +2292,15 @@
       }
       var msg = customText || (tr.icon + ' ' + tr.name + ': +' + String(val).replace('.', ',') + ' ' + tr.unit);
       var td = todayIso();
+      var jDelta = evScope === 'both' ? 1.4 : 1.0;
+      var logText = (evScope === 'both' ? '💑 ' : '') + msg;
       addCalendarEvent({
         date: td, time: new Date().toTimeString().slice(0, 5),
-        title: msg, category: 'sport', scope: evScope, done: true
+        title: msg, category: 'sport', scope: evScope, done: true,
+        sportMeta: { trackId: tr.id, amount: val, jessyDelta: jDelta, logText: logText }
       });
       ui.sportCalDate = td;
-      advanceJessy(evScope === 'both' ? 1.4 : 1.0, (evScope === 'both' ? '💑 ' : '') + msg, td);
+      advanceJessy(jDelta, logText, td);
       showToast((evScope === 'both' ? '💑 ' : '🏃 ') + msg + ' eingetragen!');
       save(msg);
     }
@@ -2386,8 +2544,7 @@
 
       document.getElementById('btnUserDom').className = isDom ? 'px-2.5 py-1 rounded-full text-xs btn-mint' : 'px-2.5 py-1 rounded-full text-xs font-semibold text-white';
       document.getElementById('btnUserKaro').className = !isDom ? 'px-2.5 py-1 rounded-full text-xs btn-amber' : 'px-2.5 py-1 rounded-full text-xs font-semibold text-white';
-      var remDays = Math.max(0, Math.ceil((parseIso('2027-03-17') - new Date()) / 86400000));
-      document.getElementById('hdrSub').textContent = isDom ? ('RT-Klausur: noch ' + remDays + ' Tage (17.03.)') : 'Dein Fokus & Wochenbalance';
+     
       document.getElementById('greetTitle').textContent = 'Hallo ' + p + ' 👋';
       document.getElementById('greetDate').textContent = fmtDe(today, true);
 
@@ -2430,7 +2587,8 @@
         var blks = Number(p === 'Karo' ? d.bKaro : d.bDom) || 0;
         body.innerHTML =
           ring200(cur / Math.max(0.5, cfg.focusHours), '#34d399', fmt(cur) + ' h', 'von ' + fmt(cfg.focusHours) + ' h ' + (cfg.focusPeriod === 'week' ? 'Wochenziel' : 'Tagesziel')) +
-          '<div class="text-xs txt-sub font-semibold">Heute: <strong>' + blks + ' Blöcke</strong> · Woche: <strong>' + fmt(wH) + ' h</strong></div>' +
+        '<div class="text-xs txt-sub font-semibold">Heute: <strong>' + blks + ' Blöcke</strong> · Woche: <strong>' + fmt(wH) + ' h</strong></div>' +
+          '<div class="text-[11px] txt-sub">⏱ Tatsächlich per Timer gemessen: <strong class="text-emerald-200">' + fmt(timerHoursOn(p, today)) + ' h</strong></div>' +
           '<div class="flex flex-wrap items-center justify-center gap-2">' +
             '<span class="text-[11px] px-3 py-1 rounded-full bg-emerald-400/20 border border-emerald-300/40 text-emerald-100 font-bold">🪙 Plus-Polster: +' + fmt(cfg.plusBank) + ' h</span>' +
             '<button type="button" data-action="use-plus" class="text-[11px] px-3 py-1 rounded-full btn-glass">+0,5h einsetzen</button>' +
@@ -2646,10 +2804,7 @@
       document.getElementById('pomo25Btn').className = ui.workMins === 25 ? 'px-3 py-1 rounded-full text-xs btn-mint' : 'px-3 py-1 rounded-full text-xs font-semibold text-white';
       document.getElementById('pomo50Btn').className = ui.workMins === 50 ? 'px-3 py-1 rounded-full text-xs btn-mint' : 'px-3 py-1 rounded-full text-xs font-semibold text-white';
 
-      var tr = Number(d.trees || 0);
-      document.getElementById('forestBox').innerHTML = tr > 0
-        ? Array.from({ length: Math.min(28, tr) }, function (_, i) { return i % 3 === 0 ? '🌳' : '🌲'; }).join(' ')
-        : '<span class="text-xs txt-sub">🌱 Jeder abgeschlossene Fokus-Block pflanzt einen Baum!</span>';
+    
 
       document.getElementById('learnNotebookLink').style.display = isDom ? '' : 'none';
       document.getElementById('domBlockerDetails').style.display = isDom ? '' : 'none';
@@ -2662,10 +2817,19 @@
         mSum += h;
         if (i < 7) bars.push({ wd: parseIso(iso).toLocaleDateString('de-DE', { weekday: 'short' }), h: h, cur: i === 0 });
       }
-      document.getElementById('statDay').textContent = fmt(tH) + ' h';
+document.getElementById('statDay').textContent = fmt(tH) + ' h';
       document.getElementById('statWeek').textContent = fmt(wH) + ' h';
       document.getElementById('statMonth').textContent = fmt(mSum) + ' h';
 
+      var tmMonth = 0;
+      for (var ti = 29; ti >= 0; ti--) tmMonth += timerHoursOn(p, addDays(today, -ti));
+      var timerRowEl = document.getElementById('statTimerRow');
+      if (timerRowEl) {
+        timerRowEl.innerHTML =
+          '<span class="font-bold text-emerald-200">⏱ Per Timer gemessen:</span>' +
+          '<span>Heute <strong>' + fmt(timerHoursOn(p, today)) + ' h</strong> · 7T <strong>' + fmt(weekTimerHours(p, today)) + ' h</strong> · 30T <strong>' + fmt(tmMonth) + ' h</strong></span>';
+      }
+      renderLearnBlocks();
       var ref = cfg.focusPeriod === 'week' ? Math.max(1, cfg.focusHours / 6) : Math.max(1, cfg.focusHours);
       document.getElementById('bars7Wrap').innerHTML = bars.map(function (b) {
         var bh = Math.min(100, Math.max(8, Math.round((b.h / ref) * 100)));
@@ -2738,6 +2902,58 @@
           (rLogs.length ? rLogs.map(function (l) { return '<div class="text-emerald-100">✅ ' + esc(l.time + ' (' + l.user + '): ' + l.text) + '</div>'; }).join('') : '<div class="txt-sub">Noch keine Einträge an diesem Tag.</div>') +
         '</div>';
     }
+function renderLearnBlocks() {
+      var p = state.user, today = todayIso();
+      var dIn = document.getElementById('lbDateIn');
+      if (dIn && !dIn.value) dIn.value = ui.learnBlockDate;
+      var dateBtn = document.getElementById('learnBlockDateBtn');
+      if (dateBtn) {
+        dateBtn.textContent = ui.learnBlockDate === today
+          ? ('Heute · ' + fmtDe(ui.learnBlockDate, false))
+          : fmtDe(ui.learnBlockDate, true);
+      }
+
+      var list = state.calendarEvents.filter(function (ev) {
+        if (!ev.learnBlock || ev.date !== ui.learnBlockDate) return false;
+        return ev.scope === 'both' || ev.scope === p;
+      });
+      list.sort(function (a, b) { return (a.time || '99:99').localeCompare(b.time || '99:99'); });
+
+      var box = document.getElementById('learnBlocksList');
+      if (!box) return;
+      box.innerHTML = list.length ? list.map(function (ev) {
+        var lb = ev.learnBlock;
+        var planned = Math.max(1, Number(lb.plannedMins) || 60);
+        var filled = Number(lb.filledMins) || 0;
+        var pct = Math.min(100, Math.round((filled / planned) * 100));
+        var isActive = ui.activeLearnBlockId === ev.id;
+        var isBoth = ev.scope === 'both';
+        var durLbl = planned >= 60 ? (fmt(planned / 60) + ' h (' + planned + ' Min)') : (planned + ' Min');
+
+        return '<div class="glass-sub p-3 space-y-2 border-l-4 ' + (isActive ? 'border-l-emerald-300 ring-1 ring-emerald-300/70 bg-emerald-500/15' : (isBoth ? 'border-l-amber-400' : 'border-l-emerald-400')) + '">' +
+          '<div class="flex items-start justify-between gap-2">' +
+            '<div class="min-w-0 flex-1">' +
+              '<div class="flex items-center gap-1.5 flex-wrap">' +
+                '<span class="text-xs font-mono font-bold text-emerald-200">' + esc(ev.time || '09:00') + '</span>' +
+                '<strong class="text-sm truncate ' + (ev.done ? 'line-through opacity-70' : '') + '">' + esc(ev.title) + '</strong>' +
+                '<span class="text-[10px] px-2 py-0.5 rounded-full font-bold ' + (isBoth ? 'bg-amber-400/25 text-amber-100' : 'bg-white/10 txt-sub') + '">' + (isBoth ? '💑 Zu zweit' : '👤 Alleine') + '</span>' +
+              '</div>' +
+              '<div class="text-[11px] txt-sub mt-0.5">' +
+                'Geplant: <strong class="text-white">' + durLbl + '</strong> · Timer: <strong class="text-emerald-200">' + filled + ' Min</strong>' +
+              '</div>' +
+            '</div>' +
+            '<button type="button" data-action="del-block" data-id="' + esc(ev.id) + '" class="w-7 h-7 rounded-lg hover:bg-rose-500/30 flex items-center justify-center text-xs shrink-0" title="Löschen">✕</button>' +
+          '</div>' +
+          '<div class="h-2 rounded-full bg-black/40 border border-white/15 overflow-hidden">' +
+            '<div class="h-full rounded-full ' + (ev.done ? 'bg-emerald-400' : 'bg-gradient-to-r from-emerald-400 to-teal-300') + ' transition-all duration-300" style="width:' + pct + '%"></div>' +
+          '</div>' +
+          '<div class="flex flex-wrap items-center gap-1.5">' +
+            '<button type="button" data-action="select-learn-block" data-id="' + esc(ev.id) + '" class="px-3 py-1 rounded-full text-[11px] ' + (isActive ? 'btn-mint' : 'btn-glass') + '">' + (isActive ? '⏱ Aktiv im Timer' : '▶ Im Timer füllen') + '</button>' +
+            '<button type="button" data-action="toggle-block" data-id="' + esc(ev.id) + '" class="px-3 py-1 rounded-full text-[11px] ' + (ev.done ? 'bg-emerald-400/30 border border-emerald-300/50 text-emerald-100 font-bold' : 'btn-glass') + '">' + (ev.done ? '✔ Gezählt (' + durLbl + ')' : '✔ Abschließen') + '</button>' +
+          '</div>' +
+        '</div>';
+      }).join('') : '<div class="text-xs txt-sub glass-sub p-3 text-center">Noch kein Lernblock für diesen Tag geplant – tippe oben auf „+ Lernblock“.</div>';
+    }
 
     function renderSportCalendar() {
       var p = state.user, today = todayIso();
@@ -2805,19 +3021,7 @@
       var spDateEl = document.getElementById('spPlanDate');
       if (spDateEl && !spDateEl.value) spDateEl.value = todayIso();
 
-      var boxPerson = function (person) {
-        var chips = state.tracks.map(function (t) {
-          var g = Number(person === 'Karo' ? t.goalKaro : t.goalDominik), d = Number(person === 'Karo' ? t.doneKaro : t.doneDominik) || 0;
-          if (g <= 0) return '';
-          var rem = +(g - d).toFixed(1);
-          return rem <= 0
-            ? '<span class="px-2.5 py-0.5 rounded-full bg-emerald-400/30 text-emerald-100 text-[11px] font-extrabold">' + t.icon + ' ✔</span>'
-            : '<span class="px-2.5 py-0.5 rounded-full bg-black/35 border border-white/15 text-[11px]">' + t.icon + ' noch ' + String(rem).replace('.', ',') + ' ' + esc(t.unit) + '</span>';
-        }).filter(Boolean).join('');
-        return '<div class="glass-sub p-3"><div class="text-xs font-extrabold mb-1.5">' + person + '</div><div class="flex flex-wrap gap-1.5">' + (chips || '<span class="text-xs txt-sub">Kein Ziel</span>') + '</div></div>';
-      };
-      document.getElementById('sportOpenGrid').innerHTML = boxPerson('Dominik') + boxPerson('Karo');
-
+      
       document.querySelectorAll('.kmin-btn').forEach(function (b) {
         var on = Number(b.getAttribute('data-mins')) === ui.kraftMins;
         b.className = on ? 'kmin-btn px-3 py-1 rounded-full text-xs btn-mint' : 'kmin-btn px-3 py-1 rounded-full text-xs btn-glass';
@@ -3172,8 +3376,9 @@
       else if (act === 'close-med-fullscreen') { closeMedFullscreen(); }
       else if (act === 'toggle-timer') { toggleTimer(); }
       else if (act === 'toggle-lofi') { if (ui.lofiOn) stopLofi(); else startLofi(); }
-      else if (act === 'set-pomo') {
+else if (act === 'set-pomo') {
         if (ui.timerId) { clearInterval(ui.timerId); ui.timerId = null; }
+        ui.measuredSec = 0;
         ui.workMins = Number(btn.getAttribute('data-w')); ui.breakMins = Number(btn.getAttribute('data-b'));
         ui.isWork = true; ui.totalSec = ui.workMins * 60; ui.leftSec = ui.totalSec;
         renderLearn(); renderTimerState();
@@ -3183,10 +3388,56 @@
         ui.leftSec += m * 60; ui.totalSec = Math.max(ui.totalSec, ui.leftSec);
         renderTimerState(); showToast('⏱ +' + m + ' Min verlängert');
       }
-      else if (act === 'credit-block') { creditFocus(ui.workMins); }
-      else if (act === 'finish-zen-block') { creditFocus(ui.workMins); ui.isWork = true; ui.totalSec = ui.workMins * 60; ui.leftSec = ui.totalSec; closeZen(); renderTimerState(); }
-      else if (act === 'reset-timer') { if (ui.timerId) { clearInterval(ui.timerId); ui.timerId = null; } ui.isWork = true; ui.totalSec = ui.workMins * 60; ui.leftSec = ui.totalSec; renderTimerState(); }
-      else if (act === 'quick-one-workout') { logSport('kraft', 1, '💪 +1 Workout erledigt', state.user); }
+      else if (act === 'credit-block') { creditFocus(resolveTimerMins()); renderTimerState(); }
+      else if (act === 'finish-zen-block') { creditFocus(resolveTimerMins()); ui.isWork = true; ui.totalSec = ui.workMins * 60; ui.leftSec = ui.totalSec; closeZen(); renderTimerState(); }
+      else if (act === 'reset-timer') { if (ui.timerId) { clearInterval(ui.timerId); ui.timerId = null; } ui.measuredSec = 0; ui.isWork = true; ui.totalSec = ui.workMins * 60; ui.leftSec = ui.totalSec; renderTimerState(); }
+      else if (act === 'set-lb-dur') {
+        var minsIn = document.getElementById('lbMinsIn');
+        if (minsIn) minsIn.value = btn.getAttribute('data-mins') || '60';
+      }
+      else if (act === 'save-learn-block') {
+        var lbTitle = document.getElementById('lbTitleIn').value.trim() || 'Lernblock';
+        var lbDate = document.getElementById('lbDateIn').value || ui.learnBlockDate;
+        var lbTime = document.getElementById('lbTimeIn').value || '09:00';
+        var lbMins = Math.max(5, Number(document.getElementById('lbMinsIn').value) || 60);
+        var lbScope = document.getElementById('lbScopeIn').value === 'both' ? 'both' : state.user;
+        var createdBlk = addCalendarEvent({
+          date: lbDate, time: lbTime, title: lbTitle, category: 'learn', scope: lbScope, done: false,
+          learnBlock: { plannedMins: lbMins, filledMins: 0, filledHours: 0, counted: false, plusDom: 0, plusKaro: 0, jessyDelta: 0 }
+        });
+        ui.learnBlockDate = lbDate;
+        ui.planDate = lbDate;
+        ui.activeLearnBlockId = createdBlk.id;
+        document.getElementById('lbTitleIn').value = '';
+        document.getElementById('learnBlockForm').classList.add('hidden');
+        showToast((lbScope === 'both' ? '💑 ' : '📚 ') + 'Lernblock (' + lbMins + ' Min) geplant & im Timer aktiv!');
+        save('Lernblock geplant: ' + lbTitle + ' (' + lbMins + ' Min)');
+      }
+      else if (act === 'select-learn-block') {
+        ui.activeLearnBlockId = btn.getAttribute('data-id');
+        renderLearnBlocks();
+        renderTimerState();
+        showToast('⏱ Lernblock mit Timer gekoppelt – jetzt einfach starten!');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      else if (act === 'clear-active-learn-block') {
+        ui.activeLearnBlockId = null;
+        renderLearnBlocks();
+        renderTimerState();
+        showToast('Freier Timer-Modus aktiv.');
+      }
+      else if (act === 'learn-block-day') {
+        ui.learnBlockDate = addDays(ui.learnBlockDate, Number(btn.getAttribute('data-delta')) || 0);
+        var dIn2 = document.getElementById('lbDateIn');
+        if (dIn2) dIn2.value = ui.learnBlockDate;
+        renderLearnBlocks();
+      }
+      else if (act === 'learn-block-today') {
+        ui.learnBlockDate = todayIso();
+        var dIn3 = document.getElementById('lbDateIn');
+        if (dIn3) dIn3.value = ui.learnBlockDate;
+        renderLearnBlocks();
+      }      else if (act === 'quick-one-workout') { logSport('kraft', 1, '💪 +1 Workout erledigt', state.user); }
       else if (act === 'toggle-habit') { toggleHabit(btn.getAttribute('data-habit')); }
       else if (act === 'complete-rt') {
         var rid = btn.getAttribute('data-rtid');
@@ -3291,8 +3542,67 @@
           document.getElementById('blockFormWrap').classList.remove('hidden');
         }
       }
-      else if (act === 'del-block') {
+  else if (act === 'del-block') {
         var bid = btn.getAttribute('data-id');
+        var targetEv = state.calendarEvents.find(function (x) { return x.id === bid; });
+        if (targetEv && targetEv.sportMeta) {
+          var sm = targetEv.sportMeta;
+          var tr = state.tracks.find(function (t) { return t.id === sm.trackId; });
+          var amt = Number(sm.amount) || 0;
+          if (tr && amt > 0) {
+            if (targetEv.scope === 'both') {
+              tr.doneDominik = Math.max(0, +(Number(tr.doneDominik || 0) - amt).toFixed(1));
+              tr.doneKaro = Math.max(0, +(Number(tr.doneKaro || 0) - amt).toFixed(1));
+            } else if (targetEv.scope === 'Karo') {
+              tr.doneKaro = Math.max(0, +(Number(tr.doneKaro || 0) - amt).toFixed(1));
+            } else {
+              tr.doneDominik = Math.max(0, +(Number(tr.doneDominik || 0) - amt).toFixed(1));
+            }
+          }
+          if (Number(sm.jessyDelta) > 0) {
+            state.jessySteps = Math.max(0, +(Number(state.jessySteps || 0) - Number(sm.jessyDelta)).toFixed(2));
+          }
+          var dObj = state.days[targetEv.date];
+          if (dObj && Array.isArray(dObj.logs) && sm.logText) {
+            var lIdx = dObj.logs.findIndex(function (l) { return l.text === sm.logText; });
+            if (lIdx > -1) dObj.logs.splice(lIdx, 1);
+          }
+          showToast('🗑 Sporteinheit gelöscht & Fortschritt abgezogen.');
+        } else if (targetEv) {
+          var fm = targetEv.focusMeta;
+          if (!fm && targetEv.category === 'learn' && targetEv.done) {
+            var oldM = String(targetEv.title || '').match(/^Fokus-Block \((\d+) Min\)$/);
+            if (oldM) {
+              var oMins = Number(oldM[1]);
+              fm = { hours: +(oMins / 60).toFixed(2), plusAdded: 0, jessyDelta: oMins >= 45 ? 0.8 : 0.5, logText: targetEv.title };
+            }
+          }
+          if (fm) {
+            var dObj2 = state.days[targetEv.date];
+            var subH = Number(fm.hours) || 0;
+            if (dObj2 && subH > 0) {
+              if (targetEv.scope === 'Karo') {
+                dObj2.hKaro = Math.max(0, +(Number(dObj2.hKaro || 0) - subH).toFixed(2));
+                dObj2.bKaro = Math.max(0, Number(dObj2.bKaro || 0) - 1);
+              } else {
+                dObj2.hDom = Math.max(0, +(Number(dObj2.hDom || 0) - subH).toFixed(2));
+                dObj2.bDom = Math.max(0, Number(dObj2.bDom || 0) - 1);
+              }
+              if (Array.isArray(dObj2.logs) && fm.logText) {
+                var flIdx = dObj2.logs.findIndex(function (l) { return l.text === fm.logText; });
+                if (flIdx > -1) dObj2.logs.splice(flIdx, 1);
+              }
+            }
+            var cfg2 = state.goalsCfg[targetEv.scope === 'Karo' ? 'Karo' : 'Dominik'];
+            if (cfg2 && Number(fm.plusAdded) > 0) {
+              cfg2.plusBank = Math.max(0, +(Number(cfg2.plusBank || 0) - Number(fm.plusAdded)).toFixed(2));
+            }
+            if (Number(fm.jessyDelta) > 0) {
+              state.jessySteps = Math.max(0, +(Number(state.jessySteps || 0) - Number(fm.jessyDelta)).toFixed(2));
+            }
+            showToast('🗑 Fokus-Block gelöscht & Stunden abgezogen.');
+          }
+        }
         state.calendarEvents = state.calendarEvents.filter(function (x) { return x.id !== bid; });
         save('Kalendereintrag gelöscht');
       }
@@ -3703,7 +4013,7 @@
         if (state.goalCards.length && !state.goalCards.some(function (g) { return g.active; })) state.goalCards[0].active = true;
         save('Zielkarte gelöscht');
       }
-      else if (act === 'redeem-goal') {
+ else if (act === 'redeem-goal') {
         var ag = state.goalCards.find(function (g) { return g.active; }) || state.goalCards[0];
         if (!ag) return;
         state.goalArchive.unshift({ title: ag.title, date: fmtDe(todayIso(), false) });
@@ -3711,6 +4021,20 @@
         state.goalCards = state.goalCards.filter(function (g) { return g.id !== ag.id; });
         if (state.goalCards.length) state.goalCards[0].active = true;
         playChime(); showToast('🎉 Gemeinsames Ziel eingelöst!'); save('Ziel eingelöst: ' + ag.title);
+      }
+      else if (act === 'adj-jessy') {
+        var jd = Number(btn.getAttribute('data-delta')) || 0;
+        var nextSteps = Math.max(0, +(Number(state.jessySteps || 0) + jd).toFixed(2));
+        state.jessySteps = nextSteps;
+        showToast('🐾 Fortschritt: ' + fmt(nextSteps) + ' Stationen');
+        save('Ziel-Fortschritt angepasst (' + (jd > 0 ? '+' : '') + String(jd).replace('.', ',') + ')');
+      }
+      else if (act === 'reset-jessy') {
+        if ((Number(state.jessySteps) || 0) <= 0) { showToast('Fortschritt ist bereits auf 0.'); return; }
+        if (!confirm('Aktuellen Jessy-Fortschritt wirklich auf 0 zurücksetzen?')) return;
+        state.jessySteps = 0;
+        showToast('↺ Fortschritt auf 0 zurückgesetzt!');
+        save('Ziel-Fortschritt zurückgesetzt');
       }
       else if (act === 'save-personal-goals') {
         var u = state.user, c = state.goalsCfg[u];
