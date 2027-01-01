@@ -294,35 +294,13 @@
               <button type="button" data-action="plan-day" data-delta="1" class="px-2.5 py-0.5 rounded-lg hover:bg-white/15 font-bold">›</button>
             </div>
 
-            <div id="homeCalFilters" class="flex items-center gap-1.5 overflow-x-auto pb-0.5 text-[11px]"></div>
-            <div id="homeDaySummaryBar" class="text-[11px] txt-sub px-1 flex items-center justify-between"></div>
+   
             <div id="scheduleList" class="space-y-2.5 max-h-[28rem] overflow-y-auto pr-0.5"></div>
 
           </div>
         </div>
 
-        <!-- BLOCK 4: KOMPAKTER JESSY-PFAD -->
-        <div class="glass p-4 sm:p-5 space-y-2.5">
-          <div class="flex items-center justify-between gap-2">
-            <div class="min-w-0">
-              <span class="text-[10px] uppercase tracking-wider text-emerald-300 font-extrabold">🐾 GEMEINSAMES ZIEL & JESSY-PFAD</span>
-              <h3 id="homeGoalTitle" class="text-sm font-extrabold truncate mt-0.5"></h3>
-            </div>
-            <button type="button" data-action="switch-tab" data-tab="goals" class="px-3 py-1.5 rounded-full btn-glass text-xs shrink-0">
-              Ziele & Karten →
-            </button>
-          </div>
-          <div class="pt-5 pb-1 px-1">
-            <div class="relative h-3.5 rounded-full bg-black/40 border border-white/20">
-              <div id="homeJessyBar" class="h-full rounded-full bg-gradient-to-r from-emerald-400 via-teal-300 to-amber-300 transition-all duration-500" style="width:25%"></div>
-              <div id="homeJessyAvatar" class="absolute -top-6 -translate-x-1/2 transition-all duration-500" style="left:25%"></div>
-            </div>
-          </div>
-          <div class="flex items-center justify-between text-[11px] txt-sub">
-            <span id="homeJessyStat" class="font-bold text-emerald-200">Station 2,5 / 10</span>
-            <span>Wächst durch Fokus, Sport & Ernährung</span>
-          </div>
-        </div>
+      
       </section>
 
       <!-- ===================================================== -->
@@ -2556,7 +2534,7 @@
       renderCockpit();
       renderRtHome();
       renderHomeCalendar();
-      renderHomeJessy();
+ 
       renderLearn();
       renderSport();
       renderFood();
@@ -2685,26 +2663,7 @@
       ensureDay(ui.planDate);
       document.getElementById('planDateBtn').textContent = ui.planDate === today ? ('Heute · ' + fmtDe(ui.planDate, false)) : fmtDe(ui.planDate, true);
 
-      var filterDefs = [
-        { k: 'all', lbl: 'Alle' },
-        { k: 'learn', lbl: '⏱ Lernen' },
-        { k: 'sport', lbl: '🏃 Sport' },
-        { k: 'food', lbl: '🥗 Kochen' },
-        { k: 'term', lbl: '📅 Termine' }
-      ];
-      document.getElementById('homeCalFilters').innerHTML = filterDefs.map(function (f) {
-        var on = ui.homeCatFilter === f.k;
-        return '<button type="button" data-action="set-home-cat" data-cat="' + f.k + '" class="px-2.5 py-1 rounded-full shrink-0 ' + (on ? 'btn-mint font-extrabold' : 'btn-glass') + '">' + f.lbl + '</button>';
-      }).join('');
-
-      var dObj = state.days[ui.planDate] || {};
-      var dHrs = hoursOn(p, ui.planDate);
-      var dHab = isDom ? (dObj.habDom || {}) : (dObj.habKaro || {});
-      var habCnt = (dHab.water ? 1 : 0) + (dHab.protein ? 1 : 0) + (dHab.fresh ? 1 : 0) + (dHab.cooked ? 1 : 0);
-      document.getElementById('homeDaySummaryBar').innerHTML =
-        '<span>⏱ Fokus: <strong class="text-emerald-200">' + fmt(dHrs) + ' h</strong></span>' +
-        '<span>🥗 Ernährung: <strong class="text-lime-200">' + habCnt + '/4 Haken</strong></span>';
-
+      
       var rows = [];
       var rtSlot = isDom ? rtMap[ui.planDate] : null;
       if (rtSlot && (ui.homeCatFilter === 'all' || ui.homeCatFilter === 'learn')) {
@@ -2783,17 +2742,7 @@
 
     }
 
-    function renderHomeJessy() {
-      var act = state.goalCards.find(function (g) { return g.active; }) || state.goalCards[0];
-      var pct = act ? Math.min(100, Math.round((state.jessySteps / act.stations) * 100)) : 0;
-      document.getElementById('homeGoalTitle').textContent = act ? act.title : 'Wählt euer nächstes gemeinsames Ziel';
-      document.getElementById('homeJessyBar').style.width = pct + '%';
-      var av = document.getElementById('homeJessyAvatar');
-      av.style.left = Math.max(5, Math.min(95, pct)) + '%';
-      av.innerHTML = jessySvg(36);
-      document.getElementById('homeJessyStat').textContent = act ? ('Station ' + fmt(state.jessySteps) + ' / ' + act.stations) : 'Bereit';
-    }
-
+    
     function renderLearn() {
       var p = state.user, isDom = (p === 'Dominik'), today = todayIso(), cfg = state.goalsCfg[p], d = ensureDay(today);
       var tH = hoursOn(p, today), wH = weekHours(p, today);
