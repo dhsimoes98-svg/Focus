@@ -300,7 +300,8 @@
 
             <div id="homeCalFilters" class="flex items-center gap-1.5 overflow-x-auto pb-0.5 text-[11px]"></div>
             <div id="homeDaySummaryBar" class="text-[11px] txt-sub px-1 flex items-center justify-between"></div>
-            <div id="scheduleList" class="space-y-1.5 max-h-64 overflow-y-auto pr-0.5"></div>
+            <div id="scheduleList" class="space-y-2.5 max-h-[28rem] overflow-y-auto pr-0.5"></div>
+
           </div>
         </div>
 
@@ -2522,8 +2523,7 @@
         document.getElementById('homeMonthGrid').innerHTML = cells.join('');
         return;
       }
-
-      /* TAGESANSICHT */
+          /* TAGESANSICHT */
       ensureDay(ui.planDate);
       document.getElementById('planDateBtn').textContent = ui.planDate === today ? ('Heute · ' + fmtDe(ui.planDate, false)) : fmtDe(ui.planDate, true);
 
@@ -2552,15 +2552,13 @@
       if (rtSlot && (ui.homeCatFilter === 'all' || ui.homeCatFilter === 'learn')) {
         var rtDone = rtSlot.unit && state.rtDone.indexOf(rtSlot.unit.id) > -1;
         rows.push(
-          '<div class="flex items-center justify-between gap-2 px-3 py-2 glass-sub border-l-4 border-l-emerald-400">' +
-            '<div class="min-w-0 flex-1">' +
-              '<div class="flex items-center gap-1.5">' +
-                '<span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-400/20 text-emerald-200 font-bold">⏱ RT-Plan</span>' +
-                '<span class="text-xs font-bold truncate ' + (rtDone ? 'line-through opacity-60' : '') + '">' + esc(rtSlot.title) + '</span>' +
-              '</div>' +
-              '<div class="text-[10px] txt-sub truncate mt-0.5">' + esc(rtSlot.hint) + '</div>' +
+          '<div class="flex items-start justify-between gap-3 px-3.5 py-3 glass-sub border-l-4 border-l-emerald-400">' +
+            '<div class="min-w-0 flex-1 space-y-1">' +
+              '<span class="inline-block text-[10px] px-2 py-0.5 rounded-full bg-emerald-400/20 text-emerald-200 font-bold">⏱ RT-Plan</span>' +
+              '<div class="text-sm font-bold leading-snug break-words ' + (rtDone ? 'line-through opacity-60' : '') + '">' + esc(rtSlot.title) + '</div>' +
+              '<div class="text-xs txt-sub leading-snug">' + esc(rtSlot.hint) + '</div>' +
             '</div>' +
-            (rtSlot.unit ? '<button type="button" data-action="toggle-rt-done" data-rtid="' + rtSlot.unit.id + '" class="px-2.5 py-1 rounded-full text-[11px] ' + (rtDone ? 'btn-mint' : 'btn-glass') + '">' + (rtDone ? '✔' : 'Abhaken') + '</button>' : '') +
+            (rtSlot.unit ? '<button type="button" data-action="toggle-rt-done" data-rtid="' + rtSlot.unit.id + '" class="px-3 py-1.5 rounded-full text-xs shrink-0 ' + (rtDone ? 'btn-mint' : 'btn-glass') + '">' + (rtDone ? '✔' : 'Abhaken') + '</button>' : '') +
           '</div>'
         );
       }
@@ -2570,35 +2568,61 @@
         var cm = CAT_META[it.category] || CAT_META.term;
         var isFood = it.category === 'food';
         var isSport = it.category === 'sport';
-        var scopeBadge = it.scope === 'both'
-          ? '<span class="text-[10px] px-1.5 py-0.5 rounded-full bg-amber-400/25 text-amber-100 font-bold shrink-0">💑 Zu zweit</span>'
-          : ((isFood || isSport) ? '<span class="text-[10px] px-1.5 py-0.5 rounded-full bg-emerald-400/20 text-emerald-100 font-bold shrink-0">👤 Alleine</span>' : '');
+        var isBoth = it.scope === 'both';
+
+        var scopeBadge = isBoth
+          ? '<span class="inline-flex items-center justify-center px-1.5 py-0.5 rounded-full bg-amber-400/25 border border-amber-300/40 text-xs leading-none shrink-0" title="Zu zweit">💑</span>'
+          : '<span class="inline-flex items-center justify-center px-1.5 py-0.5 rounded-full bg-white/10 border border-white/15 text-xs leading-none shrink-0" title="Alleine">👤</span>';
+
+        var cleanTitle = String(it.title || '').trim();
+        ['💑', '👤', cm.icon].forEach(function (ico) {
+          if (!ico) return;
+          if (cleanTitle.indexOf(ico + ' ') === 0) {
+            cleanTitle = cleanTitle.slice((ico + ' ').length).trim();
+          } else if (cleanTitle.indexOf(ico + '\uFE0F ') === 0) {
+            cleanTitle = cleanTitle.slice((ico + '\uFE0F ').length).trim();
+          }
+        });
+        if (!cleanTitle) cleanTitle = String(it.title || '');
+
+        var borderCls = isFood
+          ? 'border-l-amber-400'
+          : (isSport ? 'border-l-sky-400' : (it.category === 'learn' ? 'border-l-emerald-400' : 'border-l-purple-300'));
+
         var recUrl = it.url || '';
         if (!recUrl && it.recipeId) {
           var foundRec = state.recipes.find(function (r) { return r.id === it.recipeId; });
           if (foundRec) recUrl = foundRec.url || '';
         }
+
         rows.push(
-          '<div class="flex items-center justify-between gap-2 px-3 py-2 glass-sub ' + (isFood ? 'border-l-4 border-l-amber-400' : (isSport ? 'border-l-4 border-l-sky-400' : '')) + '">' +
-            '<button type="button" data-action="toggle-block" data-id="' + esc(it.id) + '" class="flex items-center gap-2 text-left min-w-0 flex-1">' +
-              '<span class="w-4 h-4 rounded border border-emerald-300/60 flex items-center justify-center text-[10px] shrink-0 ' + (it.done ? 'bg-emerald-400 text-slate-950 font-extrabold' : '') + '">' + (it.done ? '✔' : '') + '</span>' +
-              '<span class="text-xs shrink-0" title="' + esc(cm.label) + '">' + cm.icon + '</span>' +
-              '<span class="text-xs font-mono text-emerald-200 shrink-0">' + esc(it.time) + '</span>' +
-              '<span class="text-xs truncate ' + (it.done ? 'line-through opacity-60' : 'font-semibold') + '">' + esc(it.title) + '</span>' +
-              scopeBadge +
+          '<div class="flex items-start justify-between gap-3 px-3.5 py-3 glass-sub border-l-4 ' + borderCls + '">' +
+            '<button type="button" data-action="toggle-block" data-id="' + esc(it.id) + '" class="flex items-start gap-3 text-left min-w-0 flex-1">' +
+              '<span class="mt-0.5 w-5 h-5 rounded-md border border-emerald-300/70 flex items-center justify-center text-xs shrink-0 ' + (it.done ? 'bg-emerald-400 text-slate-950 font-extrabold' : '') + '">' + (it.done ? '✔' : '') + '</span>' +
+              '<span class="min-w-0 flex-1 block space-y-1">' +
+                '<span class="flex items-center gap-1.5 flex-wrap">' +
+                  '<span class="text-xs leading-none" title="' + esc(cm.label) + '">' + cm.icon + '</span>' +
+                  '<span class="text-xs font-mono font-bold text-emerald-200 leading-none">' + esc(it.time) + '</span>' +
+                  scopeBadge +
+                '</span>' +
+                '<span class="block text-sm leading-snug break-words ' + (it.done ? 'line-through opacity-60' : 'font-bold text-white') + '">' + esc(cleanTitle) + '</span>' +
+              '</span>' +
             '</button>' +
             '<div class="flex items-center gap-1 shrink-0">' +
-              (recUrl ? '<a href="' + esc(recUrl) + '" target="_blank" rel="noopener" class="px-1.5 py-0.5 rounded hover:bg-white/15 text-xs" title="Zum Rezept">🔗</a>' : '') +
-              '<button type="button" data-action="edit-block" data-id="' + esc(it.id) + '" class="px-1.5 py-0.5 rounded hover:bg-white/15 text-xs">✎</button>' +
-              '<button type="button" data-action="del-block" data-id="' + esc(it.id) + '" class="px-1.5 py-0.5 rounded hover:bg-rose-500/30 text-xs">✕</button>' +
+              (recUrl ? '<a href="' + esc(recUrl) + '" target="_blank" rel="noopener" class="w-7 h-7 rounded-lg hover:bg-white/15 flex items-center justify-center text-xs" title="Zum Rezept">🔗</a>' : '') +
+              '<button type="button" data-action="edit-block" data-id="' + esc(it.id) + '" class="w-7 h-7 rounded-lg hover:bg-white/15 flex items-center justify-center text-xs" title="Bearbeiten">✎</button>' +
+              '<button type="button" data-action="del-block" data-id="' + esc(it.id) + '" class="w-7 h-7 rounded-lg hover:bg-rose-500/30 flex items-center justify-center text-xs" title="Löschen">✕</button>' +
             '</div>' +
           '</div>'
         );
       });
 
-      document.getElementById('scheduleList').innerHTML = rows.length
+      var listEl = document.getElementById('scheduleList');
+      listEl.className = 'space-y-2.5 max-h-[28rem] overflow-y-auto pr-0.5';
+      listEl.innerHTML = rows.length
         ? rows.join('')
-        : '<div class="text-xs txt-sub py-3 text-center">Keine Einträge für diese Auswahl – tippe auf „+ Eintrag“ oder wechsle in die Monatsansicht.</div>';
+        : '<div class="text-xs txt-sub py-4 text-center">Keine Einträge für diese Auswahl – tippe auf „+ Eintrag“ oder wechsle in die Monatsansicht.</div>';
+
     }
 
     function renderHomeJessy() {
